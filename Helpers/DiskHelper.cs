@@ -276,7 +276,8 @@ namespace HyperLisUI.Helpers
                 infos.Add("Hidden");
             }
             
-            if (!string.IsNullOrEmpty(driveLetter) && driveLetter.StartsWith("C", StringComparison.OrdinalIgnoreCase))
+            string sysDrive = System.IO.Path.GetPathRoot(Environment.SystemDirectory)?.TrimEnd('\\', ':') ?? "C";
+            if (!string.IsNullOrEmpty(driveLetter) && (driveLetter.TrimEnd(':').Equals(sysDrive, StringComparison.OrdinalIgnoreCase) || driveLetter.StartsWith("C", StringComparison.OrdinalIgnoreCase)))
             {
                 infos.Add("Boot");
             }

@@ -1,0 +1,364 @@
+<Window x:Class="HyperLisUI.Views.Components.HyperLisUnattendInfoWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="HyperLis Autounattend" 
+        Width="730" 
+        Height="680"
+        WindowStartupLocation="CenterOwner"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="NoResize"
+        FontFamily="Segoe UI"
+        TextOptions.TextFormattingMode="Display"
+        TextOptions.TextRenderingMode="ClearType"
+        RenderOptions.ClearTypeHint="Enabled">
+
+    <Window.Resources>
+        <!-- CLOSE BUTTON STYLE (Chuẩn Changelog) -->
+        <Style x:Key="WindowCloseBtnStyle" TargetType="Button">
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" CornerRadius="16" Background="{TemplateBinding Background}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#FEE2E2"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- OUTLINE BUTTON STYLE (Chuẩn Changelog 100%) -->
+        <Style x:Key="ModalOutlineBtnStyle" TargetType="Button">
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="Background" Value="#FFFFFF"/>
+            <Setter Property="BorderBrush" Value="#E2E8F0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="22,0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bdr" CornerRadius="8" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" TextElement.FontSize="13" TextElement.FontWeight="SemiBold" TextElement.Foreground="#0078D4"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bdr" Property="Background" Value="#F8FAFC"/>
+                                <Setter TargetName="bdr" Property="BorderBrush" Value="#0078D4"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="bdr" Property="Background" Value="#EFF6FF"/>
+                                <Setter TargetName="bdr" Property="BorderBrush" Value="#005A9E"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <!-- WINDOW CONTAINER WITH SHADOW (Chuẩn Changelog) -->
+    <Grid Margin="20">
+        <!-- Shadow Layer -->
+        <Border CornerRadius="16" Background="#FFFFFF">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="28" ShadowDepth="6" Direction="270" Opacity="0.18" Color="#0F172A"/>
+            </Border.Effect>
+        </Border>
+
+        <!-- Main Window Surface -->
+        <Border CornerRadius="16" Background="#FFFFFF" BorderBrush="#E2E8F0" BorderThickness="1" ClipToBounds="True">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/> <!-- Header -->
+                    <RowDefinition Height="*"/>    <!-- Scrollable Cards -->
+                    <RowDefinition Height="Auto"/> <!-- Footer -->
+                </Grid.RowDefinitions>
+
+                <!-- 1. HEADER (Draggable - Chuẩn Changelog) -->
+                <Border Grid.Row="0" Background="#FFFFFF" Padding="24,20,20,16" MouseLeftButtonDown="Header_MouseLeftButtonDown">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Icon Badge (Chuẩn Changelog: Nền #EFF6FF, bo góc 12px, không viền) -->
+                        <Border Grid.Column="0" Width="44" Height="44" CornerRadius="12" Background="#EFF6FF" VerticalAlignment="Center" Margin="0,0,16,0">
+                            <TextBlock FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Text="&#xE7C3;" FontSize="22" Foreground="#0078D4" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+
+                        <!-- Title and Subtitle -->
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <TextBlock x:Name="TxtTitle" Text="HyperLis Autounattend Details" FontSize="19" FontWeight="Bold" Foreground="#0F172A"/>
+                            <TextBlock x:Name="TxtSubtitle" Text="Overview of tweaks, exclusive optimizations, and automated scripts applied during Windows setup" FontSize="12.5" Foreground="#64748B" Margin="0,2,0,0" TextWrapping="Wrap"/>
+                        </StackPanel>
+
+                        <!-- Close Button -->
+                        <Button Grid.Column="2" Width="32" Height="32" Style="{StaticResource WindowCloseBtnStyle}" Click="CloseButton_Click" VerticalAlignment="Top">
+                            <TextBlock FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Text="&#xE711;" FontSize="12" Foreground="#64748B" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Button>
+                    </Grid>
+                </Border>
+
+                <Separator Grid.Row="0" VerticalAlignment="Bottom" Background="#F1F5F9" Height="1" Margin="0"/>
+
+                <!-- 2. SCROLLABLE CARDS CONTENT -->
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="24,16,24,12">
+                    <StackPanel>
+                        <!-- CARD 1: OOBE & Accounts -->
+                        <Border Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="12" Padding="16,14" Margin="0,0,0,12">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                                    <Border Width="28" Height="28" CornerRadius="6" Background="#EFF6FF" Margin="0,0,10,0">
+                                        <TextBlock FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Text="&#xE77B;" FontSize="14" Foreground="#0078D4" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock x:Name="TxtCard1Title" Text="Trải nghiệm OOBE &amp; Tài khoản" FontSize="14.5" FontWeight="Bold" Foreground="#0F172A" VerticalAlignment="Center"/>
+                                </StackPanel>
+                                <Border Height="1" Background="#E2E8F0" Margin="0,0,0,10"/>
+                                
+                                <Grid Margin="0,3">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                    <TextBlock Text="•" FontSize="15" Foreground="#0078D4" Margin="2,0,8,0" VerticalAlignment="Top"/>
+                                    <TextBlock Grid.Column="1" x:Name="TxtCard1_1" Text="Tự động bỏ qua toàn bộ các bước OOBE rườm rà (điều khoản EULA, mạng Wi-Fi ban đầu, chẩn đoán người dùng)." TextWrapping="Wrap" FontSize="13" Foreground="#334155" LineHeight="20"/>
+                                </Grid>
+                                <Grid Margin="0,3">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                    <TextBlock Text="•" FontSize="15" Foreground="#0078D4" Margin="2,0,8,0" VerticalAlignment="Top"/>
+                                    <TextBlock Grid.Column="1" x:Name="TxtCard1_2" Text="Bỏ qua ép buộc đăng nhập tài khoản Microsoft trực tuyến (BypassNRO = 1)." TextWrapping="Wrap" FontSize="13" Foreground="#334155" LineHeight="20"/>
+                                </Grid>
+                                <Grid Margin="0,3">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                    <TextBlock Text="•" FontSize="15" Foreground="#0078D4" Margin="2,0,8,0" VerticalAlignment="Top"/>
+                                    <TextBlock Grid.Column="1" x:Name="TxtCard1_3" Text="Chỉ yêu cầu đặt tên: Không tạo sẵn tài khoản cứng, người dùng tự do nhập tên tài khoản và tên máy tính theo ý thích." TextWrapping="Wrap" FontSize="13" FontWeight="SemiBold" Foreground="#0F172A" LineHeight="20"/>
+                                </Grid>
+                                <Grid Margin="0,3">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                    <TextBlock Text="•" FontSize="15" Foreground="#0078D4" Margin="2,0,8,0" VerticalAlignment="Top"/>
+                                    <TextBlock Grid.Column="1" x:Name="TxtCard1_4" Text="Bỏ qua toàn bộ yêu cầu phần cứng Windows 11 (Bypass TPM 2.0, SecureBoot, CPU, RAM, Storage)." TextWrapping="Wrap" FontSize="13" Foreground="#334155" LineHeight="20"/>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- CARD 2: Bloatware -->
+                        <Border Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="12" Padding="16,14" Margin="0,0,0,12">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                                    <Border Width="28" Height="28" CornerRadius="6" Background="#FEF2F2" Margin="0,0,10,0">
+                                        <TextBlock FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Text="&#xE74D;" FontSize="14" Foreground="#EF4444" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock x:Name="TxtCard2Title" Text="Gỡ bỏ 45+ Bloatware &amp; App rác" FontSize="14.5" FontWeight="Bold" Foreground="#0F172A" VerticalAlignment="Center"/>
+                                </StackPanel>
+                                <Border Height="1" Background="#E2E8F0" Margin="0,0,0,10"/>
+
+                                <Grid Margin="0,3">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                    <TextBlock Text="•" FontSize="15" Foreground="#EF4444" Margin="2,0,8,0" VerticalAlignment="Top"/>
+                                    <TextBlock Grid.Column="1" x:Name="TxtCard2_1" Text="Gỡ sạch hơn 45+ ứng dụng UWP rác mặc định (Clipchamp, Cortana, Copilot, Tin tức, Thời tiết, Solitaire, Teams...)." TextWrapping="Wrap" FontSize="13" Foreground="#334155" LineHeight="20"/>
+                                </Grid>
+                                <Grid Margin="0,3">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                    <TextBlock Text="•" FontSize="15" Foreground="#EF4444" Margin="2,0,8,0" VerticalAlignment="Top"/>
+                                    <TextBlock Grid.Column="1" x:Name="TxtCard2_2" Text="Gỡ bỏ hoàn toàn ứng dụng và dịch vụ nền Xbox (Xbox App, Game Overlay, Identity Provider...)." TextWrapping="Wrap" FontSize="13" Foreground="#334155" LineHeight="20"/>
+                                </Grid>
+                                <Grid Margin="0,3">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                    <TextBlock Text="•" FontSize="15" Foreground="#EF4444" Margin="2,0,8,0" VerticalAlignment="Top"/>
+                                    <TextBlock Grid.Column="1" x:Name="TxtCard2_3" Text="Gỡ bỏ hoàn toàn Microsoft Edge và Edge WebView (tích hợp OpenWebSearch chuyển hướng link sang trình duyệt mặc định)." TextWrapping="Wrap" FontSize="13" Foreground="#334155" LineHeight="20"/>
+                                </Grid>
+                                <Grid Margin="0,3">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                    <TextBlock Text="•" FontSize="15" Foreground="#EF4444" Margin="2,0,8,0" VerticalAlignment="Top"/>
+                                    <TextBlock Grid.Column="1" x:Name="TxtCard2_4" Text="Gỡ bỏ hoàn toàn OneDrive khỏi hệ thống và menu khởi động." TextWrapping="Wrap" FontSize="13" Foreground="#334155" LineHeight="20"/>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- CARD 3: Performance & Services -->
+                        <Border Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="12" Padding="16,14" Margin="0,0,0,12">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                                    <Border Width="28" Height="28" CornerRadius="6" Background="#F0FDF4" Margin="0,0,10,0">
+                                        <TextBlock FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Text="&#xE945;" FontSize="14" Foreground="#16A34A" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock x:Name="TxtCard3Title" Text="Tối ưu Hiệu năng &amp; Hơn 100 Dịch vụ" FontSize="14.5" FontWeight="Bold" Foreground="#0F172A" VerticalAlignment="Center"/>
+                                </StackPanel>
+                                <Border Height="1" Background="#E2E8F0" Margin="0,0,0,10"/>
+
+                                <Grid Margin="0,3">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                    <TextBlock Text="•" FontSize="15" Foreground="#16A34A" Margin="2,0,8,0" VerticalAlignment="Top"/>
+                                    <TextBlock Grid.Column="1" x:Name="TxtCard3_1" Text="Kích hoạt gói nguồn hiệu năng tối đa Ultimate Performance làm mặc định." TextWrapping="Wrap" FontSize="13" Foreground="#334155" LineHeight="20"/>
+                                </Grid>
+                                <Grid Margin="0,3">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                    <TextBlock Text="•" FontSize="15" Foreground="#16A34A" Margin="2,0,8,0" VerticalAlignment="Top"/>
+                                    <TextBlock Grid.Column="1" x:Name="TxtCard3_2" Text="Kích hoạt sẵn .NET Framework 3.5 (2.0 &amp; 3.0) trực tiếp từ bộ cài offline." TextWrapping="Wrap" FontSize="13" Foreground="#334155" LineHeight="20"/>
+                                </Grid>
+                                <Grid Margin="0,3">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                    <TextBlock Text="•" FontSize="15" Foreground="#16A34A" Margin="2,0,8,0" VerticalAlignment="Top"/>
+                                    <TextBlock Grid.Column="1" x:Name="TxtCard3_3" Text="Tối ưu hóa phân tách tiến trình svchost.exe dựa theo tổng dung lượng RAM vật lý của máy." TextWrapping="Wrap" FontSize="13" Foreground="#334155" LineHeight="20"/>
+                                </Grid>
+                                <Grid Margin="0,3">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                    <TextBlock Text="•" FontSize="15" Foreground="#16A34A" Margin="2,0,8,0" VerticalAlignment="Top"/>
+                                    <TextBlock Grid.Column="1" x:Name="TxtCard3_4" Text="Chuyển hơn 100 dịch vụ nền rườm rà sang Manual hoặc Disabled để giải phóng RAM &amp; CPU." TextWrapping="Wrap" FontSize="13" Foreground="#334155" LineHeight="20"/>
+                                </Grid>
+                                <Grid Margin="0,3">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                    <TextBlock Text="•" FontSize="15" Foreground="#16A34A" Margin="2,0,8,0" VerticalAlignment="Top"/>
+                                    <TextBlock Grid.Column="1" x:Name="TxtCard3_5" Text="Vô hiệu hóa và xóa sạch các tác vụ lịch trình Telemetry, CEIP theo dõi ngầm." TextWrapping="Wrap" FontSize="13" Foreground="#334155" LineHeight="20"/>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- CARD 4: UI & Tweaks -->
+                        <Border Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="12" Padding="16,14" Margin="0,0,0,12">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                                    <Border Width="28" Height="28" CornerRadius="6" Background="#FAF5FF" Margin="0,0,10,0">
+                                        <TextBlock FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Text="&#xE790;" FontSize="14" Foreground="#9333EA" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock x:Name="TxtCard4Title" Text="Giao diện &amp; Tiện ích Windows" FontSize="14.5" FontWeight="Bold" Foreground="#0F172A" VerticalAlignment="Center"/>
+                                </StackPanel>
+                                <Border Height="1" Background="#E2E8F0" Margin="0,0,0,10"/>
+
+                                <Grid Margin="0,3">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                    <TextBlock Text="•" FontSize="15" Foreground="#9333EA" Margin="2,0,8,0" VerticalAlignment="Top"/>
+                                    <TextBlock Grid.Column="1" x:Name="TxtCard4_1" Text="Khôi phục menu chuột phải cổ điển Windows 10 style trên Windows 11." TextWrapping="Wrap" FontSize="13" Foreground="#334155" LineHeight="20"/>
+                                </Grid>
+                                <Grid Margin="0,3">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                    <TextBlock Text="•" FontSize="15" Foreground="#9333EA" Margin="2,0,8,0" VerticalAlignment="Top"/>
+                                    <TextBlock Grid.Column="1" x:Name="TxtCard4_2" Text="Căn thanh Taskbar sang bên trái quen thuộc, dễ thao tác." TextWrapping="Wrap" FontSize="13" Foreground="#334155" LineHeight="20"/>
+                                </Grid>
+                                <Grid Margin="0,3">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                    <TextBlock Text="•" FontSize="15" Foreground="#9333EA" Margin="2,0,8,0" VerticalAlignment="Top"/>
+                                    <TextBlock Grid.Column="1" x:Name="TxtCard4_3" Text="Bật tùy chọn 'End Task' trực tiếp khi chuột phải vào icon ứng dụng trên thanh Taskbar." TextWrapping="Wrap" FontSize="13" Foreground="#334155" LineHeight="20"/>
+                                </Grid>
+                                <Grid Margin="0,3">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                    <TextBlock Text="•" FontSize="15" Foreground="#9333EA" Margin="2,0,8,0" VerticalAlignment="Top"/>
+                                    <TextBlock Grid.Column="1" x:Name="TxtCard4_4" Text="Mở File Explorer mặc định vào This PC thay vì Quick Access." TextWrapping="Wrap" FontSize="13" Foreground="#334155" LineHeight="20"/>
+                                </Grid>
+                                <Grid Margin="0,3">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                    <TextBlock Text="•" FontSize="15" Foreground="#9333EA" Margin="2,0,8,0" VerticalAlignment="Top"/>
+                                    <TextBlock Grid.Column="1" x:Name="TxtCard4_5" Text="Luôn hiển thị phần mở rộng của file (.exe, .txt...) và tắt tính năng gộp file theo ngày." TextWrapping="Wrap" FontSize="13" Foreground="#334155" LineHeight="20"/>
+                                </Grid>
+                                <Grid Margin="0,3">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                    <TextBlock Text="•" FontSize="15" Foreground="#9333EA" Margin="2,0,8,0" VerticalAlignment="Top"/>
+                                    <TextBlock Grid.Column="1" x:Name="TxtCard4_6" Text="Khôi phục trình xem ảnh huyền thoại Windows Photo Viewer làm ứng dụng mặc định siêu nhẹ." TextWrapping="Wrap" FontSize="13" Foreground="#334155" LineHeight="20"/>
+                                </Grid>
+                                <Grid Margin="0,3">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                    <TextBlock Text="•" FontSize="15" Foreground="#9333EA" Margin="2,0,8,0" VerticalAlignment="Top"/>
+                                    <TextBlock Grid.Column="1" x:Name="TxtCard4_7" Text="Thêm tính năng 'Take Ownership' vào menu chuột phải để chiếm quyền quản trị file dễ dàng." TextWrapping="Wrap" FontSize="13" Foreground="#334155" LineHeight="20"/>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- CARD 5: Gaming & Latency -->
+                        <Border Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="12" Padding="16,14" Margin="0,0,0,12">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                                    <Border Width="28" Height="28" CornerRadius="6" Background="#FFFBEB" Margin="0,0,10,0">
+                                        <TextBlock FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Text="&#xE7FC;" FontSize="14" Foreground="#D97706" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock x:Name="TxtCard5Title" Text="Tối ưu Gaming &amp; Độ trễ Thao tác" FontSize="14.5" FontWeight="Bold" Foreground="#0F172A" VerticalAlignment="Center"/>
+                                </StackPanel>
+                                <Border Height="1" Background="#E2E8F0" Margin="0,0,0,10"/>
+
+                                <Grid Margin="0,3">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                    <TextBlock Text="•" FontSize="15" Foreground="#D97706" Margin="2,0,8,0" VerticalAlignment="Top"/>
+                                    <TextBlock Grid.Column="1" x:Name="TxtCard5_1" Text="Ưu tiên tối đa tài nguyên GPU và CPU cho các tiến trình trò chơi (SystemProfile High Scheduling)." TextWrapping="Wrap" FontSize="13" Foreground="#334155" LineHeight="20"/>
+                                </Grid>
+                                <Grid Margin="0,3">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                    <TextBlock Text="•" FontSize="15" Foreground="#D97706" Margin="2,0,8,0" VerticalAlignment="Top"/>
+                                    <TextBlock Grid.Column="1" x:Name="TxtCard5_2" Text="Tắt tính năng Xbox GameDVR ghi hình chạy ngầm gây tụt FPS." TextWrapping="Wrap" FontSize="13" Foreground="#334155" LineHeight="20"/>
+                                </Grid>
+                                <Grid Margin="0,3">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                    <TextBlock Text="•" FontSize="15" Foreground="#D97706" Margin="2,0,8,0" VerticalAlignment="Top"/>
+                                    <TextBlock Grid.Column="1" x:Name="TxtCard5_3" Text="Tối ưu hóa phản hồi chuột, hỗ trợ sấy ghìm tâm súng PUBG mượt mà, tắt gia tốc chuột." TextWrapping="Wrap" FontSize="13" Foreground="#334155" LineHeight="20"/>
+                                </Grid>
+                                <Grid Margin="0,3">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                    <TextBlock Text="•" FontSize="15" Foreground="#D97706" Margin="2,0,8,0" VerticalAlignment="Top"/>
+                                    <TextBlock Grid.Column="1" x:Name="TxtCard5_4" Text="Tắt giới hạn băng thông mạng Multimedia (Network Throttling Index = Max)." TextWrapping="Wrap" FontSize="13" Foreground="#334155" LineHeight="20"/>
+                                </Grid>
+                                <Grid Margin="0,3">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                    <TextBlock Text="•" FontSize="15" Foreground="#D97706" Margin="2,0,8,0" VerticalAlignment="Top"/>
+                                    <TextBlock Grid.Column="1" x:Name="TxtCard5_5" Text="Tự động đóng ứng dụng bị treo khi tắt máy và tắt xóa pagefile giúp tắt máy siêu tốc." TextWrapping="Wrap" FontSize="13" Foreground="#334155" LineHeight="20"/>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- CARD 6: Security & Cleanup -->
+                        <Border Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="12" Padding="16,14" Margin="0,0,0,4">
+                            <StackPanel>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                                    <Border Width="28" Height="28" CornerRadius="6" Background="#F0FDF4" Margin="0,0,10,0">
+                                        <TextBlock FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Text="&#xEA18;" FontSize="14" Foreground="#059669" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock x:Name="TxtCard6Title" Text="Bảo mật, Quyền riêng tư &amp; Dọn dẹp" FontSize="14.5" FontWeight="Bold" Foreground="#0F172A" VerticalAlignment="Center"/>
+                                </StackPanel>
+                                <Border Height="1" Background="#E2E8F0" Margin="0,0,0,10"/>
+
+                                <Grid Margin="0,3">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                    <TextBlock Text="•" FontSize="15" Foreground="#059669" Margin="2,0,8,0" VerticalAlignment="Top"/>
+                                    <TextBlock Grid.Column="1" x:Name="TxtCard6_1" Text="Vô hiệu hóa tự động mã hóa ổ đĩa BitLocker (tránh rủi ro mất dữ liệu)." TextWrapping="Wrap" FontSize="13" Foreground="#334155" LineHeight="20"/>
+                                </Grid>
+                                <Grid Margin="0,3">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                    <TextBlock Text="•" FontSize="15" Foreground="#059669" Margin="2,0,8,0" VerticalAlignment="Top"/>
+                                    <TextBlock Grid.Column="1" x:Name="TxtCard6_2" Text="Tắt hoàn toàn quảng cáo, gợi ý ứng dụng và mẹo vặt trên Start Menu, Settings, Màn hình khóa." TextWrapping="Wrap" FontSize="13" Foreground="#334155" LineHeight="20"/>
+                                </Grid>
+                                <Grid Margin="0,3">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                    <TextBlock Text="•" FontSize="15" Foreground="#059669" Margin="2,0,8,0" VerticalAlignment="Top"/>
+                                    <TextBlock Grid.Column="1" x:Name="TxtCard6_3" Text="Tắt kết quả tìm kiếm web Bing trong thanh tìm kiếm Start Menu." TextWrapping="Wrap" FontSize="13" Foreground="#334155" LineHeight="20"/>
+                                </Grid>
+                                <Grid Margin="0,3">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                    <TextBlock Text="•" FontSize="15" Foreground="#059669" Margin="2,0,8,0" VerticalAlignment="Top"/>
+                                    <TextBlock Grid.Column="1" x:Name="TxtCard6_4" Text="Tắt hoàn toàn tính năng chụp màn hình &amp; AI Windows Recall trên Copilot+ PC." TextWrapping="Wrap" FontSize="13" Foreground="#334155" LineHeight="20"/>
+                                </Grid>
+                                <Grid Margin="0,3">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                    <TextBlock Text="•" FontSize="15" Foreground="#059669" Margin="2,0,8,0" VerticalAlignment="Top"/>
+                                    <TextBlock Grid.Column="1" x:Name="TxtCard6_5" Text="Tự động xóa sạch thư mục sao lưu cũ C:\Windows.old và các file cài đặt tạm Panther/Temp sau khi cài xong." TextWrapping="Wrap" FontSize="13" Foreground="#334155" LineHeight="20"/>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <!-- 3. FOOTER (Chuẩn Changelog 100%: Nền #F8FAFC, viền trên #E2E8F0, nút Close outline bên phải) -->
+                <Border Grid.Row="2" Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="0,1,0,0" Padding="24,14">
+                    <Button x:Name="BtnClose" Content="Đã hiểu" Style="{StaticResource ModalOutlineBtnStyle}" HorizontalAlignment="Right" Click="CloseButton_Click"/>
+                </Border>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

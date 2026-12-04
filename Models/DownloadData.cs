@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.IO;
@@ -19,6 +19,15 @@ namespace HyperLisUI.Models
         public string? IconPath { get; set; }
         public string? ChocoId { get; set; }
         public string? WingetId { get; set; }
+        public string? DirectUrl { get; set; }
+        public string? DirectUrlX64 { get; set; }
+        public string? DirectUrlX86 { get; set; }
+        public string? DirectUrlArm64 { get; set; }
+        public string? PortableFolder { get; set; }
+        public string? ExecutablePath { get; set; }
+        public string? ExecutableX64 { get; set; }
+        public string? ExecutableX86 { get; set; }
+        public string? ExecutableArm64 { get; set; }
 
         private bool _isSelected;
         public bool IsSelected
@@ -62,13 +71,23 @@ namespace HyperLisUI.Models
         public string? link { get; set; }
         public string? choco { get; set; }
         public string? winget { get; set; }
+        public string? directUrl { get; set; }
+        public string? directUrlX64 { get; set; }
+        public string? directUrlX86 { get; set; }
+        public string? directUrlArm64 { get; set; }
+        public string? portableFolder { get; set; }
+        public string? executablePath { get; set; }
+        public string? executableX64 { get; set; }
+        public string? executableX86 { get; set; }
+        public string? executableArm64 { get; set; }
     }
 
     public enum PackageManagerKind
     {
         Unknown,
         Chocolatey,
-        Winget
+        Winget,
+        DirectPortable
     }
 
     public enum CommandKind

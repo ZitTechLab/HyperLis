@@ -91,6 +91,7 @@ namespace HyperLisUI.Views.Components
 
                 var dateMap = new Dictionary<string, string>
                 {
+                    { "v1.0.8", "2026-12-04" },
                     { "v1.0.7", "2026-11-05" },
                     { "v1.0.6", "2026-10-20" },
                     { "v1.0.5", "2026-09-12" },

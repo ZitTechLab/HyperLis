@@ -3,6 +3,7 @@ using System.Diagnostics;
 using System.Windows;
 using System.Windows.Controls;
 using System.Threading.Tasks;
+using Microsoft.Win32;
 
 namespace HyperLisUI.Views
 {
@@ -38,6 +39,12 @@ namespace HyperLisUI.Views
             DisableTPMCheckCheck.Content = Helpers.LocalizationService.Get("chkDisableTPMCheck");
             EnableLongPathsCheck.Content = Helpers.LocalizationService.Get("chkEnableLongPaths");
             DisableSensorServicesCheck.Content = Helpers.LocalizationService.Get("chkDisableSensorServices");
+            if (EndTaskOnTaskbarChk != null) EndTaskOnTaskbarChk.Content = Helpers.LocalizationService.Get("chkExtendEndTask");
+            if (TakeOwnershipChk != null) TakeOwnershipChk.Content = Helpers.LocalizationService.Get("chkExtendTakeOwnership");
+            if (GodModeChk != null) GodModeChk.Content = Helpers.LocalizationService.Get("chkExtendGodMode");
+            if (VnTimeFormatChk != null) VnTimeFormatChk.Content = Helpers.LocalizationService.Get("chkExtendVnTime");
+            if (DisableUACChk != null) DisableUACChk.Content = Helpers.LocalizationService.Get("chkExtendDisableUAC");
+            if (DisableBitLockerChk != null) DisableBitLockerChk.Content = Helpers.LocalizationService.Get("chkExtendDisableBitLocker");
             
             // Dynamic Content for VBS / Volume Mixer
             if (Helpers.Utilities.IsWindows11)
@@ -113,6 +120,12 @@ namespace HyperLisUI.Views
             SetTooltip(EnableLongPathsCheck, "chkEnableLongPathsToolTip");
             SetTooltip(DisableSensorServicesCheck, "chkDisableSensorServicesToolTip");
             SetTooltip(VBSOrVolumeMixerCheck, Helpers.Utilities.IsWindows11 ? "chkVBSOrVolumeMixerToolTip" : "chkClassicVolumeMixerToolTip");
+            if (EndTaskOnTaskbarChk != null) SetTooltip(EndTaskOnTaskbarChk, "chkEndTaskOnTaskbarToolTip");
+            if (TakeOwnershipChk != null) SetTooltip(TakeOwnershipChk, "chkTakeOwnershipToolTip");
+            if (GodModeChk != null) SetTooltip(GodModeChk, "chkGodModeToolTip");
+            if (VnTimeFormatChk != null) SetTooltip(VnTimeFormatChk, "chkVnTimeFormatToolTip");
+            if (DisableUACChk != null) SetTooltip(DisableUACChk, "chkDisableUACToolTip");
+            if (DisableBitLockerChk != null) SetTooltip(DisableBitLockerChk, "chkDisableBitLockerToolTip");
 
             // Privacy
             SetTooltip(DisableTelemetryCheck, "chkDisableTelemetryToolTip");
@@ -1401,6 +1414,88 @@ namespace HyperLisUI.Views
                 DisableTelemetryCheck.IsChecked = Helpers.OptimizationHelper.IsTelemetryDisabled();
                 DisableSensorServicesCheck.IsChecked = Helpers.OptimizationHelper.IsSensorServicesDisabled();
                 EnableLongPathsCheck.IsChecked = Helpers.OptimizationHelper.IsLongPathsEnabled();
+
+                // Load states for moved System items
+                if (EndTaskOnTaskbarChk != null)
+                {
+                    try
+                    {
+                        using (var key = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced\TaskbarDeveloperSettings"))
+                        {
+                            EndTaskOnTaskbarChk.IsChecked = key != null && key.GetValue("TaskbarEndTask")?.ToString() == "1";
+                        }
+                    }
+                    catch { }
+                }
+
+                if (TakeOwnershipChk != null)
+                {
+                    try
+                    {
+                        using (var key = Registry.ClassesRoot.OpenSubKey(@"*\shell\runas"))
+                        {
+                            TakeOwnershipChk.IsChecked = key != null && key.GetValue("")?.ToString() == "Take Ownership";
+                        }
+                    }
+                    catch { }
+                }
+
+                if (GodModeChk != null)
+                {
+                    try
+                    {
+                        using (var key = Registry.ClassesRoot.OpenSubKey(@"DesktopBackground\Shell\ControlPanel"))
+                        {
+                            GodModeChk.IsChecked = key != null;
+                        }
+                    }
+                    catch { }
+                }
+
+                if (VnTimeFormatChk != null)
+                {
+                    try
+                    {
+                        using (var key = Registry.CurrentUser.OpenSubKey(@"Control Panel\International"))
+                        {
+                            VnTimeFormatChk.IsChecked = key != null && key.GetValue("sShortDate")?.ToString() == "dd/MM/yyyy" && key.GetValue("s1159")?.ToString() == "SA";
+                        }
+                    }
+                    catch { }
+                }
+
+                if (DisableUACChk != null)
+                {
+                    try
+                    {
+                        using (var key = Registry.LocalMachine.OpenSubKey(@"SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System"))
+                        {
+                            DisableUACChk.IsChecked = key != null && key.GetValue("EnableLUA")?.ToString() == "0";
+                        }
+                    }
+                    catch { }
+                }
+
+                // Check BitLocker Status asynchronously
+                Task.Run(() =>
+                {
+                    try 
+                    {
+                        var result = Helpers.Utilities.RunCommandWithOutput("powershell -Command \"Get-BitLockerVolume | Where-Object { $_.ProtectionStatus -eq 'On' }\"");
+                        bool isAllDisabled = string.IsNullOrWhiteSpace(result.Output);
+
+                        Dispatcher.Invoke(() =>
+                        {
+                            if (DisableBitLockerChk != null)
+                            {
+                                _suppressEvent = true;
+                                DisableBitLockerChk.IsChecked = isAllDisabled;
+                                _suppressEvent = false;
+                            }
+                        });
+                    }
+                    catch { }
+                });
                 if (Helpers.Utilities.IsWindows11)
                 {
                     DisableTPMCheckCheck.Visibility = Visibility.Visible; // Ensure visibility for Win11
@@ -1744,6 +1839,388 @@ namespace HyperLisUI.Views
                 _suppressEvent = true;
                 if (sender is CheckBox chk) chk.IsChecked = true;
                 _suppressEvent = false;
+            }
+        }
+        private void EndTaskOnTaskbar_Checked(object sender, RoutedEventArgs e)
+        {
+            if (_suppressEvent) return;
+            try
+            {
+                using (var key = Registry.CurrentUser.CreateSubKey(@"Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced\TaskbarDeveloperSettings"))
+                {
+                    key?.SetValue("TaskbarEndTask", 1, RegistryValueKind.DWord);
+                }
+            }
+            catch (Exception ex)
+            {
+                Components.CustomMessageBoxWindow.Show($"Failed to enable End Task: {ex.Message}", "Error");
+            }
+        }
+
+        private void EndTaskOnTaskbar_Unchecked(object sender, RoutedEventArgs e)
+        {
+            if (_suppressEvent) return;
+            try
+            {
+                using (var key = Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced\TaskbarDeveloperSettings", true))
+                {
+                    key?.DeleteValue("TaskbarEndTask", false);
+                }
+            }
+            catch (Exception ex)
+            {
+                Components.CustomMessageBoxWindow.Show($"Failed to disable End Task: {ex.Message}", "Error");
+            }
+        }
+
+        private void TakeOwnership_Checked(object sender, RoutedEventArgs e)
+        {
+            if (_suppressEvent) return;
+            if (!Helpers.Utilities.IsAdministrator)
+            {
+                Components.CustomMessageBoxWindow.Show(Helpers.LocalizationService.Get("msgExtendAdminRequired"), Helpers.LocalizationService.Get("msgExtendError"));
+                if (sender is CheckBox chk)
+                {
+                    _suppressEvent = true;
+                    chk.IsChecked = false;
+                    _suppressEvent = false;
+                }
+                return;
+            }
+            try
+            {
+                // Files (*\shell\runas)
+                using (var key = Registry.ClassesRoot.CreateSubKey(@"*\shell\runas"))
+                {
+                    key?.SetValue("", "Take Ownership");
+                    key?.SetValue("NoWorkingDirectory", "");
+                }
+                using (var key = Registry.ClassesRoot.CreateSubKey(@"*\shell\runas\command"))
+                {
+                    key?.SetValue("", "cmd.exe /c takeown /f \"%1\" && icacls \"%1\" /grant administrators:F");
+                    key?.SetValue("IsolatedCommand", "cmd.exe /c takeown /f \"%1\" && icacls \"%1\" /grant administrators:F");
+                }
+
+                // Directories (Directory\shell\runas)
+                using (var key = Registry.ClassesRoot.CreateSubKey(@"Directory\shell\runas"))
+                {
+                    key?.SetValue("", "Take Ownership");
+                    key?.SetValue("NoWorkingDirectory", "");
+                }
+                using (var key = Registry.ClassesRoot.CreateSubKey(@"Directory\shell\runas\command"))
+                {
+                    key?.SetValue("", "cmd.exe /c takeown /f \"%1\" /r /d y && icacls \"%1\" /grant administrators:F /t");
+                    key?.SetValue("IsolatedCommand", "cmd.exe /c takeown /f \"%1\" /r /d y && icacls \"%1\" /grant administrators:F /t");
+                }
+            }
+            catch (Exception ex)
+            {
+                Components.CustomMessageBoxWindow.Show($"Failed to enable Take Ownership: {ex.Message}", "Error");
+            }
+        }
+
+        private void TakeOwnership_Unchecked(object sender, RoutedEventArgs e)
+        {
+            if (_suppressEvent) return;
+            if (!Helpers.Utilities.IsAdministrator)
+            {
+                Components.CustomMessageBoxWindow.Show(Helpers.LocalizationService.Get("msgExtendAdminRequired"), Helpers.LocalizationService.Get("msgExtendError"));
+                if (sender is CheckBox chk)
+                {
+                    _suppressEvent = true;
+                    chk.IsChecked = true;
+                    _suppressEvent = false;
+                }
+                return;
+            }
+            try
+            {
+                Registry.ClassesRoot.DeleteSubKeyTree(@"*\shell\runas", false);
+                Registry.ClassesRoot.DeleteSubKeyTree(@"Directory\shell\runas", false);
+            }
+            catch (Exception ex)
+            {
+                Components.CustomMessageBoxWindow.Show($"Failed to disable Take Ownership: {ex.Message}", "Error");
+            }
+        }
+
+        private void DisableUAC_Checked(object sender, RoutedEventArgs e)
+        {
+            if (_suppressEvent) return;
+            if (!Helpers.Utilities.IsAdministrator)
+            {
+                Components.CustomMessageBoxWindow.Show(Helpers.LocalizationService.Get("msgExtendAdminRequired"), Helpers.LocalizationService.Get("msgExtendError"));
+                if (sender is CheckBox chk)
+                {
+                    _suppressEvent = true;
+                    chk.IsChecked = false;
+                    _suppressEvent = false;
+                }
+                return;
+            }
+            try
+            {
+                using (var key = Registry.LocalMachine.CreateSubKey(@"SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System"))
+                {
+                    if (key != null)
+                    {
+                        key.SetValue("EnableLUA", 0, RegistryValueKind.DWord);
+                        key.SetValue("ConsentPromptBehaviorAdmin", 0, RegistryValueKind.DWord);
+                        key.SetValue("PromptOnSecureDesktop", 0, RegistryValueKind.DWord);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Components.CustomMessageBoxWindow.Show($"Failed to Disable UAC: {ex.Message}", "Error");
+            }
+        }
+
+        private void DisableUAC_Unchecked(object sender, RoutedEventArgs e)
+        {
+            if (_suppressEvent) return;
+            if (!Helpers.Utilities.IsAdministrator)
+            {
+                Components.CustomMessageBoxWindow.Show(Helpers.LocalizationService.Get("msgExtendAdminRequired"), Helpers.LocalizationService.Get("msgExtendError"));
+                if (sender is CheckBox chk)
+                {
+                    _suppressEvent = true;
+                    chk.IsChecked = true;
+                    _suppressEvent = false;
+                }
+                return;
+            }
+            try
+            {
+                using (var key = Registry.LocalMachine.CreateSubKey(@"SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System"))
+                {
+                    if (key != null)
+                    {
+                        key.SetValue("EnableLUA", 1, RegistryValueKind.DWord);
+                        key.SetValue("ConsentPromptBehaviorAdmin", 5, RegistryValueKind.DWord);
+                        key.SetValue("PromptOnSecureDesktop", 1, RegistryValueKind.DWord);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Components.CustomMessageBoxWindow.Show($"Failed to Enable UAC: {ex.Message}", "Error");
+            }
+        }
+
+        private async void DisableBitLocker_Checked(object sender, RoutedEventArgs e)
+        {
+            if (_suppressEvent) return;
+            if (!Helpers.Utilities.IsAdministrator)
+            {
+                Components.CustomMessageBoxWindow.Show(Helpers.LocalizationService.Get("msgExtendAdminRequired"), Helpers.LocalizationService.Get("msgExtendError"));
+                if (sender is CheckBox chk)
+                {
+                    _suppressEvent = true;
+                    chk.IsChecked = false;
+                    _suppressEvent = false;
+                }
+                return;
+            }
+
+            var mainWindow = Window.GetWindow(this) as MainWindow;
+            if (mainWindow != null) mainWindow.ShowLoading("Disabling BitLocker...", 0, 0);
+
+            await Task.Run(() =>
+            {
+                try
+                {
+                    var result = Helpers.Utilities.RunCommandWithOutput("powershell -Command \"Get-BitLockerVolume | Where-Object { $_.ProtectionStatus -eq 'On' } | ForEach-Object { Disable-BitLocker -MountPoint $_.MountPoint }\"");
+                    var check = Helpers.Utilities.RunCommandWithOutput("powershell -Command \"Get-BitLockerVolume | Where-Object { $_.ProtectionStatus -eq 'On' }\"");
+
+                    Dispatcher.Invoke(() =>
+                    {
+                        if (!string.IsNullOrWhiteSpace(check.Output))
+                        {
+                            Components.CustomMessageBoxWindow.Show("Decryption started. This may take some time in the background.", "Info");
+                        }
+                    });
+                }
+                catch (Exception ex)
+                {
+                    Dispatcher.Invoke(() => Components.CustomMessageBoxWindow.Show($"Failed to run BitLocker command: {ex.Message}", "Error"));
+                }
+                finally
+                {
+                    Dispatcher.Invoke(() =>
+                    {
+                        if (mainWindow != null) mainWindow.HideLoading();
+                    });
+                }
+            });
+        }
+
+        private void DisableBitLocker_Unchecked(object sender, RoutedEventArgs e)
+        {
+            if (_suppressEvent) return;
+            Components.CustomMessageBoxWindow.Show("To enable BitLocker again, please use Windows Settings or Control Panel as it requires password/key setup.", "Information");
+        }
+
+        private void GodMode_Checked(object sender, RoutedEventArgs e)
+        {
+            if (_suppressEvent) return;
+            if (!Helpers.Utilities.IsAdministrator)
+            {
+                Components.CustomMessageBoxWindow.Show(Helpers.LocalizationService.Get("msgExtendAdminRequired"), Helpers.LocalizationService.Get("msgExtendError"));
+                if (sender is CheckBox chk)
+                {
+                    _suppressEvent = true;
+                    chk.IsChecked = false;
+                    _suppressEvent = false;
+                }
+                return;
+            }
+            try
+            {
+                using (var key = Registry.ClassesRoot.CreateSubKey(@"DesktopBackground\Shell\ControlPanel"))
+                {
+                    key?.SetValue("MUIVerb", "Control Panel");
+                    key?.SetValue("SubCommands", "");
+                    key?.SetValue("Icon", "imageres.dll,-27");
+                    key?.SetValue("Position", "Middle");
+                }
+
+                using (var key = Registry.ClassesRoot.CreateSubKey(@"DesktopBackground\Shell\ControlPanel\shell\001menu"))
+                {
+                    key?.SetValue("", "Category view");
+                }
+                using (var key = Registry.ClassesRoot.CreateSubKey(@"DesktopBackground\Shell\ControlPanel\shell\001menu\command"))
+                {
+                    key?.SetValue("", "explorer.exe shell:::{26EE0668-A00A-44D7-9371-BEB064C98683}");
+                }
+
+                using (var key = Registry.ClassesRoot.CreateSubKey(@"DesktopBackground\Shell\ControlPanel\shell\002menu"))
+                {
+                    key?.SetValue("", "Icons view");
+                }
+                using (var key = Registry.ClassesRoot.CreateSubKey(@"DesktopBackground\Shell\ControlPanel\shell\002menu\command"))
+                {
+                    key?.SetValue("", "explorer.exe shell:::{21EC2020-3AEA-1069-A2DD-08002B30309D}");
+                }
+
+                using (var key = Registry.ClassesRoot.CreateSubKey(@"DesktopBackground\Shell\ControlPanel\shell\003menu"))
+                {
+                    key?.SetValue("", "All Tasks (God mode)");
+                }
+                using (var key = Registry.ClassesRoot.CreateSubKey(@"DesktopBackground\Shell\ControlPanel\shell\003menu\command"))
+                {
+                    key?.SetValue("", "explorer.exe shell:::{ED7BA470-8E54-465E-825C-99712043E01C}");
+                }
+            }
+            catch (Exception ex)
+            {
+                Components.CustomMessageBoxWindow.Show($"Failed to enable God Mode: {ex.Message}", "Error");
+            }
+        }
+
+        private void GodMode_Unchecked(object sender, RoutedEventArgs e)
+        {
+            if (_suppressEvent) return;
+            if (!Helpers.Utilities.IsAdministrator)
+            {
+                Components.CustomMessageBoxWindow.Show(Helpers.LocalizationService.Get("msgExtendAdminRequired"), Helpers.LocalizationService.Get("msgExtendError"));
+                if (sender is CheckBox chk)
+                {
+                    _suppressEvent = true;
+                    chk.IsChecked = true;
+                    _suppressEvent = false;
+                }
+                return;
+            }
+            try
+            {
+                Registry.ClassesRoot.DeleteSubKeyTree(@"DesktopBackground\Shell\ControlPanel", false);
+            }
+            catch (Exception ex)
+            {
+                Components.CustomMessageBoxWindow.Show($"Failed to disable God Mode: {ex.Message}", "Error");
+            }
+        }
+
+        private void VnTimeFormat_Checked(object sender, RoutedEventArgs e)
+        {
+            if (_suppressEvent) return;
+            try
+            {
+                using (var key = Registry.CurrentUser.CreateSubKey(@"Control Panel\International"))
+                {
+                    if (key != null)
+                    {
+                        key.SetValue("LocaleName", "vi-VN");
+                        key.SetValue("sShortDate", "dd/MM/yyyy");
+                        key.SetValue("sLongDate", "dd MMMM yyyy");
+                        key.SetValue("sShortTime", "h:mm tt");
+                        key.SetValue("sTimeFormat", "h:mm:ss tt");
+                        key.SetValue("s1159", "SA");
+                        key.SetValue("s2359", "CH");
+                        key.SetValue("iFirstDayOfWeek", "0");
+                    }
+                }
+
+                if (Helpers.Utilities.IsAdministrator)
+                {
+                    using (var key = Registry.Users.CreateSubKey(@".DEFAULT\Control Panel\International"))
+                    {
+                        if (key != null)
+                        {
+                            key.SetValue("LocaleName", "vi-VN");
+                            key.SetValue("sShortDate", "dd/MM/yyyy");
+                            key.SetValue("sLongDate", "dd MMMM yyyy");
+                            key.SetValue("sShortTime", "h:mm tt");
+                            key.SetValue("sTimeFormat", "h:mm:ss tt");
+                            key.SetValue("s1159", "SA");
+                            key.SetValue("s2359", "CH");
+                            key.SetValue("iFirstDayOfWeek", "0");
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Components.CustomMessageBoxWindow.Show($"Failed to Enable Vietnamese Time Format: {ex.Message}", "Error");
+            }
+        }
+
+        private void VnTimeFormat_Unchecked(object sender, RoutedEventArgs e)
+        {
+            if (_suppressEvent) return;
+            try
+            {
+                using (var key = Registry.CurrentUser.OpenSubKey(@"Control Panel\International", true))
+                {
+                    if (key != null)
+                    {
+                        string[] keysToDelete = { "sShortDate", "sLongDate", "sShortTime", "sTimeFormat", "s1159", "s2359", "iFirstDayOfWeek" };
+                        foreach (var k in keysToDelete)
+                        {
+                            try { key.DeleteValue(k); } catch { }
+                        }
+                    }
+                }
+
+                if (Helpers.Utilities.IsAdministrator)
+                {
+                    using (var key = Registry.Users.OpenSubKey(@".DEFAULT\Control Panel\International", true))
+                    {
+                        if (key != null)
+                        {
+                            string[] keysToDelete = { "sShortDate", "sLongDate", "sShortTime", "sTimeFormat", "s1159", "s2359", "iFirstDayOfWeek" };
+                            foreach (var k in keysToDelete)
+                            {
+                                try { key.DeleteValue(k); } catch { }
+                            }
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Components.CustomMessageBoxWindow.Show($"Failed to Reset Time Format: {ex.Message}", "Error");
             }
         }
     }

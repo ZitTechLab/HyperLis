@@ -101,10 +101,16 @@
                     <CheckBox x:Name="DisableMyPeopleCheck" Content="Disable My People" Style="{StaticResource ToggleSwitchStyle}" Margin="0,8" Checked="DisableMyPeopleCheck_Checked" Unchecked="DisableMyPeopleCheck_Unchecked"/>
                     <CheckBox x:Name="DisableTPMCheckCheck" Content="Disable TPM 2.0 Check" Style="{StaticResource ToggleSwitchStyle}" Margin="0,8" Visibility="Collapsed" Checked="DisableTPMCheckCheck_Checked" Unchecked="DisableTPMCheckCheck_Unchecked"/>
                     <CheckBox x:Name="EnableLongPathsCheck" Content="Enable Long Paths" Style="{StaticResource ToggleSwitchStyle}" Margin="0,8" Checked="EnableLongPathsCheck_Checked" Unchecked="EnableLongPathsCheck_Unchecked"/>
+                    <CheckBox x:Name="EndTaskOnTaskbarChk" Content="End task in Taskbar" Style="{StaticResource ToggleSwitchStyle}" Margin="0,8" Checked="EndTaskOnTaskbar_Checked" Unchecked="EndTaskOnTaskbar_Unchecked"/>
+                    <CheckBox x:Name="TakeOwnershipChk" Content="&quot;Take Ownership&quot; in Right click" Style="{StaticResource ToggleSwitchStyle}" Margin="0,8" Checked="TakeOwnership_Checked" Unchecked="TakeOwnership_Unchecked"/>
+                    <CheckBox x:Name="GodModeChk" Content="&quot;God Mode&quot; in Right click" Style="{StaticResource ToggleSwitchStyle}" Margin="0,8" Checked="GodMode_Checked" Unchecked="GodMode_Unchecked"/>
                 </StackPanel>
                 <StackPanel Grid.Column="1">
                     <CheckBox x:Name="DisableSensorServicesCheck" Content="Disable Sensor Services" Style="{StaticResource ToggleSwitchStyle}" Margin="0,8" Checked="DisableSensorServicesCheck_Checked" Unchecked="DisableSensorServicesCheck_Unchecked"/>
                     <CheckBox x:Name="VBSOrVolumeMixerCheck" Content="Disable Virtualization Based Security" Style="{StaticResource ToggleSwitchStyle}" Margin="0,8" Checked="VBSOrVolumeMixerCheck_Checked" Unchecked="VBSOrVolumeMixerCheck_Unchecked"/>
+                    <CheckBox x:Name="VnTimeFormatChk" Content="Vietnamese Time Format" Style="{StaticResource ToggleSwitchStyle}" Margin="0,8" Checked="VnTimeFormat_Checked" Unchecked="VnTimeFormat_Unchecked"/>
+                    <CheckBox x:Name="DisableUACChk" Content="Disable UAC" Style="{StaticResource ToggleSwitchStyle}" Margin="0,8" Checked="DisableUAC_Checked" Unchecked="DisableUAC_Unchecked"/>
+                    <CheckBox x:Name="DisableBitLockerChk" Content="Disable BitLocker" Style="{StaticResource ToggleSwitchStyle}" Margin="0,8" Checked="DisableBitLocker_Checked" Unchecked="DisableBitLocker_Unchecked"/>
                 </StackPanel>
             </Grid>
 

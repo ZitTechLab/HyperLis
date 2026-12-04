@@ -1,0 +1,38 @@
+﻿2026-10-23 08:13:41, Error                 MOUPG  CUnattendManager::Initialize(90): Result = 0x80070490[gle=0x00000002]
+2026-10-23 08:13:42, Error                 MOUPG  CMoSetupOneSettingsHelperT<class CEmptyType>::InitializeSettings(324): Result = 0x80072EE7
+2026-10-23 08:13:42, Error                 MOUPG  CSetupHost::InitializeOneSettings(1628): Result = 0x80072EE7
+2026-10-23 08:13:42, Error                 MOUPG  SetupHost: OneSettings initialization failed: [0x80072EE7]
+2026-10-23 08:13:42, Error                 MOUPG  CSetupManager::GetWuIdFromRegistry(14127): Result = 0x80070002
+2026-10-23 08:16:14, Error                 MOUPG  CDlpActionProductKeyValidate::ReportDownlevelInstallChannel(3648): Result = 0x80070490
+2026-10-23 08:16:14, Error                 MOUPG  ProductKey: Failed to report Host OS channel to telemetry.
+2026-10-23 08:16:36, Error                 CONX   hwreqchk: ERROR,Windows::Compat::HardwareRequirements::HardwareRequirementSettings::IsMeteredConnection,37,Failed to get NetworkCostType assuming metered network [0x80040154].
+
+2026-10-23 08:16:36, Error                 CONX   hwreqchk: ERROR,Windows::Compat::HardwareRequirements::HardwareRequirementSettings::GetSettingsFromEndpoint,252,Failed to retrieve Sqm DeviceId: [0x80070002].
+
+2026-10-23 08:16:36, Error                 CONX   hwreqchk: ERROR,Windows::Compat::HardwareRequirements::HardwareRequirementSettings::GetSettings,102,Failed to get settings from endpoint [0x80070002].
+
+2026-10-23 08:16:36, Error                 CONX   hwreqchk: ERROR,ProcessJson,606,Unable to GetSettings [0x80070002]
+
+2026-10-23 08:16:36, Error                 CONX   hwreqchk: ERROR,Windows::Compat::HardwareRequirements::HardwareRequirementSettings::IsMeteredConnection,37,Failed to get NetworkCostType assuming metered network [0x80040154].
+
+2026-10-23 08:16:36, Error                 CONX   hwreqchk: ERROR,Windows::Compat::HardwareRequirements::HardwareRequirementSettings::GetSettingsFromEndpoint,252,Failed to retrieve Sqm DeviceId: [0x80070002].
+
+2026-10-23 08:16:36, Error                 CONX   hwreqchk: ERROR,Windows::Compat::HardwareRequirements::HardwareRequirementSettings::GetSettings,102,Failed to get settings from endpoint [0x80070002].
+
+2026-10-23 08:16:36, Error                 CONX   hwreqchk: ERROR,ProcessJson,606,Unable to GetSettings [0x80070002]
+
+2026-10-23 08:18:18, Error                 SP     CNewSystem::PreInitialize: FveCheckSuspendBitLockerOnUpgrade failed: 0x8031004a, assuming auto-unlock is not supported
+2026-10-23 08:23:25, Error                 IBSLIB     BCD: Failed to add system store from file. File: \Device\HarddiskVolume1\EFI\Microsoft\Boot\BCD Status: c000000f[gle=0x00000002]
+2026-10-23 08:23:25, Error                 SP         BFSVC: AddBootmgrLast and PreserveBootOrder options are ignored when custom volume is specified
+2026-10-23 08:23:26, Error                 SP         BFSVC: AddBootmgrLast and PreserveBootOrder options are ignored when custom volume is specified
+2026-10-23 08:23:26, Error                            PITR::RemoveAllSnapshots: X:\windows\System32\OOBE\PITR.dll not found. Error: 0x80070490[gle=0x00000002]
+2026-10-23 08:23:26, Error                 SP         Failed to remove PITR snapshots. Error: 0x80070490[gle=0x00000002]
+2026-10-23 08:23:26, Error                        Service DiagTrack is not available
+2026-10-23 08:24:09, Error                            [SetupPlatform.exe] System disks found
+2026-10-23 08:25:51, Error                        [setup.exe] System disks found
+2026-10-23 08:26:18, Error                 SP     SPRestoreBootTimeout: Failed to read the boot manager timeout from file: C:\$WINDOWS.~BT\Sources\SetupPlatform.ini. Error: 0x80070002[gle=0x00000002]
+2026-10-23 08:26:19, Error                        SppDeleteSnapshots failed. hr = 0x800401f0
+2026-10-23 08:26:28, Error                 MOUPG  CUnattendManager::Initialize(90): Result = 0x80070490[gle=0x00000001]
+2026-10-23 08:26:28, Error                 MOUPG  CSetupManager::GetWuIdFromRegistry(14127): Result = 0x80070002[gle=0x00000003]
+2026-10-23 01:02:14, Error      [0x09006c] PANTHR InitializeModule - Failed to find entry point Module_Init_StorageConfiguration[gle=0x0000007f]
+2026-10-23 01:02:14, Error      [0x0601d6] IBS    InstallWindows:WdsExecuteWorkQueue failed!!![gle=0x0000007f]

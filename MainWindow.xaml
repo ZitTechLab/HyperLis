@@ -160,7 +160,7 @@
                         <RowDefinition Height="*"/>   <!-- Content -->
                     </Grid.RowDefinitions>
                     <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="280"/> <!-- Sidebar -->
+                        <ColumnDefinition Width="295"/> <!-- Sidebar -->
                         <ColumnDefinition Width="*"/>   <!-- Main Content -->
                         <ColumnDefinition Width="320"/> <!-- Description Panel -->
                     </Grid.ColumnDefinitions>
@@ -192,11 +192,11 @@
 
                     <!-- Header Controls (Right) -->
                     <StackPanel Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,25,0">
-                        <Button Height="42" Margin="0,0,15,0" Padding="30,0" Click="GlobalRestart_Click" FocusVisualStyle="{x:Null}">
+                        <Button x:Name="BtnGlobalRestart" Content="⟳ Restart to apply changes" Height="42" Margin="0,0,15,0" Padding="30,0" Click="GlobalRestart_Click" FocusVisualStyle="{x:Null}">
                             <Button.Template>
                                 <ControlTemplate TargetType="Button">
                                     <Border x:Name="border" Background="{TemplateBinding Background}" CornerRadius="21" Padding="{TemplateBinding Padding}">
-                                        <TextBlock Text="⟳ Restart to apply changes" VerticalAlignment="Center" HorizontalAlignment="Center" FontSize="17" FontWeight="Medium"/>
+                                        <TextBlock Text="{TemplateBinding Content}" VerticalAlignment="Center" HorizontalAlignment="Center" FontSize="17" FontWeight="Medium"/>
                                     </Border>
                                     <ControlTemplate.Triggers>
                                         <Trigger Property="IsMouseOver" Value="True">
@@ -219,38 +219,193 @@
                                 </Style>
                             </Button.Style>
                         </Button>
-                        <Button x:Name="SettingsButton" Content="&#xF8B0;" FontFamily="Segoe MDL2 Assets" Click="SettingsButton_Click" Style="{StaticResource WindowControlButtonStyle}" Margin="5,0"/>
                         <Button Content="—" Click="MinimizeButton_Click" Style="{StaticResource WindowControlButtonStyle}" FontSize="22" Margin="5,0"/>
                         <Button Content="✕" Click="CloseButton_Click" Style="{StaticResource WindowControlButtonStyle}" FontSize="18" Margin="5,0"/>
                     </StackPanel>
 
                     <!-- SIDEBAR -->
-                    <!-- SIDEBAR -->
                     <Border Grid.Row="1" Grid.Column="0" Background="#40FFFFFF" CornerRadius="15" Margin="15,20,5,20" Padding="0,10">
-                        <ScrollViewer VerticalScrollBarVisibility="Hidden" Margin="0,0">
-                            <StackPanel>
-                                <RadioButton x:Name="NavDashboard" IsChecked="True" Content="Dashboard" Tag="&#xE80F;" Style="{StaticResource MenuButtonStyle}" Checked="Dashboard_Checked"/>
-                                <RadioButton x:Name="NavGeneral" Content="General" Tag="&#xF8B0;" Style="{StaticResource MenuButtonStyle}" Checked="General_Checked"/>
-                                <RadioButton x:Name="NavWindows" Content="Windows" Style="{StaticResource WindowsMenuButtonStyle}" Checked="Windows_Checked"/>
-                                <RadioButton x:Name="NavUWPApps" Content="UWP Apps" Tag="&#xE71D;" Style="{StaticResource MenuButtonStyle}" Checked="UWPApps_Checked"/>
-                                <RadioButton x:Name="NavStartup" Content="Startup Apps" Tag="&#xEC4A;" Style="{StaticResource MenuButtonStyle}" Checked="Startup_Checked"/>
-                                <RadioButton x:Name="NavDownload" Content="Download" Style="{StaticResource DownloadMenuButtonStyle}" Checked="Download_Checked"/>
-                                <RadioButton x:Name="NavCleaning" Content="Cleaning" Tag="&#xE74D;" Style="{StaticResource MenuButtonStyle}" Checked="Cleaning_Checked"/>
-                                <RadioButton x:Name="NavNetwork" Content="Network" Tag="&#xE909;" Style="{StaticResource MenuButtonStyle}" Checked="Network_Checked"/>
-                                <RadioButton x:Name="NavUSBBoot" Content="USB Boot" Tag="&#xE88E;" Style="{StaticResource MenuButtonStyle}" Checked="USBBoot_Checked"/>
-                                <RadioButton x:Name="NavHardware" Content="Hardware Info" Tag="&#xE946;" Style="{StaticResource MenuButtonStyle}" Checked="HardwareInfo_Checked"/>
-                                <RadioButton x:Name="NavLicense" Content="License" Tag="&#xE8D7;" Style="{StaticResource MenuButtonStyle}" Checked="License_Checked"/>
-                                <RadioButton x:Name="NavConvertSKU" Content="Convert SKUs" Tag="&#xE8B1;" Style="{StaticResource MenuButtonStyle}" Checked="ConvertSKU_Checked"/>
-                                <RadioButton x:Name="NavOffice" Content="Office" Tag="&#xE9F9;" Style="{StaticResource MenuButtonStyle}" Checked="Office_Checked"/>
-                                <RadioButton x:Name="NavExtendFeatures" Content="Extend Features" Tag="&#xE700;" Style="{StaticResource MenuButtonStyle}" Checked="ExtendFeatures_Checked"/>
-                                <RadioButton x:Name="NavWSAP" Content="WSAP" Tag="&#xE74C;" Style="{StaticResource MenuButtonStyle}" Checked="WSAP_Checked"/>
-                                
-                                <RadioButton x:Name="NavPrinterErrors" Content="Printer Errors" Tag="&#xF56D;" Style="{StaticResource MenuButtonStyle}" Checked="PrinterErrors_Checked"/>
-                                <RadioButton x:Name="NavWindowsErrors" Content="Windows Errors" Tag="&#xED15;" Style="{StaticResource MenuButtonStyle}" Checked="WindowsErrors_Checked"/>
-                                <RadioButton x:Name="NavGameConfigs" Content="Game Configs" Style="{StaticResource GameMenuButtonStyle}" Checked="GameConfigs_Checked" Visibility="Collapsed"/>
-                                <RadioButton x:Name="NavFixGame" Content="Fix game errors" Tag="&#xE90F;" Style="{StaticResource MenuButtonStyle}" Checked="FixGameErrors_Checked" Visibility="Collapsed"/>
-                            </StackPanel>
-                        </ScrollViewer>
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <!-- Navigation Scrollable Area -->
+                            <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto" Margin="0,0">
+                                <StackPanel x:Name="SidebarNavContainer">
+
+                                    <!-- DASHBOARD (Top Standalone Item) -->
+                                    <RadioButton x:Name="NavDashboard" 
+                                                 GroupName="NavMainTabs"
+                                                 IsChecked="True" 
+                                                 Content="Dashboard" 
+                                                 Tag="{StaticResource LucideHouse}" 
+                                                 Style="{StaticResource NavDashboardButtonStyle}" 
+                                                 Checked="Dashboard_Checked"/>
+
+                                    <!-- DIVIDER -->
+                                    <Border Height="1" Background="#20000000" Margin="14,6,14,8"/>
+
+                                    <!-- GROUP 1: OPTIMIZATION -->
+                                    <Border x:Name="HeaderOptimization" CornerRadius="12" Margin="8,2" Padding="0" Background="Transparent">
+                                        <Button Click="GroupOptimization_Click" Style="{StaticResource NavGroupHeaderButtonStyle}">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="30"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="22"/>
+                                                </Grid.ColumnDefinitions>
+                                                <Path Grid.Column="0" Data="{StaticResource LucideGauge}" Stroke="#3E5668" StrokeThickness="1.9" Width="20" Height="20" HorizontalAlignment="Left" VerticalAlignment="Center" Stretch="Uniform" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+                                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="4,0,0,0">
+                                                    <TextBlock x:Name="LblGroupOptimization" Text="Tối ưu hóa" FontSize="15" FontWeight="SemiBold" Foreground="#172027"/>
+                                                    <TextBlock x:Name="LblGroupOptimizationSub" Text="Tối ưu hiệu năng" FontSize="12" Foreground="#687582" Margin="0,2,0,0"/>
+                                                </StackPanel>
+                                                <Path x:Name="ChevronOptimization" Grid.Column="2" Data="{StaticResource LucideChevronDown}" Stroke="#86929D" StrokeThickness="2" Width="14" Height="14" HorizontalAlignment="Right" VerticalAlignment="Center" Stretch="Uniform" RenderTransformOrigin="0.5,0.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round">
+                                                    <Path.RenderTransform>
+                                                        <RotateTransform Angle="0"/>
+                                                    </Path.RenderTransform>
+                                                </Path>
+                                            </Grid>
+                                        </Button>
+                                    </Border>
+                                    <StackPanel x:Name="PanelOptimization" Visibility="Collapsed" Margin="24,0,8,6">
+                                        <RadioButton x:Name="NavGeneral" GroupName="NavMainTabs" Content="General" Tag="{StaticResource LucideSlidersHorizontal}" Style="{StaticResource NavChildButtonStyle}" Checked="General_Checked"/>
+                                        <RadioButton x:Name="NavWindows" GroupName="NavMainTabs" Content="Windows" Tag="{StaticResource LucideMonitor}" Style="{StaticResource NavChildButtonStyle}" Checked="Windows_Checked"/>
+                                        <RadioButton x:Name="NavStartup" GroupName="NavMainTabs" Content="Startup Apps" Tag="{StaticResource LucideRocket}" Style="{StaticResource NavChildButtonStyle}" Checked="Startup_Checked"/>
+                                        <RadioButton x:Name="NavCleaning" GroupName="NavMainTabs" Content="Cleaning" Tag="{StaticResource LucideTrash}" Style="{StaticResource NavChildButtonStyle}" Checked="Cleaning_Checked"/>
+                                        <RadioButton x:Name="NavNetwork" GroupName="NavMainTabs" Content="Network" Tag="{StaticResource LucideGlobe}" Style="{StaticResource NavChildButtonStyle}" Checked="Network_Checked"/>
+                                    </StackPanel>
+
+                                    <!-- GROUP 2: APPS & SOFTWARE -->
+                                    <Border x:Name="HeaderWindowsApps" CornerRadius="12" Margin="8,2" Padding="0" Background="Transparent">
+                                        <Button Click="GroupWindowsApps_Click" Style="{StaticResource NavGroupHeaderButtonStyle}">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="30"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="22"/>
+                                                </Grid.ColumnDefinitions>
+                                                <Path Grid.Column="0" Data="{StaticResource LucidePackage}" Stroke="#3E5668" StrokeThickness="1.9" Width="20" Height="20" HorizontalAlignment="Left" VerticalAlignment="Center" Stretch="Uniform" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+                                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="4,0,0,0">
+                                                    <TextBlock x:Name="LblGroupWindowsApps" Text="Apps &amp; Software" FontSize="15" FontWeight="SemiBold" Foreground="#172027"/>
+                                                    <TextBlock x:Name="LblGroupWindowsAppsSub" Text="Cài đặt &amp; Gỡ bỏ" FontSize="12" Foreground="#687582" Margin="0,2,0,0"/>
+                                                </StackPanel>
+                                                <Path x:Name="ChevronWindowsApps" Grid.Column="2" Data="{StaticResource LucideChevronDown}" Stroke="#86929D" StrokeThickness="2" Width="14" Height="14" HorizontalAlignment="Right" VerticalAlignment="Center" Stretch="Uniform" RenderTransformOrigin="0.5,0.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round">
+                                                    <Path.RenderTransform>
+                                                        <RotateTransform Angle="0"/>
+                                                    </Path.RenderTransform>
+                                                </Path>
+                                            </Grid>
+                                        </Button>
+                                    </Border>
+                                    <StackPanel x:Name="PanelWindowsApps" Visibility="Collapsed" Margin="24,0,8,6">
+                                        <RadioButton x:Name="NavDownload" GroupName="NavMainTabs" Content="App Installer" Tag="{StaticResource LucideDownload}" Style="{StaticResource NavChildButtonStyle}" Checked="Download_Checked"/>
+                                        <RadioButton x:Name="NavOffice" GroupName="NavMainTabs" Content="Office Setup" Tag="{StaticResource LucideFileText}" Style="{StaticResource NavChildButtonStyle}" Checked="Office_Checked"/>
+                                        <RadioButton x:Name="NavUWPApps" GroupName="NavMainTabs" Content="UWP Apps" Tag="{StaticResource LucideLayoutGrid}" Style="{StaticResource NavChildButtonStyle}" Checked="UWPApps_Checked"/>
+                                    </StackPanel>
+
+                                    <!-- GROUP 3: REPAIR & RECOVERY -->
+                                    <Border x:Name="HeaderRepairRecovery" CornerRadius="12" Margin="8,2" Padding="0" Background="Transparent">
+                                        <Button Click="GroupRepairRecovery_Click" Style="{StaticResource NavGroupHeaderButtonStyle}">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="30"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="22"/>
+                                                </Grid.ColumnDefinitions>
+                                                <Path Grid.Column="0" Data="{StaticResource LucideWrench}" Stroke="#3E5668" StrokeThickness="1.9" Width="20" Height="20" HorizontalAlignment="Left" VerticalAlignment="Center" Stretch="Uniform" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+                                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="4,0,0,0">
+                                                    <TextBlock x:Name="LblGroupRepairRecovery" Text="Sửa lỗi &amp; Khôi phục" FontSize="15" FontWeight="SemiBold" Foreground="#172027"/>
+                                                    <TextBlock x:Name="LblGroupRepairRecoverySub" Text="Sửa lỗi và khôi phục" FontSize="12" Foreground="#687582" Margin="0,2,0,0"/>
+                                                </StackPanel>
+                                                <Path x:Name="ChevronRepairRecovery" Grid.Column="2" Data="{StaticResource LucideChevronDown}" Stroke="#86929D" StrokeThickness="2" Width="14" Height="14" HorizontalAlignment="Right" VerticalAlignment="Center" Stretch="Uniform" RenderTransformOrigin="0.5,0.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round">
+                                                    <Path.RenderTransform>
+                                                        <RotateTransform Angle="0"/>
+                                                    </Path.RenderTransform>
+                                                </Path>
+                                            </Grid>
+                                        </Button>
+                                    </Border>
+                                    <StackPanel x:Name="PanelRepairRecovery" Visibility="Collapsed" Margin="24,0,8,6">
+                                        <RadioButton x:Name="NavWSAP" GroupName="NavMainTabs" Content="WSAP" Tag="{StaticResource LucideHardDrive}" Style="{StaticResource NavChildButtonStyle}" Checked="WSAP_Checked"/>
+                                        <RadioButton x:Name="NavUSBBoot" GroupName="NavMainTabs" Content="USB Boot" Tag="{StaticResource LucideUsb}" Style="{StaticResource NavChildButtonStyle}" Checked="USBBoot_Checked"/>
+                                        <RadioButton x:Name="NavPrinterErrors" GroupName="NavMainTabs" Content="Printer Errors" Tag="{StaticResource LucidePrinter}" Style="{StaticResource NavChildButtonStyle}" Checked="PrinterErrors_Checked"/>
+                                        <RadioButton x:Name="NavWindowsErrors" GroupName="NavMainTabs" Content="Fix Windows Error" Tag="{StaticResource LucideTriangleAlert}" Style="{StaticResource NavChildButtonStyle}" Checked="WindowsErrors_Checked"/>
+                                    </StackPanel>
+
+                                    <!-- GROUP 4: HARDWARE & SYSTEM -->
+                                    <Border x:Name="HeaderHardwareSystem" CornerRadius="12" Margin="8,2" Padding="0" Background="Transparent">
+                                        <Button Click="GroupHardwareSystem_Click" Style="{StaticResource NavGroupHeaderButtonStyle}">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="30"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="22"/>
+                                                </Grid.ColumnDefinitions>
+                                                <Path Grid.Column="0" Data="{StaticResource LucideCpu}" Stroke="#3E5668" StrokeThickness="1.9" Width="20" Height="20" HorizontalAlignment="Left" VerticalAlignment="Center" Stretch="Uniform" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+                                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="4,0,0,0">
+                                                    <TextBlock x:Name="LblGroupHardwareSystem" Text="Phần cứng &amp; Hệ thống" FontSize="15" FontWeight="SemiBold" Foreground="#172027"/>
+                                                    <TextBlock x:Name="LblGroupHardwareSystemSub" Text="Thông tin thiết bị" FontSize="12" Foreground="#687582" Margin="0,2,0,0"/>
+                                                </StackPanel>
+                                                <Path x:Name="ChevronHardwareSystem" Grid.Column="2" Data="{StaticResource LucideChevronDown}" Stroke="#86929D" StrokeThickness="2" Width="14" Height="14" HorizontalAlignment="Right" VerticalAlignment="Center" Stretch="Uniform" RenderTransformOrigin="0.5,0.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round">
+                                                    <Path.RenderTransform>
+                                                        <RotateTransform Angle="0"/>
+                                                    </Path.RenderTransform>
+                                                </Path>
+                                            </Grid>
+                                        </Button>
+                                    </Border>
+                                    <StackPanel x:Name="PanelHardwareSystem" Visibility="Collapsed" Margin="24,0,8,6">
+                                        <RadioButton x:Name="NavHardware" GroupName="NavMainTabs" Content="Hardware Info" Tag="{StaticResource LucideCpu}" Style="{StaticResource NavChildButtonStyle}" Checked="HardwareInfo_Checked"/>
+                                        <RadioButton x:Name="NavStorageAnalyzer" GroupName="NavMainTabs" Content="Storage Space Analyzer" Tag="{StaticResource LucideHardDrive}" Style="{StaticResource NavChildButtonStyle}" Checked="StorageAnalyzer_Checked"/>
+                                    </StackPanel>
+
+                                    <!-- GROUP 5: ADVANCED TOOLS -->
+                                    <Border x:Name="HeaderAdvancedTools" CornerRadius="12" Margin="8,2" Padding="0" Background="Transparent">
+                                        <Button Click="GroupAdvancedTools_Click" Style="{StaticResource NavGroupHeaderButtonStyle}">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="30"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="22"/>
+                                                </Grid.ColumnDefinitions>
+                                                <Path Grid.Column="0" Data="{StaticResource LucideSettings}" Stroke="#3E5668" StrokeThickness="1.9" Width="20" Height="20" HorizontalAlignment="Left" VerticalAlignment="Center" Stretch="Uniform" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+                                                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="4,0,0,0">
+                                                    <TextBlock x:Name="LblGroupAdvancedTools" Text="Công cụ nâng cao" FontSize="15" FontWeight="SemiBold" Foreground="#172027"/>
+                                                    <TextBlock x:Name="LblGroupAdvancedToolsSub" Text="Công cụ chuyên sâu" FontSize="12" Foreground="#687582" Margin="0,2,0,0"/>
+                                                </StackPanel>
+                                                <Path x:Name="ChevronAdvancedTools" Grid.Column="2" Data="{StaticResource LucideChevronDown}" Stroke="#86929D" StrokeThickness="2" Width="14" Height="14" HorizontalAlignment="Right" VerticalAlignment="Center" Stretch="Uniform" RenderTransformOrigin="0.5,0.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round">
+                                                    <Path.RenderTransform>
+                                                        <RotateTransform Angle="0"/>
+                                                    </Path.RenderTransform>
+                                                </Path>
+                                            </Grid>
+                                        </Button>
+                                    </Border>
+                                    <StackPanel x:Name="PanelAdvancedTools" Visibility="Collapsed" Margin="24,0,8,6">
+                                        <RadioButton x:Name="NavLicense" GroupName="NavMainTabs" Content="Manage License" Tag="{StaticResource LucideKey}" Style="{StaticResource NavChildButtonStyle}" Checked="License_Checked"/>
+                                        <RadioButton x:Name="NavConvertSKU" GroupName="NavMainTabs" Content="Convert SKUs" Tag="{StaticResource LucideRefreshCw}" Style="{StaticResource NavChildButtonStyle}" Checked="ConvertSKU_Checked"/>
+                                        <RadioButton x:Name="NavExtendFeatures" GroupName="NavMainTabs" Content="Extend Features" Tag="{StaticResource LucidePuzzle}" Style="{StaticResource NavChildButtonStyle}" Checked="ExtendFeatures_Checked"/>
+                                        <RadioButton x:Name="NavUnattendStudio" GroupName="NavMainTabs" Content="Unattend Studio" Tag="{StaticResource LucideSlidersHorizontal}" Style="{StaticResource NavChildButtonStyle}" Checked="UnattendStudio_Checked"/>
+                                    </StackPanel>
+
+                                    <!-- Hidden tabs preserved for backwards compatibility -->
+                                    <RadioButton x:Name="NavGameConfigs" GroupName="NavMainTabs" Content="Game Configs" Visibility="Collapsed" Checked="GameConfigs_Checked"/>
+                                    <RadioButton x:Name="NavFixGame" GroupName="NavMainTabs" Content="Fix game errors" Visibility="Collapsed" Checked="FixGameErrors_Checked"/>
+                                </StackPanel>
+                            </ScrollViewer>
+
+                            <!-- FOOTER: SETTINGS -->
+                            <Border Grid.Row="1" BorderThickness="0,1,0,0" BorderBrush="#20000000" Margin="10,6,10,2" Padding="0,6,0,0">
+                                <RadioButton x:Name="NavSettings" 
+                                             GroupName="NavMainTabs"
+                                             Content="Settings" 
+                                             Tag="{StaticResource LucideSettings}" 
+                                             Style="{StaticResource NavFooterButtonStyle}" 
+                                             Checked="Settings_Checked"/>
+                            </Border>
+                        </Grid>
                     </Border>
 
                     <!-- MAIN CONTENT BACKGROUND (GLASS LAYERS) -->

@@ -1,0 +1,162 @@
+<Window x:Class="HyperLisUI.Views.Components.UnattendFeaturePreviewDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Preview tính năng"
+        Width="670"
+        SizeToContent="Height"
+        MaxHeight="750"
+        WindowStartupLocation="CenterOwner"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="NoResize"
+        FontFamily="Segoe UI"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True">
+
+    <Window.Resources>
+        <Style x:Key="ModalPrimaryBtnStyle" TargetType="Button">
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="Background" Value="#FFFFFF"/>
+            <Setter Property="BorderBrush" Value="#CBD8E6"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="22,0"/>
+            <Setter Property="Foreground" Value="#0F172A"/>
+            <Setter Property="FontSize" Value="13.5"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bdr" CornerRadius="7" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bdr" Property="Background" Value="#EBF4FF"/>
+                                <Setter TargetName="bdr" Property="BorderBrush" Value="#9EC7EA"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="bdr" Property="Background" Value="#DCEBFF"/>
+                                <Setter TargetName="bdr" Property="BorderBrush" Value="#7BB5E8"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="20">
+        <!-- Shadow -->
+        <Border CornerRadius="16" Background="#FFFFFF">
+            <Border.Effect>
+                <DropShadowEffect BlurRadius="35" ShadowDepth="8" Direction="270" Opacity="0.22" Color="#15395F"/>
+            </Border.Effect>
+        </Border>
+
+        <!-- Dialog Surface -->
+        <Border CornerRadius="16" Background="#FFFFFF" BorderBrush="#D5E5F3" BorderThickness="1">
+            <Grid x:Name="SurfaceGrid" SizeChanged="SurfaceGrid_SizeChanged">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/> <!-- Header -->
+                    <RowDefinition Height="*"/>    <!-- Content Body -->
+                    <RowDefinition Height="Auto"/> <!-- Footer -->
+                </Grid.RowDefinitions>
+
+                <!-- HEADER -->
+                <Border Grid.Row="0" Background="#FFFFFF" CornerRadius="15,15,0,0" BorderBrush="#E1EBF4" BorderThickness="0,0,0,1" Padding="22,20,20,16" MouseLeftButtonDown="Header_MouseLeftButtonDown">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock x:Name="TxtTitle" Text="Preview · Taskbar &amp; vị trí biểu tượng" FontSize="19" FontWeight="Bold" Foreground="#20344C"/>
+                            <TextBlock x:Name="TxtSubtitle" Text="Xem tác động trước khi cấu hình — không thực thi thay đổi" FontSize="13.5" Foreground="#7990A4" Margin="0,3,0,0"/>
+                        </StackPanel>
+
+                        <!-- Close [X] -->
+                        <Button Grid.Column="1" Width="28" Height="28" Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1" Cursor="Hand" Click="Close_Click" VerticalAlignment="Top">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Border x:Name="bd" CornerRadius="6" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                                        <Path Data="{StaticResource LucideX}" Stroke="#7990A4" StrokeThickness="1.8" Width="11" Height="11" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="bd" Property="Background" Value="#EDF2F7"/>
+                                            <Setter TargetName="bd" Property="BorderBrush" Value="#CBD5E1"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Button.Template>
+                        </Button>
+                    </Grid>
+                </Border>
+
+                <!-- BODY -->
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="22,16,22,20">
+                    <StackPanel>
+                        <!-- Pill Badges Line -->
+                        <StackPanel x:Name="PanelBadges" Orientation="Horizontal" Margin="0,0,0,14">
+                            <Border x:Name="PillGroup" Background="#E8F3FF" BorderBrush="#CEE4FA" BorderThickness="1" CornerRadius="5" Padding="8,3" Margin="0,0,7,0">
+                                <TextBlock x:Name="TxtGroupName" Text="Giao diện &amp; Explorer" FontSize="12.5" FontWeight="SemiBold" Foreground="#0873DE"/>
+                            </Border>
+                            <Border x:Name="PillPass" Background="#F1F5F9" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="5" Padding="8,3" Margin="0,0,7,0">
+                                <TextBlock x:Name="TxtPass" Text="Pass: specialize / FirstLogonCommands" FontSize="12.5" Foreground="#6A8298"/>
+                            </Border>
+                            <Border x:Name="PillRisk" Background="#FFF1EE" BorderBrush="#F8D3CB" BorderThickness="1" CornerRadius="5" Padding="8,3" Visibility="Collapsed">
+                                <TextBlock x:Name="TxtRisk" Text="Rủi ro cao" FontSize="12.5" FontWeight="SemiBold" Foreground="#BF442A"/>
+                            </Border>
+                        </StackPanel>
+
+                        <!-- 1. Mục này dùng để làm gì? -->
+                        <Border Background="#F9FBFE" BorderBrush="#E2EBF2" BorderThickness="1" CornerRadius="8" Padding="14,12" Margin="0,0,0,12">
+                            <StackPanel>
+                                <TextBlock x:Name="TxtWhatTitle" Text="Mục này dùng để làm gì?" FontSize="13.5" FontWeight="Bold" Foreground="#20344C"/>
+                                <TextBlock x:Name="TxtDetail" Text="Một số tinh chỉnh Taskbar trên Windows 11 thường được thực hiện qua lệnh/Registry chứ không phải trường XML chuẩn." FontSize="13.5" Foreground="#4C647C" TextWrapping="Wrap" Margin="0,4,0,0" LineHeight="20"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- 2. Giá trị trong workspace -->
+                        <Border Background="#F9FBFE" BorderBrush="#E2EBF2" BorderThickness="1" CornerRadius="8" Padding="14,12" Margin="0,0,0,14">
+                            <StackPanel>
+                                <TextBlock x:Name="TxtValueTitle" Text="Giá trị trong workspace" FontSize="13.5" FontWeight="Bold" Foreground="#20344C"/>
+                                <TextBlock x:Name="TxtValue" Text="Windows mặc định" FontSize="13.5" Foreground="#4C647C" Margin="0,4,0,0"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- 3. Mã XML / Ghi chú triển khai -->
+                        <TextBlock x:Name="TxtXmlTitle" Text="Mã XML / ghi chú triển khai minh họa" FontSize="13.5" FontWeight="Bold" Foreground="#20344C" Margin="0,0,0,7"/>
+                        <Border Background="#F4F8FC" BorderBrush="#DBE7F1" BorderThickness="1" CornerRadius="8" Padding="14,12" Margin="0,0,0,14">
+                            <TextBlock x:Name="TxtXmlCode" FontFamily="Consolas, Courier New" FontSize="13" Foreground="#20344C" TextWrapping="Wrap" LineHeight="20"/>
+                        </Border>
+
+                        <!-- 4. Cảnh báo vàng -->
+                        <Border Background="#FFFDF0" BorderBrush="#F4E7B8" BorderThickness="1" CornerRadius="8" Padding="12,10">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Path Data="{StaticResource LucideInfo}" Width="15" Height="15" Stretch="Uniform" Stroke="#8F6B1E" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Margin="0,2,8,0" VerticalAlignment="Top"/>
+                                <TextBlock x:Name="TxtWarnNote" Grid.Column="1" Text="Preview chỉ giải thích hành vi và ví dụ thành phần, chưa phải autounattend.xml đã được tạo hoặc kiểm chứng với Windows SIM." FontSize="13" Foreground="#8F6B1E" TextWrapping="Wrap" LineHeight="19"/>
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <!-- FOOTER -->
+                <Border Grid.Row="2" Background="#FFFFFF" CornerRadius="0,0,15,15" BorderBrush="#E1EBF4" BorderThickness="0,1,0,0" Padding="22,14">
+                    <Grid>
+                        <TextBlock x:Name="TxtFooterNote" Text="Bạn có thể quay lại chỉnh giá trị bất cứ lúc nào." FontSize="13" Foreground="#7D92A8" VerticalAlignment="Center"/>
+                        <Button x:Name="BtnGotIt" Style="{StaticResource ModalPrimaryBtnStyle}" Content="Đã hiểu" HorizontalAlignment="Right" Padding="22,0" Height="36" FontSize="13.5" FontWeight="SemiBold" Click="Close_Click"/>
+                    </Grid>
+                </Border>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

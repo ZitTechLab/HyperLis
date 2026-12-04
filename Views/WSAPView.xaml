@@ -8,6 +8,8 @@
              d:DesignHeight="1200" d:DesignWidth="900">
              
     <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVisConverter"/>
+        
         <Style x:Key="ModernCheckBoxStyle" TargetType="CheckBox">
             <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
             <Setter Property="Cursor" Value="Hand"/>
@@ -60,11 +62,634 @@
                 </Setter.Value>
             </Setter>
         </Style>
+
+        <!-- WSAP RadioButton Style -->
+        <Style x:Key="WsapRadioButtonStyle" TargetType="RadioButton">
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#1E293B"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,3">
+                            <Grid VerticalAlignment="Center" Width="18" Height="18">
+                                <Ellipse x:Name="OuterCircle" Width="18" Height="18" Stroke="#94A3B8" StrokeThickness="1.5" Fill="White"/>
+                                <Ellipse x:Name="InnerCircle" Width="9" Height="9" Fill="#1C69FF" Visibility="Collapsed" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Grid>
+                            <ContentPresenter Margin="9,0,0,0" VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="OuterCircle" Property="Stroke" Value="#1C69FF"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="OuterCircle" Property="Stroke" Value="#1C69FF"/>
+                                <Setter TargetName="OuterCircle" Property="StrokeThickness" Value="2"/>
+                                <Setter TargetName="InnerCircle" Property="Visibility" Value="Visible"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="OuterCircle" Property="Stroke" Value="#CBD5E1"/>
+                                <Setter TargetName="OuterCircle" Property="Fill" Value="#F1F5F9"/>
+                                <Setter Property="Opacity" Value="0.6"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Form ComboBox Style (Compact Fluent) -->
+        <ControlTemplate x:Key="FormComboBoxToggleButton" TargetType="ToggleButton">
+            <Border x:Name="Border" CornerRadius="6" Background="{TemplateBinding Background}" 
+                    BorderThickness="{TemplateBinding BorderThickness}" BorderBrush="{TemplateBinding BorderBrush}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="26"/>
+                    </Grid.ColumnDefinitions>
+                    <Path Grid.Column="1" Data="M0,0 L4,4 L8,0" Stroke="#64748B" StrokeThickness="1.5" 
+                          StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                          HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,1,0,0"/>
+                </Grid>
+            </Border>
+            <ControlTemplate.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter TargetName="Border" Property="Background" Value="#F8FAFC"/>
+                    <Setter TargetName="Border" Property="BorderBrush" Value="#94A3B8"/>
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter TargetName="Border" Property="Background" Value="#F1F5F9"/>
+                    <Setter TargetName="Border" Property="BorderBrush" Value="#E2E8F0"/>
+                </Trigger>
+            </ControlTemplate.Triggers>
+        </ControlTemplate>
+
+        <Style x:Key="FormComboBoxItemStyle" TargetType="ComboBoxItem">
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Padding" Value="10,6"/>
+            <Setter Property="Margin" Value="2,1"/>
+            <Setter Property="SnapsToDevicePixels" Value="True"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Foreground" Value="#1E293B"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBoxItem">
+                        <Border x:Name="Bd" Background="Transparent" CornerRadius="4" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#E0F2FE"/>
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#BAE6FD"/>
+                                <Setter Property="FontWeight" Value="SemiBold"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="FormComboBoxStyle" TargetType="ComboBox">
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Foreground" Value="#1E293B"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="#CBD5E1"/>
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="ItemContainerStyle" Value="{StaticResource FormComboBoxItemStyle}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBox">
+                        <Grid>
+                            <ToggleButton Name="ToggleButton" Template="{StaticResource FormComboBoxToggleButton}" 
+                                          Background="{TemplateBinding Background}" 
+                                          BorderBrush="{TemplateBinding BorderBrush}" 
+                                          BorderThickness="{TemplateBinding BorderThickness}"
+                                          FocusVisualStyle="{x:Null}"
+                                          IsChecked="{Binding Path=IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            <ContentPresenter Name="ContentSite" IsHitTestVisible="False"  
+                                              Margin="10,0,28,0" VerticalAlignment="Center" HorizontalAlignment="Left" 
+                                              Content="{TemplateBinding SelectionBoxItem}"
+                                              ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                              ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}"/>
+                            <TextBox x:Name="PART_EditableTextBox" Style="{x:Null}" Template="{x:Null}" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="10,0,28,0" Focusable="True" Visibility="Hidden" IsReadOnly="{TemplateBinding IsReadOnly}"/>
+                            <Popup Name="Popup" Placement="Bottom" IsOpen="{TemplateBinding IsDropDownOpen}" AllowsTransparency="True" Focusable="False" PopupAnimation="Slide">
+                                <Grid Name="DropDown" SnapsToDevicePixels="True" MinWidth="{TemplateBinding ActualWidth}" MaxHeight="{TemplateBinding MaxDropDownHeight}">
+                                    <Border x:Name="DropDownBorder" Background="White" BorderThickness="1" BorderBrush="#CBD5E1" CornerRadius="6" Margin="0,3,0,0">
+                                        <Border.Effect>
+                                            <DropShadowEffect BlurRadius="8" ShadowDepth="2" Direction="270" Color="#20000000" Opacity="0.15"/>
+                                        </Border.Effect>
+                                        <ScrollViewer Margin="3" SnapsToDevicePixels="True">
+                                            <StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Contained" />
+                                        </ScrollViewer>
+                                    </Border>
+                                </Grid>
+                            </Popup>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Foreground" Value="#94A3B8"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Form TextBox Style -->
+        <Style x:Key="FormTextBoxStyle" TargetType="TextBox">
+            <Setter Property="Height" Value="28"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Foreground" Value="#1E293B"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#CBD5E1"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="8,4"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="border" CornerRadius="6" Background="{TemplateBinding Background}" 
+                                BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" 
+                                SnapsToDevicePixels="True">
+                            <Grid>
+                                <ScrollViewer x:Name="PART_ContentHost" Focusable="false" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden"/>
+                                <TextBlock Text="{TemplateBinding Tag}" Foreground="#94A3B8" FontSize="{TemplateBinding FontSize}" VerticalAlignment="Center" Margin="{TemplateBinding Padding}" IsHitTestVisible="False">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding Text, RelativeSource={RelativeSource TemplatedParent}}" Value="">
+                                                    <Setter Property="Visibility" Value="Visible"/>
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding Text, RelativeSource={RelativeSource TemplatedParent}}" Value="{x:Null}">
+                                                    <Setter Property="Visibility" Value="Visible"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="true">
+                                <Setter TargetName="border" Property="BorderBrush" Value="#94A3B8"/>
+                            </Trigger>
+                            <Trigger Property="IsFocused" Value="true">
+                                <Setter TargetName="border" Property="BorderBrush" Value="#1C69FF"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="false">
+                                <Setter TargetName="border" Property="Background" Value="#F1F5F9"/>
+                                <Setter TargetName="border" Property="BorderBrush" Value="#E2E8F0"/>
+                                <Setter Property="Foreground" Value="#94A3B8"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Form PasswordBox Style -->
+        <Style x:Key="FormPasswordBoxStyle" TargetType="PasswordBox">
+            <Setter Property="Height" Value="28"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Foreground" Value="#1E293B"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#CBD5E1"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="8,4"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="PasswordBox">
+                        <Border x:Name="border" CornerRadius="6" Background="{TemplateBinding Background}" 
+                                BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" 
+                                SnapsToDevicePixels="True">
+                            <ScrollViewer x:Name="PART_ContentHost" Focusable="false" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="true">
+                                <Setter TargetName="border" Property="BorderBrush" Value="#94A3B8"/>
+                            </Trigger>
+                            <Trigger Property="IsFocused" Value="true">
+                                <Setter TargetName="border" Property="BorderBrush" Value="#1C69FF"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="false">
+                                <Setter TargetName="border" Property="Background" Value="#F1F5F9"/>
+                                <Setter TargetName="border" Property="BorderBrush" Value="#E2E8F0"/>
+                                <Setter Property="Foreground" Value="#94A3B8"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Outline Small Button Style -->
+        <Style x:Key="FormOutlineButtonStyle" TargetType="Button">
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="#334155"/>
+            <Setter Property="BorderBrush" Value="#CBD5E1"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontSize" Value="11.5"/>
+            <Setter Property="Padding" Value="10,4"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="btnBorder" Background="{TemplateBinding Background}" 
+                                BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" 
+                                CornerRadius="6" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="btnBorder" Property="Background" Value="#F8FAFC"/>
+                                <Setter TargetName="btnBorder" Property="BorderBrush" Value="#94A3B8"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="btnBorder" Property="Background" Value="#F1F5F9"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="btnBorder" Property="Opacity" Value="0.6"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Custom ToggleButton for WSAP Accordion Header -->
+        <Style x:Key="WSAPAccordionToggleButtonStyle" TargetType="ToggleButton">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ToggleButton">
+                        <Border x:Name="HeaderBorder" Background="{TemplateBinding Background}" Padding="14,10" CornerRadius="12" SnapsToDevicePixels="True">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                
+                                <ContentPresenter Grid.Column="0" VerticalAlignment="Center"/>
+
+                                <Border Grid.Column="1" VerticalAlignment="Center" Margin="10,0,4,0" Width="20" Height="20">
+                                    <Path x:Name="ChevronPath" Data="{StaticResource LucideChevronDown}" 
+                                          Stroke="#4E7899" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                                          Width="12" Height="8" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                          RenderTransformOrigin="0.5,0.5">
+                                        <Path.RenderTransform>
+                                            <RotateTransform x:Name="ChevronRotation" Angle="0"/>
+                                        </Path.RenderTransform>
+                                    </Path>
+                                </Border>
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="HeaderBorder" Property="Background" Value="#35FFFFFF"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="HeaderBorder" Property="Background" Value="#65E6F3FF"/>
+                                <Setter TargetName="ChevronPath" Property="Stroke" Value="#147FE2"/>
+                                <Trigger.EnterActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="ChevronRotation" Storyboard.TargetProperty="Angle" To="180" Duration="0:0:0.2">
+                                                <DoubleAnimation.EasingFunction>
+                                                    <CubicEase EasingMode="EaseOut"/>
+                                                </DoubleAnimation.EasingFunction>
+                                            </DoubleAnimation>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.EnterActions>
+                                <Trigger.ExitActions>
+                                    <BeginStoryboard>
+                                        <Storyboard>
+                                            <DoubleAnimation Storyboard.TargetName="ChevronRotation" Storyboard.TargetProperty="Angle" To="0" Duration="0:0:0.2">
+                                                <DoubleAnimation.EasingFunction>
+                                                    <CubicEase EasingMode="EaseOut"/>
+                                                </DoubleAnimation.EasingFunction>
+                                            </DoubleAnimation>
+                                        </Storyboard>
+                                    </BeginStoryboard>
+                                </Trigger.ExitActions>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Custom Expander Style for WSAP Accordion -->
+        <Style x:Key="WSAPAccordionExpanderStyle" TargetType="Expander">
+            <Setter Property="Background" Value="#85FFFFFF"/>
+            <Setter Property="BorderBrush" Value="#4095B5D5"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Margin" Value="0,0,0,8"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Expander">
+                        <Border x:Name="RootBorder" 
+                                Background="{TemplateBinding Background}" 
+                                BorderBrush="{TemplateBinding BorderBrush}" 
+                                BorderThickness="{TemplateBinding BorderThickness}" 
+                                CornerRadius="12" SnapsToDevicePixels="True">
+                            <StackPanel>
+                                <ToggleButton x:Name="HeaderSite" 
+                                              Style="{StaticResource WSAPAccordionToggleButtonStyle}"
+                                              IsChecked="{Binding IsExpanded, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"
+                                              Content="{TemplateBinding Header}" />
+                                <Border x:Name="ExpandSite" Visibility="Collapsed" Padding="16,6,16,16" BorderThickness="0,1,0,0" BorderBrush="#2080B0D0">
+                                    <ContentPresenter/>
+                                </Border>
+                            </StackPanel>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsExpanded" Value="True">
+                                <Setter TargetName="ExpandSite" Property="Visibility" Value="Visible"/>
+                                <Setter TargetName="RootBorder" Property="BorderBrush" Value="#A5D0F2"/>
+                                <Setter TargetName="RootBorder" Property="Background" Value="#A5FFFFFF"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="RootBorder" Property="BorderBrush" Value="#7090C8F0"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Stepper Button Style -->
+        <Style x:Key="StepperButtonStyle" TargetType="Button">
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="Padding" Value="4,4,8,4"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="Transparent" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Left" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- WSAP Primary Button Style -->
+        <Style x:Key="WsapPrimaryButtonStyle" TargetType="Button">
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Background" Value="#1675EF"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Padding" Value="18,8"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" Background="{TemplateBinding Background}" CornerRadius="8" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#0962E8"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#075BD4"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="Bd" Property="Opacity" Value="0.5"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- WSAP Pill Button Style (Mở tất cả / Thu gọn) -->
+        <Style x:Key="WsapPillButtonStyle" TargetType="Button">
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Background" Value="#80FFFFFF"/>
+            <Setter Property="Foreground" Value="#334155"/>
+            <Setter Property="BorderBrush" Value="#CBD5E1"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontSize" Value="11.5"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="11,5"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="7" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="White"/>
+                                <Setter TargetName="bd" Property="BorderBrush" Value="#93C5FD"/>
+                                <Setter Property="Foreground" Value="#1D4ED8"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#E0F2FE"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- WSAP Segmented Tab RadioButton Style (Pill switcher) -->
+        <Style x:Key="WsapSegmentedTabRadioButton" TargetType="RadioButton">
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#4E6780"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="12,6"/>
+            <Setter Property="Margin" Value="1"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#12096CE4"/>
+                                <Setter Property="Foreground" Value="#096CE4"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="White"/>
+                                <Setter Property="Foreground" Value="#096CE4"/>
+                                <Setter TargetName="bd" Property="Effect">
+                                    <Setter.Value>
+                                        <DropShadowEffect BlurRadius="4" ShadowDepth="1" Opacity="0.12" Color="#1E293B"/>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- WSAP Soft Action Button Style (e.g. + Thêm tài khoản) -->
+        <Style x:Key="WsapSoftButtonStyle" TargetType="Button">
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Background" Value="#F8FBFF"/>
+            <Setter Property="Foreground" Value="#295071"/>
+            <Setter Property="BorderBrush" Value="#CDDCF0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="10,6"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#EDF6FF"/>
+                                <Setter TargetName="bd" Property="BorderBrush" Value="#86B9F3"/>
+                                <Setter Property="Foreground" Value="#1677EA"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#DDEBFA"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Modern Overlay ScrollViewer Style for WSAP (Prevents horizontal jitter) -->
+        <Style x:Key="WSAPOverlayScrollViewerStyle" TargetType="{x:Type ScrollViewer}">
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="HorizontalScrollBarVisibility" Value="Disabled"/>
+            <Setter Property="VerticalScrollBarVisibility" Value="Auto"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type ScrollViewer}">
+                        <Grid x:Name="Grid" Background="{TemplateBinding Background}">
+                            <!-- Content takes 100% width, never squeezed by scrollbar -->
+                            <ScrollContentPresenter x:Name="PART_ScrollContentPresenter"
+                                                    CanContentScroll="{TemplateBinding CanContentScroll}"
+                                                    CanHorizontallyScroll="False"
+                                                    CanVerticallyScroll="False"
+                                                    Content="{TemplateBinding Content}"
+                                                    ContentTemplate="{TemplateBinding ContentTemplate}"
+                                                    Margin="{TemplateBinding Padding}"
+                                                    SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}"/>
+                            <!-- ScrollBar floats on the right in the margin area -->
+                            <ScrollBar x:Name="PART_VerticalScrollBar"
+                                       AutomationProperties.AutomationId="VerticalScrollBar"
+                                       Cursor="Arrow"
+                                       HorizontalAlignment="Right"
+                                       Maximum="{TemplateBinding ScrollableHeight}"
+                                       Minimum="0"
+                                       Orientation="Vertical"
+                                       Visibility="{TemplateBinding ComputedVerticalScrollBarVisibility}"
+                                       Value="{Binding VerticalOffset, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}"
+                                       ViewportSize="{TemplateBinding ViewportHeight}"
+                                       Margin="0,0,2,0"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
     </UserControl.Resources>
 
     <Grid>
-        <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="35,30,0,20">
-        <StackPanel Margin="0,0,20,0">
+        <ScrollViewer x:Name="WsapScrollViewer" 
+                      Style="{StaticResource WSAPOverlayScrollViewerStyle}"
+                      HorizontalScrollBarVisibility="Disabled"
+                      VerticalScrollBarVisibility="Auto" 
+                      Margin="35,30,0,20" 
+                      Focusable="False">
+        <StackPanel x:Name="WsapContentStackPanel" Margin="0,0,22,0">
+            
+            <!-- WSAP Main Header -->
+            <StackPanel Margin="0,0,0,18">
+                <TextBlock Text="Windows Setup Automatic Protocol" FontSize="29" FontWeight="SemiBold" Foreground="#0F172A"/>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,5,0,0">
+                    <TextBlock Text="©" FontSize="13" Foreground="#64748B" Margin="0,0,5,0" VerticalAlignment="Center"/>
+                    <TextBlock Text="Zịt's Tech Lab" FontSize="13" FontWeight="Medium" Foreground="#64748B" VerticalAlignment="Center"/>
+                </StackPanel>
+            </StackPanel>
+
+            <!-- Minimalist Stepper (Phong cách 3 tối giản) -->
+            <Border BorderThickness="0,1,0,0" BorderBrush="#BED2E6" Padding="0,10,0,18" Margin="0,0,0,14">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Step 1 Button -->
+                    <Button x:Name="Step1Btn" Grid.Column="0" Click="Step1Btn_Click" Style="{StaticResource StepperButtonStyle}">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Border x:Name="Step1Badge" Width="24" Height="24" CornerRadius="12" Background="#176BC7" BorderBrush="#176BC7" BorderThickness="1" Margin="0,0,10,0" VerticalAlignment="Center">
+                                <TextBlock x:Name="Step1Number" Text="1" FontSize="11" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock x:Name="Step1Title" Text="Chuẩn bị" FontSize="12.5" FontWeight="Bold" Foreground="#135BA8"/>
+                                <TextBlock x:Name="Step1Subtitle" Text="ISO · Ổ đĩa · Phiên bản" FontSize="10" Foreground="#6C8299" Margin="0,2,0,0"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Button>
+
+                    <!-- Step 2 Button -->
+                    <Button x:Name="Step2Btn" Grid.Column="1" Click="Step2Btn_Click" Style="{StaticResource StepperButtonStyle}">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Border x:Name="Step2Badge" Width="24" Height="24" CornerRadius="12" Background="#F4F9FD" BorderBrush="#B5CBE2" BorderThickness="1" Margin="0,0,10,0" VerticalAlignment="Center">
+                                <TextBlock x:Name="Step2Number" Text="2" FontSize="11" FontWeight="Bold" Foreground="#6F8BA8" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock x:Name="Step2Title" Text="Tùy chỉnh" FontSize="12.5" FontWeight="SemiBold" Foreground="#556E88"/>
+                                <TextBlock x:Name="Step2Subtitle" Text="Ngôn ngữ · Tài khoản · Hệ thống" FontSize="10" Foreground="#6C8299" Margin="0,2,0,0"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Button>
+
+                    <!-- Step 3 Button -->
+                    <Button x:Name="Step3Btn" Grid.Column="2" Click="Step3Btn_Click" Style="{StaticResource StepperButtonStyle}">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Border x:Name="Step3Badge" Width="24" Height="24" CornerRadius="12" Background="#F4F9FD" BorderBrush="#B5CBE2" BorderThickness="1" Margin="0,0,10,0" VerticalAlignment="Center">
+                                <TextBlock x:Name="Step3Number" Text="3" FontSize="11" FontWeight="Bold" Foreground="#6F8BA8" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock x:Name="Step3Title" Text="Xác nhận &amp; Cài đặt" FontSize="12.5" FontWeight="SemiBold" Foreground="#556E88"/>
+                                <TextBlock x:Name="Step3Subtitle" Text="Kiểm tra · Áp dụng" FontSize="10" Foreground="#6C8299" Margin="0,2,0,0"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Button>
+                </Grid>
+            </Border>
+
+            <!-- PANEL STEP 1: CHUẨN BỊ -->
+            <StackPanel x:Name="PanelStep1" Visibility="Visible">
             
             <!-- Select the destination disk -->
             <TextBlock x:Name="WsapHeaderDestination" Text="Select the destination disk" FontSize="29" FontWeight="SemiBold" Margin="0,0,0,20"/>
@@ -98,7 +723,7 @@
 
             <!-- Partition Information -->
             <TextBlock x:Name="WsapHeaderPartition" Text="Partition Information" FontSize="20" FontWeight="SemiBold" Margin="0,0,0,15" Foreground="#333"/>
-            <Border Background="#E0F7FA" CornerRadius="8" Padding="0" Margin="0,0,0,30">
+            <Border Background="#E0F7FA" CornerRadius="8" Padding="0" Margin="0,0,0,16">
                  <Grid Grid.IsSharedSizeScope="True">
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/> <!-- Header -->
@@ -155,6 +780,37 @@
                  </Grid>
             </Border>
 
+            <!-- Reclaim Drive X Question Banner -->
+            <Border Background="#F0F8FF" BorderBrush="#B2EBF2" BorderThickness="1" CornerRadius="10" Padding="16,12" Margin="0,0,0,26">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Path Grid.Column="0" Data="{StaticResource LucideLightbulb}" Width="16" Height="16" Stretch="Uniform" Stroke="#1D4ED8" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" VerticalAlignment="Center" Margin="0,0,12,0"/>
+
+                    <TextBlock x:Name="WsapQuestionReclaimX" Grid.Column="1" 
+                               Text="Bạn cần thu hồi lại dung lượng ổ cứng sau khi cài lại Windows bằng WSAP?" 
+                               FontSize="13" FontWeight="SemiBold" Foreground="#1E3A8A" 
+                               VerticalAlignment="Center" TextWrapping="Wrap"/>
+
+                    <Button x:Name="BtnReclaimX" Grid.Column="2" 
+                            Content="Thu hồi ổ X" 
+                            Background="White" Foreground="Black" 
+                            Padding="16,7" BorderBrush="#CBD5E1" BorderThickness="1" 
+                            Margin="16,0,0,0" VerticalAlignment="Center" 
+                            Cursor="Hand" Click="BtnReclaimX_Click">
+                        <Button.Resources>
+                            <Style TargetType="{x:Type Border}">
+                                <Setter Property="CornerRadius" Value="8"/>
+                            </Style>
+                        </Button.Resources>
+                    </Button>
+                </Grid>
+            </Border>
+
             <!-- Dynamic Disk Warning -->
             <Border Background="#FFF3CD" BorderBrush="#FFEEBA" BorderThickness="1" CornerRadius="8" Padding="15" Margin="0,0,0,30" Visibility="{Binding DynamicWarningVisibility}">
                 <Grid>
@@ -162,7 +818,7 @@
                         <ColumnDefinition Width="Auto"/>
                         <ColumnDefinition Width="*"/>
                     </Grid.ColumnDefinitions>
-                    <TextBlock Grid.Column="0" Text="⚠️" FontSize="20" VerticalAlignment="Center" Margin="0,0,15,0" Foreground="#856404"/>
+                    <Path Grid.Column="0" Data="{StaticResource LucideTriangleAlert}" Width="19" Height="19" Stretch="Uniform" Stroke="#856404" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" VerticalAlignment="Center" Margin="0,0,14,0"/>
                     <TextBlock x:Name="WsapWarningDynamic" Grid.Column="1" Text="This disk is not suitable for the Windows Setup Automatic Protocol feature. Please select another disk. If you want to install Windows on this disk, you will need to use the traditional installation method via USB Boot or WinPE." 
                                Foreground="#856404" TextWrapping="Wrap" VerticalAlignment="Center" FontSize="14"/>
                 </Grid>
@@ -273,7 +929,7 @@
                             <ColumnDefinition Width="Auto"/>
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
-                        <TextBlock Grid.Column="0" Text="🔍" VerticalAlignment="Center" Margin="10,0,5,0" FontSize="16"/>
+                        <Path Grid.Column="0" Data="{StaticResource LucideSearch}" Width="15" Height="15" Stretch="Uniform" Stroke="#64748B" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" VerticalAlignment="Center" Margin="12,0,6,0"/>
                         <TextBox x:Name="DriverLocationTextBox" Grid.Column="1" Text="Leave it blank if you want to install driver later" Background="Transparent" Padding="5,10,10,10" BorderThickness="0" VerticalContentAlignment="Center" FontSize="14"/>
                     </Grid>
                 </Border>
@@ -288,18 +944,18 @@
 
             <!-- Select file Unattend -->
             <TextBlock x:Name="WsapHeaderUnattend" Text="Select file Unattend" FontSize="29" FontWeight="SemiBold" Margin="0,0,0,20"/>
-            <Grid Margin="0,0,0,30" HorizontalAlignment="Left" Width="650">
+            <Grid Margin="0,0,0,10" HorizontalAlignment="Left" Width="650">
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="Auto"/>
                 </Grid.ColumnDefinitions>
-                <Border Grid.Column="0" Background="White" CornerRadius="8" Margin="0,0,10,0">
+                <Border x:Name="BorderUnattendInput" Grid.Column="0" Background="White" CornerRadius="8" Margin="0,0,10,0">
                     <Grid>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto"/>
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
-                        <TextBlock Grid.Column="0" Text="🔍" VerticalAlignment="Center" Margin="10,0,5,0" FontSize="16"/>
+                        <Path Grid.Column="0" Data="{StaticResource LucideSearch}" Width="15" Height="15" Stretch="Uniform" Stroke="#64748B" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" VerticalAlignment="Center" Margin="12,0,6,0"/>
                         <TextBox x:Name="UnattendFileTextBox" Grid.Column="1" Text="Leave it blank if you want to configure by yourself" Background="Transparent" Padding="5,10,10,10" BorderThickness="0" VerticalContentAlignment="Center" FontSize="14"/>
                     </Grid>
                 </Border>
@@ -312,55 +968,1006 @@
                 </Button>
             </Grid>
 
-            <!-- Advanced Options -->
-            <!-- Advanced Options -->
-            <Border Background="#60FFFFFF" CornerRadius="12" Padding="20" Margin="0,0,0,30">
-                <Grid>
+            <!-- Checkbox: Sử dụng HyperLis Autounattend -->
+            <CheckBox x:Name="ChkUseHyperLisUnattend" 
+                      Content="Sử dụng HyperLis Autounattend" 
+                      Style="{StaticResource RoundedCheckBoxStyle}" 
+                      Margin="0,0,0,25"
+                      Click="ChkUseHyperLisUnattend_Click"/>
+            </StackPanel>
+
+            <!-- PANEL STEP 2: TÙY CHỈNH -->
+            <StackPanel x:Name="PanelStep2" Visibility="Collapsed">
+
+            <!-- Step 2 Title -->
+            <StackPanel Margin="0,0,0,16">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Border Width="4" Height="22" Background="#1675EF" CornerRadius="2" Margin="0,0,10,0"/>
+                    <TextBlock x:Name="WsapCardAdvancedTitle" Text="Tùy chỉnh cài đặt Windows" FontSize="20" FontWeight="Bold" Foreground="#0F172A"/>
+                </StackPanel>
+                <TextBlock x:Name="WsapCardAdvancedDesc" Text="Giữ các giá trị mặc định nếu bạn không có nhu cầu tùy chỉnh. Mở từng nhóm để xem chi tiết." FontSize="12.5" Foreground="#64748B" Margin="14,4,0,0"/>
+            </StackPanel>
+
+            <!-- 1. Recommended Card -->
+            <Border Background="#F5F9FF" BorderBrush="#CDE2FA" BorderThickness="1" CornerRadius="12" Padding="18,15" Margin="0,0,0,16">
+                <StackPanel>
+                    <!-- Header -->
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,12">
+                        <Border Width="20" Height="20" Margin="0,0,8,0" VerticalAlignment="Center">
+                            <Path Data="{StaticResource LucideShield}" Stroke="#1769CE" StrokeThickness="2" Width="15" Height="15" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <TextBlock x:Name="TxtRecCardTitle" Text="Khuyên dùng khi sử dụng WSAP" FontWeight="Bold" FontSize="13.5" Foreground="#1769CE" VerticalAlignment="Center"/>
+                    </StackPanel>
+
+                    <!-- Checkboxes -->
+                    <StackPanel Margin="2,0,0,0">
+                        <!-- Format Checkbox with Badge -->
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,8">
+                            <CheckBox x:Name="ChkAutoFormat" Content="Định dạng phân vùng đích" IsChecked="True" Style="{StaticResource RoundedCheckBoxStyle}" Margin="0"/>
+                            <Border Background="#FFF0EB" BorderBrush="#FFCABE" BorderThickness="1" CornerRadius="5" Padding="7,2" Margin="8,0,0,0" VerticalAlignment="Center">
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Path Data="{StaticResource LucideTriangleAlert}" Width="11" Height="11" Stretch="Uniform" Stroke="#A84C24" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Margin="0,0,5,0" VerticalAlignment="Center"/>
+                                    <TextBlock x:Name="WsapBadgeDataLoss" Text="Có thể xóa dữ liệu" FontSize="10.5" Foreground="#A84C24" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                        <!-- Auto Restart -->
+                        <CheckBox x:Name="ChkAutoRestart" Content="Tự động khởi động lại sau khi chuẩn bị" IsChecked="True" Style="{StaticResource RoundedCheckBoxStyle}" Margin="0,0,0,8"/>
+                        <!-- Add Boot Menu -->
+                        <CheckBox x:Name="ChkAddBootMenu" Content="Thêm tùy chọn khởi động vào Boot Menu" IsChecked="True" Style="{StaticResource RoundedCheckBoxStyle}" Margin="0,0,0,8"/>
+                    </StackPanel>
+
+                    <!-- Footer note -->
+                    <TextBlock x:Name="TxtNoteAutoFormat" Text="Định dạng phân vùng được tắt mặc định để tránh chọn nhầm. Kiểm tra kỹ trước khi bật." FontSize="11" Foreground="#6C8294" Margin="2,4,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <!-- 2. Additional Options Section Header -->
+            <Grid Margin="0,0,0,12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock x:Name="WsapCardAdditionalTitle" Text="Các tùy chọn bổ sung" FontWeight="Bold" FontSize="15" Foreground="#1E293B" VerticalAlignment="Center"/>
+                        <CheckBox x:Name="ToggleAdditionalOptions" Style="{StaticResource ToggleSwitchStyle}" Margin="12,0,0,0" VerticalAlignment="Center" IsChecked="False" Checked="ToggleAdditionalOptions_Checked" Unchecked="ToggleAdditionalOptions_Unchecked"/>
+                    </StackPanel>
+                    <TextBlock x:Name="WsapCardAdditionalDesc" Text="Bật để tùy biến chuyên sâu ngôn ngữ, tài khoản, giao diện và ứng dụng." FontSize="11.5" Foreground="#64748B" Margin="0,3,0,0"/>
+                </StackPanel>
+                <StackPanel x:Name="PanelAccordionActionButtons" Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Visibility="Collapsed">
+                    <Button x:Name="BtnExpandAll" Content="Mở tất cả" Style="{StaticResource WsapPillButtonStyle}" Margin="0,0,6,0" Click="BtnExpandAll_Click"/>
+                    <Button x:Name="BtnCollapseAll" Content="Thu gọn" Style="{StaticResource WsapPillButtonStyle}" Click="BtnCollapseAll_Click"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- 6 Accordion Dropdown Items (Chỉ hiện khi Toggle BẬT) -->
+            <StackPanel x:Name="PanelAdditionalAccordions" Visibility="Collapsed" Margin="0,0,0,10">
+                <!-- 1. Ngôn ngữ & khu vực -->
+                <Expander x:Name="ExpanderLanguage" Style="{StaticResource WSAPAccordionExpanderStyle}" IsExpanded="False">
+                    <Expander.Header>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <Border Grid.Column="0" Width="26" Height="26" VerticalAlignment="Center" Margin="0,0,12,0">
+                                <Path Data="{StaticResource LucideGlobe}" Stroke="#147FE2" StrokeThickness="1.8" Width="18" Height="18" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                <TextBlock x:Name="TxtAccLangTitle" Text="Ngôn ngữ &amp; khu vực" FontSize="13.5" FontWeight="SemiBold" Foreground="#1B2B39"/>
+                                <TextBlock x:Name="TxtAccLangDesc" Text="Ngôn ngữ hiển thị, bàn phím, múi giờ và quốc gia." FontSize="11" Foreground="#677D91" Margin="0,2,0,0"/>
+                            </StackPanel>
+                            <Border Grid.Column="2" Background="#E3F4FF" CornerRadius="7" Padding="8,3" VerticalAlignment="Center" Margin="0,0,8,0">
+                                <TextBlock x:Name="TxtLanguageBadge" Text="English" FontSize="11" Foreground="#1B84C3" FontWeight="SemiBold"/>
+                            </Border>
+                        </Grid>
+                    </Expander.Header>
+                    <Border Background="#FBFDFF" BorderBrush="#E1EAF6" BorderThickness="1" CornerRadius="10" Padding="14,12" Margin="4,2,4,4">
+                        <StackPanel>
+                            <!-- Card 1: Ngôn ngữ mặc định & Vị trí -->
+                            <Border Background="White" BorderBrush="#E1EAF6" BorderThickness="1" CornerRadius="10" Padding="14,12" Margin="0,0,0,10">
+                                <StackPanel>
+                                    <TextBlock x:Name="TxtAccLangCardDefault" Text="Ngôn ngữ mặc định khi cài Windows" FontWeight="Bold" FontSize="12.5" Foreground="#1E293B" Margin="0,0,0,10"/>
+                                    
+                                    <Grid Margin="0,0,0,10">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="14"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="10"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="10"/>
+                                            <RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+
+                                        <!-- Col 1 Row 1: Ngôn ngữ hiển thị -->
+                                        <StackPanel Grid.Row="0" Grid.Column="0">
+                                            <TextBlock x:Name="TxtAccLangLblDisplay" Text="Ngôn ngữ hiển thị (Display Language)" FontSize="10.5" FontWeight="Bold" Foreground="#526D87" Margin="0,0,0,5"/>
+                                            <ComboBox x:Name="CmbDisplayLanguage" ItemsSource="{Binding DisplayLanguages}" SelectedValuePath="Id" DisplayMemberPath="DisplayName" IsTextSearchEnabled="True" Style="{StaticResource FormComboBoxStyle}"/>
+                                        </StackPanel>
+
+                                        <!-- Col 2 Row 1: Định dạng khu vực -->
+                                        <StackPanel Grid.Row="0" Grid.Column="2">
+                                            <TextBlock x:Name="TxtAccLangLblRegion" Text="Định dạng khu vực (Regional Format / Locale)" FontSize="10.5" FontWeight="Bold" Foreground="#526D87" Margin="0,0,0,5"/>
+                                            <ComboBox x:Name="CmbHomeRegion" ItemsSource="{Binding UserLocales}" SelectedValuePath="Id" DisplayMemberPath="DisplayName" IsTextSearchEnabled="True" Style="{StaticResource FormComboBoxStyle}"/>
+                                        </StackPanel>
+
+                                        <!-- Col 1 Row 2: Bố cục bàn phím -->
+                                        <StackPanel Grid.Row="2" Grid.Column="0">
+                                            <TextBlock x:Name="TxtAccLangLblKeyboard" Text="Bố cục bàn phím (Keyboard Layout)" FontSize="10.5" FontWeight="Bold" Foreground="#526D87" Margin="0,0,0,5"/>
+                                            <ComboBox x:Name="CmbFirstKeyboard" ItemsSource="{Binding KeyboardLayouts}" SelectedValuePath="Id" DisplayMemberPath="DisplayName" IsTextSearchEnabled="True" Style="{StaticResource FormComboBoxStyle}"/>
+                                        </StackPanel>
+
+                                        <!-- Col 2 Row 2: Vị trí quốc gia -->
+                                        <StackPanel Grid.Row="2" Grid.Column="2">
+                                            <TextBlock x:Name="TxtAccLangLblGeo" Text="Vị trí quốc gia (Home Location / GeoID)" FontSize="10.5" FontWeight="Bold" Foreground="#526D87" Margin="0,0,0,5"/>
+                                            <ComboBox x:Name="CmbHomeGeoLocation" ItemsSource="{Binding GeoLocations}" SelectedValuePath="Id" DisplayMemberPath="DisplayName" IsTextSearchEnabled="True" Style="{StaticResource FormComboBoxStyle}"/>
+                                        </StackPanel>
+
+                                        <!-- Col 1 Row 3: Múi giờ -->
+                                        <StackPanel Grid.Row="4" Grid.Column="0">
+                                            <TextBlock x:Name="TxtAccLangLblTimezone" Text="Múi giờ (Time Zone)" FontSize="10.5" FontWeight="Bold" Foreground="#526D87" Margin="0,0,0,5"/>
+                                            <ComboBox x:Name="CmbExplicitTimeZone" ItemsSource="{Binding TimeZones}" SelectedValuePath="Id" DisplayMemberPath="DisplayName" IsTextSearchEnabled="True" Style="{StaticResource FormComboBoxStyle}"/>
+                                        </StackPanel>
+
+                                        <!-- Col 2 Row 3: Tự chọn khi cài đặt -->
+                                        <StackPanel Grid.Row="4" Grid.Column="2" VerticalAlignment="Center">
+                                            <CheckBox x:Name="ChkChooseLangAtSetup" Content="Chọn ngôn ngữ thủ công khi cài Windows" 
+                                                      Style="{StaticResource RoundedCheckBoxStyle}" Margin="0,16,0,0"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Card 2: Bố cục ngôn ngữ bổ sung (Tùy chọn) -->
+                            <Border Background="White" BorderBrush="#E1EAF6" BorderThickness="1" CornerRadius="10" Padding="14,12">
+                                <StackPanel>
+                                    <TextBlock x:Name="TxtAccLangCardAdditional" Text="Bố cục ngôn ngữ bổ sung (Tùy chọn)" FontWeight="Bold" FontSize="12.5" Foreground="#1E293B" Margin="0,0,0,8"/>
+                                    
+                                    <!-- Second Language -->
+                                    <CheckBox x:Name="ChkSecondLang" Content="Thêm ngôn ngữ &amp; bàn phím thứ hai" Style="{StaticResource RoundedCheckBoxStyle}" Margin="0,3,0,6"/>
+                                    <Border Margin="24,2,0,8" Visibility="{Binding IsChecked, ElementName=ChkSecondLang, Converter={StaticResource BoolToVisConverter}}">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="14"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel Grid.Column="0">
+                                                <TextBlock x:Name="TxtAccLangLblSecondLang" Text="Ngôn ngữ thứ 2" FontSize="10.5" FontWeight="Bold" Foreground="#526D87" Margin="0,0,0,4"/>
+                                                <ComboBox x:Name="CmbSecondLang" ItemsSource="{Binding UserLocales}" SelectedValuePath="Id" DisplayMemberPath="DisplayName" IsTextSearchEnabled="True" Style="{StaticResource FormComboBoxStyle}"/>
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="2">
+                                                <TextBlock x:Name="TxtAccLangLblSecondKb" Text="Bàn phím thứ 2" FontSize="10.5" FontWeight="Bold" Foreground="#526D87" Margin="0,0,0,4"/>
+                                                <ComboBox x:Name="CmbSecondKeyboard" ItemsSource="{Binding KeyboardLayouts}" SelectedValuePath="Id" DisplayMemberPath="DisplayName" IsTextSearchEnabled="True" Style="{StaticResource FormComboBoxStyle}"/>
+                                            </StackPanel>
+                                        </Grid>
+                                    </Border>
+
+                                    <!-- Third Language -->
+                                    <CheckBox x:Name="ChkThirdLang" Content="Thêm ngôn ngữ &amp; bàn phím thứ ba" Style="{StaticResource RoundedCheckBoxStyle}" Margin="0,4,0,6"/>
+                                    <Border Margin="24,2,0,4" Visibility="{Binding IsChecked, ElementName=ChkThirdLang, Converter={StaticResource BoolToVisConverter}}">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="*"/>
+                                                <ColumnDefinition Width="14"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel Grid.Column="0">
+                                                <TextBlock x:Name="TxtAccLangLblThirdLang" Text="Ngôn ngữ thứ 3" FontSize="10.5" FontWeight="Bold" Foreground="#526D87" Margin="0,0,0,4"/>
+                                                <ComboBox x:Name="CmbThirdLang" ItemsSource="{Binding UserLocales}" SelectedValuePath="Id" DisplayMemberPath="DisplayName" IsTextSearchEnabled="True" Style="{StaticResource FormComboBoxStyle}"/>
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="2">
+                                                <TextBlock x:Name="TxtAccLangLblThirdKb" Text="Bàn phím thứ 3" FontSize="10.5" FontWeight="Bold" Foreground="#526D87" Margin="0,0,0,4"/>
+                                                <ComboBox x:Name="CmbThirdKeyboard" ItemsSource="{Binding KeyboardLayouts}" SelectedValuePath="Id" DisplayMemberPath="DisplayName" IsTextSearchEnabled="True" Style="{StaticResource FormComboBoxStyle}"/>
+                                            </StackPanel>
+                                        </Grid>
+                                    </Border>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- Hidden compatibility controls -->
+                            <StackPanel Visibility="Collapsed">
+                                <RadioButton x:Name="RadioLangPreset" IsChecked="True"/>
+                                <RadioButton x:Name="RadioLangInteractive"/>
+                                <ComboBox x:Name="CmbFirstLangFormat"/>
+                                <RadioButton x:Name="RadioTimeZoneAuto"/>
+                                <RadioButton x:Name="RadioTimeZoneManual"/>
+                                <TextBlock x:Name="WsapLangWarningTitle"/>
+                                <TextBlock x:Name="WsapLangWarningDesc1"/>
+                                <TextBlock x:Name="WsapLangWarningDesc2"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </Expander>
+
+                        <!-- 2. Thiết lập cài đặt Windows -->
+                        <Expander x:Name="ExpanderSetup" Style="{StaticResource WSAPAccordionExpanderStyle}">
+                            <Expander.Header>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Border Grid.Column="0" Width="26" Height="26" VerticalAlignment="Center" Margin="0,0,12,0">
+                                        <Path Data="{StaticResource LucideSettings}" Stroke="#147FE2" StrokeThickness="1.8" Width="18" Height="18" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                        <TextBlock x:Name="TxtAccSetupTitle" Text="Thiết lập cài đặt Windows" FontSize="13.5" FontWeight="SemiBold" Foreground="#1B2B39"/>
+                                        <TextBlock x:Name="TxtAccSetupDesc" Text="Cấu hình trải nghiệm OOBE, chính sách và các bước thiết lập." FontSize="11" Foreground="#677D91" Margin="0,2,0,0"/>
+                                    </StackPanel>
+                                    <Border Grid.Column="2" Background="#E3F4FF" CornerRadius="7" Padding="8,3" VerticalAlignment="Center" Margin="0,0,8,0">
+                                        <TextBlock x:Name="TxtSetupBadge" Text="Tùy chọn" FontSize="11" Foreground="#1B84C3" FontWeight="SemiBold"/>
+                                    </Border>
+                                </Grid>
+                            </Expander.Header>
+                            <Border Background="#FBFDFF" BorderBrush="#E1EAF6" BorderThickness="1" CornerRadius="10" Padding="14,12" Margin="4,2,4,4">
+                                <StackPanel>
+                                    <Border Background="White" BorderBrush="#E1EAF6" BorderThickness="1" CornerRadius="10" Padding="14,12">
+                                        <StackPanel>
+                                            <TextBlock x:Name="TxtAccSetupCardTitle" Text="Trải nghiệm cài đặt ban đầu (OOBE) &amp; Bảo mật" FontWeight="Bold" FontSize="12.5" Foreground="#1E293B" Margin="0,0,0,10"/>
+                                            <Grid Margin="0,0,0,8">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="14"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                </Grid.ColumnDefinitions>
+                                                <StackPanel Grid.Column="0">
+                                                    <CheckBox x:Name="ChkSkipPrivacy" Content="Bỏ qua câu hỏi quyền riêng tư OOBE" IsChecked="True" Style="{StaticResource RoundedCheckBoxStyle}" Margin="0,4"/>
+                                                    <CheckBox x:Name="ChkSkipOnline" Content="Bỏ qua tài khoản Microsoft (Cài đặt ngoại tuyến)" IsChecked="True" Style="{StaticResource RoundedCheckBoxStyle}" Margin="0,4"/>
+                                                    <CheckBox x:Name="ChkBypassWin11" Content="Bypass yêu cầu phần cứng Win 11 (TPM, RAM, CPU)" IsChecked="True" Style="{StaticResource RoundedCheckBoxStyle}" Margin="0,4"/>
+                                                </StackPanel>
+                                                <StackPanel Grid.Column="2">
+                                                    <CheckBox x:Name="ChkPreventBitLocker" Content="Tắt mã hóa BitLocker tự động" IsChecked="True" Style="{StaticResource RoundedCheckBoxStyle}" Margin="0,4"/>
+                                                    <CheckBox x:Name="ChkDisableReserved" Content="Tắt Reserved Storage (Giải phóng 7GB phân vùng)" IsChecked="False" Style="{StaticResource RoundedCheckBoxStyle}" Margin="0,4"/>
+                                                    <CheckBox x:Name="ChkDisableWindowsUpdate" Content="Tạm dừng cập nhật tự động Windows Update" IsChecked="False" Style="{StaticResource RoundedCheckBoxStyle}" Margin="0,4"/>
+                                                </StackPanel>
+                                            </Grid>
+                                            <TextBlock x:Name="TxtAccSetupNoteBypass" Text="Bypass phần cứng và NRO giúp quá trình cài đặt tự động diễn ra mượt mà, không bị nghẽn mạng." FontSize="10.5" Foreground="#7790AA" Margin="0,4,0,0"/>
+                                        </StackPanel>
+                                    </Border>
+                                    <!-- Compatibility Controls for Code-behind -->
+                                    <StackPanel Visibility="Collapsed">
+                                        <CheckBox x:Name="ChkSkipEula" Content="Ẩn một số màn hình giới thiệu"/>
+                                        <CheckBox x:Name="ChkBypassNRO" Content="Bypass Microsoft Account"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                        </Expander>
+
+                        <!-- 3. Tên máy & tài khoản -->
+                        <Expander x:Name="ExpanderAccounts" Style="{StaticResource WSAPAccordionExpanderStyle}">
+                            <Expander.Header>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Border Grid.Column="0" Width="26" Height="26" VerticalAlignment="Center" Margin="0,0,12,0">
+                                        <Path Data="{StaticResource LucideUser}" Stroke="#147FE2" StrokeThickness="1.8" Width="18" Height="18" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                        <TextBlock x:Name="TxtAccAccountsTitle" Text="Tên máy &amp; tài khoản" FontSize="13.5" FontWeight="SemiBold" Foreground="#1B2B39"/>
+                                        <TextBlock x:Name="TxtAccAccountsDesc" Text="Đặt tên thiết bị và tạo tài khoản cục bộ sau khi cài đặt." FontSize="11" Foreground="#677D91" Margin="0,2,0,0"/>
+                                    </StackPanel>
+                                    <Border Grid.Column="2" Background="#E3F4FF" CornerRadius="7" Padding="8,3" VerticalAlignment="Center" Margin="0,0,8,0">
+                                        <TextBlock x:Name="TxtAccountBadge" Text="Windows tự đặt" FontSize="11" Foreground="#1B84C3" FontWeight="SemiBold"/>
+                                    </Border>
+                                </Grid>
+                            </Expander.Header>
+                            <Border Background="#FBFDFF" BorderBrush="#E1EAF6" BorderThickness="1" CornerRadius="10" Padding="14,12" Margin="4,2,4,4">
+                                <StackPanel>
+                                    <!-- 1. Tên máy tính (Card 1) -->
+                                    <Border Background="White" BorderBrush="#E1EAF6" BorderThickness="1" CornerRadius="10" Padding="14,12" Margin="0,0,0,10">
+                                        <StackPanel>
+                                            <TextBlock x:Name="TxtAccCompCardName" Text="Tên máy tính" FontWeight="Bold" FontSize="12.5" Foreground="#1E293B" Margin="0,0,0,8"/>
+                                            
+                                            <!-- Segmented Control (Pill switcher) -->
+                                            <Border Background="#F5F8FD" BorderBrush="#CFDFEF" BorderThickness="1" CornerRadius="8" Padding="2" HorizontalAlignment="Stretch">
+                                                <UniformGrid Columns="3">
+                                                    <RadioButton x:Name="RadioCompRandom" GroupName="CompNameGroup" Content="Tự động" IsChecked="True" 
+                                                                 Style="{StaticResource WsapSegmentedTabRadioButton}"/>
+                                                    <RadioButton x:Name="RadioCompManual" GroupName="CompNameGroup" Content="Tự đặt" 
+                                                                 Style="{StaticResource WsapSegmentedTabRadioButton}"/>
+                                                    <RadioButton x:Name="RadioCompSetup" GroupName="CompNameGroup" Content="Nhập khi cài đặt" 
+                                                                 Style="{StaticResource WsapSegmentedTabRadioButton}"/>
+                                                </UniformGrid>
+                                            </Border>
+
+                                            <!-- Computer Name TextBox -->
+                                            <TextBox x:Name="TxtCustomComputerName" Text="HYPERLIS-PC" MaxLength="15" 
+                                                     Style="{StaticResource FormTextBoxStyle}" Margin="0,9,0,0"
+                                                     IsEnabled="{Binding IsChecked, ElementName=RadioCompManual}"/>
+                                            <TextBlock x:Name="TxtAccCompNote" Text="Tối đa 15 ký tự; nên dùng chữ, số và dấu gạch ngang." FontSize="10.5" Foreground="#7790AA" Margin="0,5,0,0"/>
+                                        </StackPanel>
+                                    </Border>
+
+                                    <!-- 2. Tài khoản cục bộ (Card 2) -->
+                                    <Border Background="White" BorderBrush="#E1EAF6" BorderThickness="1" CornerRadius="10" Padding="14,12">
+                                        <StackPanel>
+                                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,10">
+                                                <TextBlock x:Name="TxtAccCompCardAccounts" Text="Tài khoản cục bộ " FontWeight="Bold" FontSize="12.5" Foreground="#1E293B" VerticalAlignment="Center"/>
+                                                <TextBlock x:Name="TxtAccCompOptional" Text="(không bắt buộc)" FontSize="11" Foreground="#69849F" VerticalAlignment="Center"/>
+                                                <CheckBox x:Name="ToggleCreateLocalAccounts" 
+                                                          Style="{StaticResource ToggleSwitchStyle}" 
+                                                          VerticalAlignment="Center" 
+                                                          Margin="12,0,0,0" 
+                                                          IsChecked="False"/>
+                                            </StackPanel>
+
+                                            <!-- Content Panel for Accounts (Only visible when Toggle is Checked) -->
+                                            <StackPanel x:Name="PanelLocalAccountsContent" 
+                                                        Visibility="{Binding IsChecked, ElementName=ToggleCreateLocalAccounts, Converter={StaticResource BoolToVisConverter}}">
+
+                                            <!-- Account Row 1 -->
+                                            <Grid Margin="0,0,0,8">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="1.5*"/>
+                                                    <ColumnDefinition Width="6"/>
+                                                    <ColumnDefinition Width="1.5*"/>
+                                                    <ColumnDefinition Width="6"/>
+                                                    <ColumnDefinition Width="1.5*"/>
+                                                    <ColumnDefinition Width="6"/>
+                                                    <ColumnDefinition Width="135"/>
+                                                    <ColumnDefinition Width="6"/>
+                                                    <ColumnDefinition Width="28"/>
+                                                </Grid.ColumnDefinitions>
+                                                <TextBox x:Name="TxtAccountUsername" Grid.Column="0" Text="ZitTechLab" Tag="Tên đăng nhập" Style="{StaticResource FormTextBoxStyle}"/>
+                                                <TextBox x:Name="TxtAccountDisplayName" Grid.Column="2" Tag="Tên hiển thị" Style="{StaticResource FormTextBoxStyle}"/>
+                                                <PasswordBox x:Name="PbAccountPassword" Grid.Column="4" Style="{StaticResource FormPasswordBoxStyle}"/>
+                                                <ComboBox x:Name="CmbAccountGroup" Grid.Column="6" Style="{StaticResource FormComboBoxStyle}" SelectedIndex="0">
+                                                    <ComboBoxItem Content="Administrators"/>
+                                                    <ComboBoxItem Content="Users"/>
+                                                </ComboBox>
+                                                <Button Grid.Column="8" Content="✕" Foreground="#D15B62" Background="Transparent" BorderThickness="0" 
+                                                        FontWeight="Bold" FontSize="12" Cursor="Hand" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                                            </Grid>
+
+                                            <!-- Add Account Button -->
+                                            <Button x:Name="BtnAddAccount" Content="+ Thêm tài khoản" Style="{StaticResource WsapSoftButtonStyle}" 
+                                                    HorizontalAlignment="Left" Margin="0,2,0,8"/>
+
+                                            <!-- Auto-logon & Security Options -->
+                                            <StackPanel Margin="0,0,0,8">
+                                                <CheckBox x:Name="ChkAutoLogonUi" Content="Tự động đăng nhập vào tài khoản này sau khi cài đặt" IsChecked="{Binding IsChecked, ElementName=ChkAutoLogon, Mode=TwoWay}" Style="{StaticResource RoundedCheckBoxStyle}" Margin="0,3"/>
+                                                <CheckBox x:Name="ChkObscurePasswordsUi" Content="Mã hóa mật khẩu trong tệp autounattend.xml" IsChecked="{Binding IsChecked, ElementName=ChkObscurePasswords, Mode=TwoWay}" Style="{StaticResource RoundedCheckBoxStyle}" Margin="0,3"/>
+                                            </StackPanel>
+
+                                            <!-- Muted warning note -->
+                                            <Border Background="#FFF9E9" BorderBrush="#F6DFA0" BorderThickness="1" CornerRadius="8" Padding="10,8">
+                                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                    <Path Data="{StaticResource LucideTriangleAlert}" Width="13" Height="13" Stretch="Uniform" Stroke="#947027" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                                    <TextBlock x:Name="TxtAccCompWarningPass" Text="Mật khẩu trong tệp answer có thể bị truy xuất; Demo không lưu hoặc xuất mật khẩu nhập vào." 
+                                                               FontSize="10.5" Foreground="#947027" VerticalAlignment="Center"/>
+                                                </StackPanel>
+                                            </Border>
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </Border>
+
+                                    <!-- Compatibility Controls for Code-behind -->
+                                    <StackPanel Visibility="Collapsed">
+                                        <CheckBox x:Name="ChkAutoLogon" IsChecked="True"/>
+                                        <CheckBox x:Name="ChkObscurePasswords"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                        </Expander>
+
+                        <!-- 4. Giao diện & biểu tượng Desktop -->
+                        <Expander x:Name="ExpanderDesktop" Style="{StaticResource WSAPAccordionExpanderStyle}">
+                            <Expander.Header>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Border Grid.Column="0" Width="26" Height="26" VerticalAlignment="Center" Margin="0,0,12,0">
+                                        <Path Data="{StaticResource LucideMonitor}" Stroke="#147FE2" StrokeThickness="1.8" Width="18" Height="18" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                        <TextBlock x:Name="TxtAccTweaksTitle" Text="Tinh chỉnh hệ thống &amp; Giao diện" FontSize="13.5" FontWeight="SemiBold" Foreground="#1B2B39"/>
+                                        <TextBlock x:Name="TxtAccTweaksDesc" Text="Các tinh chỉnh Windows 11, hiệu ứng giao diện và biểu tượng Desktop." FontSize="11" Foreground="#677D91" Margin="0,2,0,0"/>
+                                    </StackPanel>
+                                    <Border Grid.Column="2" Background="#E3F4FF" CornerRadius="7" Padding="8,3" VerticalAlignment="Center" Margin="0,0,8,0">
+                                        <TextBlock x:Name="TxtDesktopBadge" Text="Tùy chỉnh" FontSize="11" Foreground="#1B84C3" FontWeight="SemiBold"/>
+                                    </Border>
+                                </Grid>
+                            </Expander.Header>
+                            <Border Background="#FBFDFF" BorderBrush="#E1EAF6" BorderThickness="1" CornerRadius="10" Padding="14,12" Margin="4,2,4,4">
+                                <StackPanel>
+                                    <!-- Card 0: Tinh chỉnh hệ thống Windows 11 (Tweaks) -->
+                                    <Border Background="White" BorderBrush="#E1EAF6" BorderThickness="1" CornerRadius="10" Padding="14,12" Margin="0,0,0,10">
+                                        <StackPanel>
+                                            <TextBlock x:Name="TxtAccTweaksCardTweaks" Text="Tinh chỉnh hệ thống Windows 11" FontWeight="Bold" FontSize="12.5" Foreground="#1E293B" Margin="0,0,0,8"/>
+                                            <Grid Margin="0,2,0,8">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="14"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                </Grid.ColumnDefinitions>
+                                                <StackPanel Grid.Column="0">
+                                                    <CheckBox x:Name="ChkClassicContextMenu" Content="Menu chuột phải cổ điển (Windows 10 style)" Style="{StaticResource RoundedCheckBoxStyle}" Margin="0,3"/>
+                                                    <CheckBox x:Name="ChkLeftTaskbar" Content="Căn thanh Taskbar sang bên trái" Style="{StaticResource RoundedCheckBoxStyle}" Margin="0,3"/>
+                                                    <CheckBox x:Name="ChkShowFileExt" Content="Luôn hiển thị đuôi mở rộng file (.txt, .exe, ...)" IsChecked="True" Style="{StaticResource RoundedCheckBoxStyle}" Margin="0,3"/>
+                                                    <CheckBox x:Name="ChkShowHiddenFiles" Content="Hiển thị tệp tin và thư mục ẩn" Style="{StaticResource RoundedCheckBoxStyle}" Margin="0,3"/>
+                                                    <CheckBox x:Name="ChkDisableBing" Content="Tắt kết quả tìm kiếm web Bing trong Start Menu" Style="{StaticResource RoundedCheckBoxStyle}" Margin="0,3"/>
+                                                    <CheckBox x:Name="ChkShowEndTask" Content="Hiện nút 'End Task' khi chuột phải Taskbar" Style="{StaticResource RoundedCheckBoxStyle}" Margin="0,3"/>
+                                                </StackPanel>
+                                                <StackPanel Grid.Column="2">
+                                                    <CheckBox x:Name="ChkEnableLongPaths" Content="Bật hỗ trợ đường dẫn dài (>260 ký tự)" Style="{StaticResource RoundedCheckBoxStyle}" Margin="0,3"/>
+                                                    <CheckBox x:Name="ChkEnableRdp" Content="Bật Remote Desktop (RDP)" Style="{StaticResource RoundedCheckBoxStyle}" Margin="0,3"/>
+                                                    <CheckBox x:Name="ChkDisableUac" Content="Tắt thông báo xác nhận tài khoản UAC" Style="{StaticResource RoundedCheckBoxStyle}" Margin="0,3"/>
+                                                    <CheckBox x:Name="ChkDisableSmartScreen" Content="Tắt Windows SmartScreen" Style="{StaticResource RoundedCheckBoxStyle}" Margin="0,3"/>
+                                                    <CheckBox x:Name="ChkDisableWidgets" Content="Tắt bảng Widgets trên Taskbar" Style="{StaticResource RoundedCheckBoxStyle}" Margin="0,3"/>
+                                                    <CheckBox x:Name="ChkDisableFastStartup" Content="Tắt Khởi động nhanh (Fast Startup)" Style="{StaticResource RoundedCheckBoxStyle}" Margin="0,3"/>
+                                                    <CheckBox x:Name="ChkTurnOffSounds" Content="Tắt âm thanh thông báo hệ thống" Style="{StaticResource RoundedCheckBoxStyle}" Margin="0,3"/>
+                                                </StackPanel>
+                                            </Grid>
+
+                                            <!-- Kiểu tìm kiếm Taskbar -->
+                                            <Grid Margin="0,6,0,0">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                    <ColumnDefinition Width="14"/>
+                                                    <ColumnDefinition Width="220"/>
+                                                </Grid.ColumnDefinitions>
+                                                <TextBlock x:Name="TxtTweakSearchStyle" Grid.Column="0" Text="Kiểu tìm kiếm trên thanh Taskbar:" FontSize="11" FontWeight="SemiBold" Foreground="#526D87" VerticalAlignment="Center"/>
+                                                <ComboBox Grid.Column="2" x:Name="CmbTaskbarSearch" Style="{StaticResource FormComboBoxStyle}" SelectedIndex="2">
+                                                    <ComboBoxItem x:Name="CmbItemSearchBox" Content="Hộp tìm kiếm (Search Box)"/>
+                                                    <ComboBoxItem x:Name="CmbItemSearchIcon" Content="Biểu tượng tìm kiếm (Search Icon)"/>
+                                                    <ComboBoxItem x:Name="CmbItemSearchIconLabel" Content="Nhãn tìm kiếm (Search Label)"/>
+                                                    <ComboBoxItem x:Name="CmbItemSearchHide" Content="Ẩn hoàn toàn (Hide)"/>
+                                                </ComboBox>
+                                            </Grid>
+                                        </StackPanel>
+                                    </Border>
+
+                                    <!-- Card 1: Hiệu ứng hình ảnh -->
+                                    <Border Background="White" BorderBrush="#E1EAF6" BorderThickness="1" CornerRadius="10" Padding="14,12" Margin="0,0,0,10">
+                                        <StackPanel>
+                                            <TextBlock x:Name="TxtAccTweaksCardVisual" Text="Hiệu ứng hình ảnh" FontWeight="Bold" FontSize="12.5" Foreground="#1E293B" Margin="0,0,0,8"/>
+                                            
+                                            <!-- Segmented Control 4 nút -->
+                                            <Border Background="#F5F8FD" BorderBrush="#CFDFEF" BorderThickness="1" CornerRadius="8" Padding="2" HorizontalAlignment="Stretch">
+                                                <UniformGrid Columns="4">
+                                                    <RadioButton x:Name="RadioVisualDefault" GroupName="VisualModeGroup" Content="Mặc định" IsChecked="True" 
+                                                                 Checked="RadioVisualPreset_Checked"
+                                                                 Style="{StaticResource WsapSegmentedTabRadioButton}"/>
+                                                    <RadioButton x:Name="RadioVisualAppearance" GroupName="VisualModeGroup" Content="Đẹp nhất" 
+                                                                 Checked="RadioVisualPreset_Checked"
+                                                                 Style="{StaticResource WsapSegmentedTabRadioButton}"/>
+                                                    <RadioButton x:Name="RadioVisualPerformance" GroupName="VisualModeGroup" Content="Hiệu năng" 
+                                                                 Checked="RadioVisualPreset_Checked"
+                                                                 Style="{StaticResource WsapSegmentedTabRadioButton}"/>
+                                                    <RadioButton x:Name="RadioVisualCustom" GroupName="VisualModeGroup" Content="Tùy chỉnh" 
+                                                                 Checked="RadioVisualPreset_Checked"
+                                                                 Style="{StaticResource WsapSegmentedTabRadioButton}"/>
+                                                </UniformGrid>
+                                            </Border>
+
+                                            <!-- Visual Checks (2 Columns - 17 Windows Visual Effects) -->
+                                            <Grid Margin="0,10,0,0" IsEnabled="{Binding IsChecked, ElementName=RadioVisualCustom}">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="12"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                </Grid.ColumnDefinitions>
+                                                <StackPanel Grid.Column="0">
+                                                    <CheckBox x:Name="ChkVisualAnimControls" Content="Hoạt ảnh điều khiển &amp; thành phần trong cửa sổ" Style="{StaticResource RoundedCheckBoxStyle}" Margin="0,3"/>
+                                                    <CheckBox x:Name="ChkVisualAnimTaskbar" Content="Hoạt ảnh trên thanh Taskbar" Style="{StaticResource RoundedCheckBoxStyle}" Margin="0,3"/>
+                                                    <CheckBox x:Name="ChkVisualFadeMenus" Content="Làm mờ hoặc trượt menu khi mở" Style="{StaticResource RoundedCheckBoxStyle}" Margin="0,3"/>
+                                                    <CheckBox x:Name="ChkVisualFadeOutMenu" Content="Làm mờ mục menu sau khi nhấp" Style="{StaticResource RoundedCheckBoxStyle}" Margin="0,3"/>
+                                                    <CheckBox x:Name="ChkVisualShadowPointer" Content="Hiển thị bóng dưới con trỏ chuột" Style="{StaticResource RoundedCheckBoxStyle}" Margin="0,3"/>
+                                                    <CheckBox x:Name="ChkVisualThumbnails" Content="Hiển thị hình thu nhỏ thay vì biểu tượng" Style="{StaticResource RoundedCheckBoxStyle}" Margin="0,3"/>
+                                                    <CheckBox x:Name="ChkVisualWindowDragging" Content="Hiển thị nội dung cửa sổ khi kéo" Style="{StaticResource RoundedCheckBoxStyle}" Margin="0,3"/>
+                                                    <CheckBox x:Name="ChkVisualSmoothFonts" Content="Làm mịn cạnh phông chữ màn hình" Style="{StaticResource RoundedCheckBoxStyle}" Margin="0,3"/>
+                                                    <CheckBox x:Name="ChkVisualShadowWindows" Content="Hiển thị bóng đổ dưới cửa sổ" Style="{StaticResource RoundedCheckBoxStyle}" Margin="0,3"/>
+                                                </StackPanel>
+                                                <StackPanel Grid.Column="2">
+                                                    <CheckBox x:Name="ChkVisualAnimMinMax" Content="Hoạt ảnh cửa sổ khi thu nhỏ và phóng to" Style="{StaticResource RoundedCheckBoxStyle}" Margin="0,3"/>
+                                                    <CheckBox x:Name="ChkVisualPeek" Content="Bật tính năng Peek xem nhanh màn hình" Style="{StaticResource RoundedCheckBoxStyle}" Margin="0,3"/>
+                                                    <CheckBox x:Name="ChkVisualFadeTooltips" Content="Làm mờ hoặc trượt chú thích công cụ (ToolTips)" Style="{StaticResource RoundedCheckBoxStyle}" Margin="0,3"/>
+                                                    <CheckBox x:Name="ChkVisualTaskbarPreviews" Content="Lưu bản xem trước hình thu nhỏ trên Taskbar" Style="{StaticResource RoundedCheckBoxStyle}" Margin="0,3"/>
+                                                    <CheckBox x:Name="ChkVisualDropShadows" Content="Đổ bóng cho nhãn biểu tượng trên màn hình" Style="{StaticResource RoundedCheckBoxStyle}" Margin="0,3"/>
+                                                    <CheckBox x:Name="ChkVisualTranslucentRect" Content="Hiển thị khung chọn vùng kéo chuột trong suốt" Style="{StaticResource RoundedCheckBoxStyle}" Margin="0,3"/>
+                                                    <CheckBox x:Name="ChkVisualSlideCombos" Content="Hiệu ứng trượt mở hộp danh sách (Combo Box)" Style="{StaticResource RoundedCheckBoxStyle}" Margin="0,3"/>
+                                                    <CheckBox x:Name="ChkVisualSmoothScroll" Content="Cuộn mượt các hộp danh sách" Style="{StaticResource RoundedCheckBoxStyle}" Margin="0,3"/>
+                                                </StackPanel>
+                                            </Grid>
+                                        </StackPanel>
+                                    </Border>
+
+                                    <!-- Card 2: Biểu tượng Desktop -->
+                                    <Border Background="White" BorderBrush="#E1EAF6" BorderThickness="1" CornerRadius="10" Padding="14,12">
+                                        <StackPanel>
+                                            <TextBlock x:Name="TxtAccTweaksCardDesktop" Text="Biểu tượng Desktop" FontWeight="Bold" FontSize="12.5" Foreground="#1E293B" Margin="0,0,0,8"/>
+                                            <Grid Margin="0,2,0,0">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*"/>
+                                                    <ColumnDefinition Width="*"/>
+                                                </Grid.ColumnDefinitions>
+                                                <StackPanel Grid.Column="0" Margin="0,0,14,0">
+                                                    <CheckBox x:Name="ChkIconThisPC" Content="This PC" IsChecked="True" Style="{StaticResource RoundedCheckBoxStyle}" Margin="0,3"/>
+                                                    <CheckBox x:Name="ChkIconNetwork" Content="Network" Style="{StaticResource RoundedCheckBoxStyle}" Margin="0,3"/>
+                                                    <CheckBox x:Name="ChkIconUserFiles" Content="User's Files" Style="{StaticResource RoundedCheckBoxStyle}" Margin="0,3"/>
+                                                </StackPanel>
+                                                <StackPanel Grid.Column="1">
+                                                    <CheckBox x:Name="ChkIconBin" Content="Recycle Bin" IsChecked="True" Style="{StaticResource RoundedCheckBoxStyle}" Margin="0,3"/>
+                                                    <CheckBox x:Name="ChkIconControl" Content="Control Panel" Style="{StaticResource RoundedCheckBoxStyle}" Margin="0,3"/>
+                                                    <CheckBox x:Name="ChkIconDeleteEdge" Content="Xóa shortcut Edge" Style="{StaticResource RoundedCheckBoxStyle}" Margin="0,3"/>
+                                                </StackPanel>
+                                            </Grid>
+                                        </StackPanel>
+                                    </Border>
+
+                                    <!-- Compatibility Controls for Code-behind -->
+                                    <StackPanel Visibility="Collapsed">
+                                        <CheckBox x:Name="ChkDeleteEdgeShortcut"/>
+                                        <RadioButton x:Name="RadioDesktopIconsDefault"/>
+                                        <RadioButton x:Name="RadioDesktopIconsCustom"/>
+                                        <CheckBox x:Name="ChkIconControlPanel"/>
+                                        <CheckBox x:Name="ChkIconMusic"/>
+                                        <CheckBox x:Name="ChkIconVideos"/>
+                                        <CheckBox x:Name="ChkIconDesktop"/>
+                                        <CheckBox x:Name="ChkIconDocuments"/>
+                                        <CheckBox x:Name="ChkIconPictures"/>
+                                        <CheckBox x:Name="ChkIconDownloads"/>
+                                        <CheckBox x:Name="ChkIconRecycleBin"/>
+                                        <CheckBox x:Name="ChkIconGallery"/>
+                                        <CheckBox x:Name="ChkIconHome"/>
+                                        <RadioButton x:Name="RadioStartFoldersDefault"/>
+                                        <RadioButton x:Name="RadioStartFoldersCustom"/>
+                                        <CheckBox x:Name="ChkFolderDocuments"/>
+                                        <CheckBox x:Name="ChkFolderPictures"/>
+                                        <CheckBox x:Name="ChkFolderDownloads"/>
+                                        <CheckBox x:Name="ChkFolderSettings"/>
+                                        <CheckBox x:Name="ChkFolderFileExplorer"/>
+                                        <CheckBox x:Name="ChkFolderVideos"/>
+                                        <CheckBox x:Name="ChkFolderMusic"/>
+                                        <CheckBox x:Name="ChkFolderNetwork"/>
+                                        <CheckBox x:Name="ChkFolderPersonal"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                        </Expander>
+
+                        <!-- 5. Wi-Fi & kết nối mạng -->
+                        <Expander x:Name="ExpanderWifi" Style="{StaticResource WSAPAccordionExpanderStyle}">
+                            <Expander.Header>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Border Grid.Column="0" Width="26" Height="26" VerticalAlignment="Center" Margin="0,0,12,0">
+                                        <Path Data="{StaticResource LucideWifi}" Stroke="#147FE2" StrokeThickness="1.8" Width="18" Height="18" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                        <TextBlock x:Name="TxtAccWifiTitle" Text="Wi-Fi &amp; kết nối mạng" FontSize="13.5" FontWeight="SemiBold" Foreground="#1B2B39"/>
+                                        <TextBlock x:Name="TxtAccWifiDesc" Text="Chọn cách kết nối mạng trong quá trình cài đặt." FontSize="11" Foreground="#677D91" Margin="0,2,0,0"/>
+                                    </StackPanel>
+                                    <Border Grid.Column="2" Background="#E3F4FF" CornerRadius="7" Padding="8,3" VerticalAlignment="Center" Margin="0,0,8,0">
+                                        <TextBlock x:Name="TxtWifiBadge" Text="Thiết lập thủ công" FontSize="11" Foreground="#1B84C3" FontWeight="SemiBold"/>
+                                    </Border>
+                                </Grid>
+                            </Expander.Header>
+                            <Border Background="#FBFDFF" BorderBrush="#E1EAF6" BorderThickness="1" CornerRadius="10" Padding="14,12" Margin="4,2,4,4">
+                                <StackPanel>
+                                    <Border Background="White" BorderBrush="#E1EAF6" BorderThickness="1" CornerRadius="10" Padding="14,12">
+                                        <StackPanel>
+                                            <TextBlock x:Name="TxtAccWifiCardTitle" Text="Kết nối Wi-Fi khi cài Windows" FontWeight="Bold" FontSize="12.5" Foreground="#1E293B" Margin="0,0,0,8"/>
+                                            
+                                            <RadioButton x:Name="RadioWifiInteractive" GroupName="WifiModeGroup" Content="Cấu hình Wi-Fi trong Windows Setup" 
+                                                         IsChecked="True" Style="{StaticResource WsapRadioButtonStyle}" Margin="0,3,0,4"/>
+                                            <RadioButton x:Name="RadioWifiSkip" GroupName="WifiModeGroup" Content="Bỏ qua cấu hình Wi-Fi" 
+                                                         IsChecked="False" Style="{StaticResource WsapRadioButtonStyle}" Margin="0,3,0,4"/>
+                                            <RadioButton x:Name="RadioWifiPreset" GroupName="WifiModeGroup" Content="Sử dụng mạng Wi-Fi được chỉ định" 
+                                                         IsChecked="False" Style="{StaticResource WsapRadioButtonStyle}" Margin="0,3,0,6"/>
+
+                                            <!-- Wi-Fi preset fields -->
+                                            <Border Margin="24,4,0,0" Visibility="{Binding IsChecked, ElementName=RadioWifiPreset, Converter={StaticResource BoolToVisConverter}}">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*"/>
+                                                        <ColumnDefinition Width="14"/>
+                                                        <ColumnDefinition Width="*"/>
+                                                    </Grid.ColumnDefinitions>
+                                                    <Grid.RowDefinitions>
+                                                        <RowDefinition Height="Auto"/>
+                                                        <RowDefinition Height="10"/>
+                                                        <RowDefinition Height="Auto"/>
+                                                    </Grid.RowDefinitions>
+
+                                                    <!-- Col 1 Row 1: SSID -->
+                                                    <StackPanel Grid.Row="0" Grid.Column="0">
+                                                        <TextBlock x:Name="TxtWifiLblSsid" Text="Tên mạng (SSID)" FontSize="10.5" FontWeight="Bold" Foreground="#526D87" Margin="0,0,0,5"/>
+                                                        <TextBox x:Name="TxtWifiSsid" Tag="Tên mạng Wi-Fi" Style="{StaticResource FormTextBoxStyle}"/>
+                                                    </StackPanel>
+
+                                                    <!-- Col 2 Row 1: Bảo mật -->
+                                                    <StackPanel Grid.Row="0" Grid.Column="2">
+                                                        <TextBlock x:Name="TxtWifiLblSecurity" Text="Bảo mật" FontSize="10.5" FontWeight="Bold" Foreground="#526D87" Margin="0,0,0,5"/>
+                                                        <ComboBox x:Name="CmbWifiAuth" Style="{StaticResource FormComboBoxStyle}" SelectedIndex="0">
+                                                            <ComboBoxItem Content="WPA2-Personal"/>
+                                                            <ComboBoxItem Content="WPA3-Personal"/>
+                                                            <ComboBoxItem Content="Open"/>
+                                                        </ComboBox>
+                                                    </StackPanel>
+
+                                                    <!-- Col 1 Row 2: Mật khẩu -->
+                                                    <StackPanel Grid.Row="2" Grid.Column="0">
+                                                        <TextBlock x:Name="TxtWifiLblPassword" Text="Mật khẩu Wi-Fi" FontSize="10.5" FontWeight="Bold" Foreground="#526D87" Margin="0,0,0,5"/>
+                                                        <TextBox x:Name="TxtWifiPassword" Tag="Mật khẩu" Style="{StaticResource FormTextBoxStyle}"/>
+                                                    </StackPanel>
+
+                                                    <!-- Col 2 Row 2: Nâng cao (Ẩn SSID) -->
+                                                    <StackPanel Grid.Row="2" Grid.Column="2" VerticalAlignment="Bottom">
+                                                        <TextBlock x:Name="TxtWifiLblAdvanced" Text="Thiết lập nâng cao" FontSize="10.5" FontWeight="Bold" Foreground="#526D87" Margin="0,0,0,5"/>
+                                                        <CheckBox x:Name="ChkHiddenSSID" Content="Kết nối dù SSID bị ẩn" Style="{StaticResource RoundedCheckBoxStyle}" Margin="0,2,0,0"/>
+                                                    </StackPanel>
+                                                </Grid>
+                                            </Border>
+                                        </StackPanel>
+                                    </Border>
+
+                                    <!-- Compatibility Controls for Code-behind -->
+                                    <StackPanel Visibility="Collapsed">
+                                        <RadioButton x:Name="RadioWifiCustom"/>
+                                        <CheckBox x:Name="ChkConnectHiddenNetwork"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                        </Expander>
+
+                        <!-- 6. Gỡ bloatware -->
+                        <Expander x:Name="ExpanderBloatware" Style="{StaticResource WSAPAccordionExpanderStyle}">
+                            <Expander.Header>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Border Grid.Column="0" Width="26" Height="26" VerticalAlignment="Center" Margin="0,0,12,0">
+                                        <Path Data="{StaticResource LucideLayoutGrid}" Stroke="#147FE2" StrokeThickness="1.8" Width="18" Height="18" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                        <TextBlock x:Name="TxtAccDebloatTitle" Text="Gỡ ứng dụng cài sẵn (Bloatware)" FontSize="13.5" FontWeight="SemiBold" Foreground="#1B2B39"/>
+                                        <TextBlock x:Name="TxtAccDebloatDesc" Text="Chọn những ứng dụng muốn loại bỏ sau khi cài Windows." FontSize="11" Foreground="#677D91" Margin="0,2,0,0"/>
+                                    </StackPanel>
+                                    <Border Grid.Column="2" Background="#E3F4FF" CornerRadius="7" Padding="8,3" VerticalAlignment="Center" Margin="0,0,8,0">
+                                        <TextBlock x:Name="TxtBloatwareCount" Text="0 đã chọn" FontSize="11" Foreground="#1B84C3" FontWeight="SemiBold"/>
+                                    </Border>
+                                </Grid>
+                            </Expander.Header>
+                            <StackPanel Margin="4,8,4,4">
+                                <!-- Action Buttons Row -->
+                                <WrapPanel Orientation="Horizontal" Margin="0,0,0,14">
+                                    <Button x:Name="BtnBloatwareSafe" Content="An toàn" Style="{StaticResource WsapPillButtonStyle}" Margin="0,0,8,6" Click="BtnBloatwareSafe_Click" ToolTip="Gỡ các app không cần thiết, giữ nguyên các tính năng cốt lõi (27 apps)"/>
+                                    <Button x:Name="BtnBloatwareRecommend" Content="Khuyên dùng" Style="{StaticResource WsapPillButtonStyle}" Margin="0,0,8,6" Click="BtnBloatwareRecommend_Click" ToolTip="Cân bằng tối ưu giữa hiệu năng và tính tương thích (42 apps)"/>
+                                    <Button x:Name="BtnBloatwareSelectAll" Content="Chọn tất cả" Style="{StaticResource WsapPillButtonStyle}" Margin="0,0,8,6" Click="BtnBloatwareSelectAll_Click"/>
+                                    <Button x:Name="BtnBloatwareDeselectAll" Content="Bỏ chọn" Style="{StaticResource WsapPillButtonStyle}" Margin="0,0,8,6" Click="BtnBloatwareDeselectAll_Click"/>
+                                </WrapPanel>
+
+                                <!-- 3 Columns Apps List (không viền) -->
+                                <Grid Margin="2,0,2,16">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <!-- Col 1 -->
+                                    <ItemsControl Grid.Column="0" ItemsSource="{Binding BloatwareCol1}" Margin="0,0,14,0">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <CheckBox IsChecked="{Binding IsChecked, Mode=TwoWay}" Style="{StaticResource RoundedCheckBoxStyle}" Margin="0,3">
+                                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                        <TextBlock Text="{Binding Name}" FontSize="12.5" Foreground="#1E293B" VerticalAlignment="Center"/>
+                                                        <Border Visibility="{Binding IsBeta, Converter={StaticResource BoolToVisConverter}}" 
+                                                                Background="#9333EA" CornerRadius="3" Padding="4,1" Margin="6,0,0,0" VerticalAlignment="Center">
+                                                            <TextBlock Text="BETA" FontSize="9.5" FontWeight="Bold" Foreground="White"/>
+                                                        </Border>
+                                                    </StackPanel>
+                                                </CheckBox>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+
+                                    <!-- Col 2 -->
+                                    <ItemsControl Grid.Column="1" ItemsSource="{Binding BloatwareCol2}" Margin="0,0,14,0">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <CheckBox IsChecked="{Binding IsChecked, Mode=TwoWay}" Style="{StaticResource RoundedCheckBoxStyle}" Margin="0,3">
+                                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                        <TextBlock Text="{Binding Name}" FontSize="12.5" Foreground="#1E293B" VerticalAlignment="Center"/>
+                                                        <Border Visibility="{Binding IsBeta, Converter={StaticResource BoolToVisConverter}}" 
+                                                                Background="#9333EA" CornerRadius="3" Padding="4,1" Margin="6,0,0,0" VerticalAlignment="Center">
+                                                            <TextBlock Text="BETA" FontSize="9.5" FontWeight="Bold" Foreground="White"/>
+                                                        </Border>
+                                                    </StackPanel>
+                                                </CheckBox>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+
+                                    <!-- Col 3 -->
+                                    <ItemsControl Grid.Column="2" ItemsSource="{Binding BloatwareCol3}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <CheckBox IsChecked="{Binding IsChecked, Mode=TwoWay}" Style="{StaticResource RoundedCheckBoxStyle}" Margin="0,3">
+                                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                                        <TextBlock Text="{Binding Name}" FontSize="12.5" Foreground="#1E293B" VerticalAlignment="Center"/>
+                                                        <Border Visibility="{Binding IsBeta, Converter={StaticResource BoolToVisConverter}}" 
+                                                                Background="#9333EA" CornerRadius="3" Padding="4,1" Margin="6,0,0,0" VerticalAlignment="Center">
+                                                            <TextBlock Text="BETA" FontSize="9.5" FontWeight="Bold" Foreground="White"/>
+                                                        </Border>
+                                                    </StackPanel>
+                                                </CheckBox>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </Grid>
+
+                                <!-- Bottom Warning Callout Note from Demo -->
+                                <Border Background="#FFF9E9" BorderBrush="#F6DFA0" BorderThickness="1" CornerRadius="8" Padding="10,8" Margin="0,2,0,2">
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Path Data="{StaticResource LucideTriangleAlert}" Width="13" Height="13" Stretch="Uniform" Stroke="#947027" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                        <TextBlock x:Name="TxtDebloatWarning" Text="Chỉ là danh sách mô phỏng. Một số ứng dụng hệ thống có thể khó cài đặt lại sau khi gỡ." 
+                                                   FontSize="10.5" Foreground="#947027" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </Border>
+                            </StackPanel>
+                </Expander>
+            </StackPanel>
+
+            <!-- Note / Separation before Bottom Actions -->
+            <StackPanel Orientation="Horizontal" Margin="4,4,0,16" VerticalAlignment="Center">
+                <Path Data="{StaticResource LucideInfo}" Width="14" Height="14" Stretch="Uniform" Stroke="#6C8294" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Margin="0,0,7,0" VerticalAlignment="Center"/>
+                <TextBlock x:Name="WsapNoteAdditional" 
+                           Text="Lưu ý: Các tùy chọn bổ sung sẽ được áp dụng tự động trong quá trình cấu hình bộ cài đặt Windows (WSAP)." 
+                           FontSize="11.5" Foreground="#6C8294" FontStyle="Italic" TextWrapping="Wrap" VerticalAlignment="Center"/>
+            </StackPanel>
+            </StackPanel>
+
+            <!-- PANEL STEP 3: XÁC NHẬN & CÀI ĐẶT -->
+            <StackPanel x:Name="PanelStep3" Visibility="Collapsed">
+                <!-- Header -->
+                <StackPanel Margin="0,0,0,16">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border Width="4" Height="22" Background="#1675EF" CornerRadius="2" Margin="0,0,10,0"/>
+                        <TextBlock x:Name="TxtReviewHeader" Text="Xác nhận cấu hình cài đặt" FontSize="20" FontWeight="Bold" Foreground="#0F172A"/>
+                    </StackPanel>
+                    <TextBlock x:Name="TxtReviewSubheader" Text="Kiểm tra lại các lựa chọn bên dưới trước khi thực hiện cài đặt Windows." FontSize="12.5" Foreground="#64748B" Margin="14,4,0,0"/>
+                </StackPanel>
+
+                <!-- 4 Review Cards in 2x2 Grid -->
+                <Grid Margin="0,0,0,14">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
                         <RowDefinition Height="Auto"/>
                     </Grid.RowDefinitions>
-                    
-                    <!-- Header -->
-                    <Grid Grid.Row="0" Margin="0,0,0,15">
+
+                    <!-- Card 1: Bộ cài Windows -->
+                    <Border Grid.Row="0" Grid.Column="0" Background="#60FFFFFF" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="12" Padding="16,14" Margin="0,0,8,14">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                                <Path Data="{StaticResource LucideDisc}" Width="16" Height="16" Stretch="Uniform" Stroke="#0078D4" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="TxtReviewCardMedia" Text="Bộ cài Windows" FontWeight="Bold" FontSize="13.5" Foreground="#1E293B" VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <Grid Margin="0,2,0,4">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="90"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <TextBlock x:Name="LblReviewIso" Grid.Row="0" Grid.Column="0" Text="Tệp ISO:" FontSize="11.5" Foreground="#64748B" Margin="0,3"/>
+                                <TextBlock x:Name="TxtReviewIso" Grid.Row="0" Grid.Column="1" Text="Windows_11.iso" FontSize="11.5" FontWeight="SemiBold" Foreground="#0F172A" TextWrapping="Wrap" Margin="0,3"/>
+
+                                <TextBlock x:Name="LblReviewEdition" Grid.Row="1" Grid.Column="0" Text="Phiên bản:" FontSize="11.5" Foreground="#64748B" Margin="0,3"/>
+                                <TextBlock x:Name="TxtReviewEdition" Grid.Row="1" Grid.Column="1" Text="Windows 11 Pro" FontSize="11.5" FontWeight="SemiBold" Foreground="#0F172A" TextWrapping="Wrap" Margin="0,3"/>
+
+                                <TextBlock x:Name="LblReviewDriver" Grid.Row="2" Grid.Column="0" Text="Driver:" FontSize="11.5" Foreground="#64748B" Margin="0,3"/>
+                                <TextBlock x:Name="TxtReviewDriver" Grid.Row="2" Grid.Column="1" Text="Không chọn" FontSize="11.5" FontWeight="SemiBold" Foreground="#0F172A" TextWrapping="Wrap" Margin="0,3"/>
+
+                                <TextBlock x:Name="LblReviewUnattend" Grid.Row="3" Grid.Column="0" Text="Unattend:" FontSize="11.5" Foreground="#64748B" Margin="0,3"/>
+                                <TextBlock x:Name="TxtReviewUnattend" Grid.Row="3" Grid.Column="1" Text="Không chọn" FontSize="11.5" FontWeight="SemiBold" Foreground="#0F172A" TextWrapping="Wrap" Margin="0,3"/>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Card 2: Đích cài đặt -->
+                    <Border Grid.Row="0" Grid.Column="1" Background="#60FFFFFF" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="12" Padding="16,14" Margin="8,0,0,14">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                                <Path Data="{StaticResource LucideHardDrive}" Width="16" Height="16" Stretch="Uniform" Stroke="#0078D4" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="TxtReviewCardTarget" Text="Đích cài đặt" FontWeight="Bold" FontSize="13.5" Foreground="#1E293B" VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <Grid Margin="0,2,0,4">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="90"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <TextBlock x:Name="LblReviewDisk" Grid.Row="0" Grid.Column="0" Text="Ổ đĩa:" FontSize="11.5" Foreground="#64748B" Margin="0,3"/>
+                                <TextBlock x:Name="TxtReviewDisk" Grid.Row="0" Grid.Column="1" Text="Disk 1 (477 GB)" FontSize="11.5" FontWeight="SemiBold" Foreground="#0F172A" TextWrapping="Wrap" Margin="0,3"/>
+
+                                <TextBlock x:Name="LblReviewEfi" Grid.Row="1" Grid.Column="0" Text="Phân vùng EFI:" FontSize="11.5" Foreground="#64748B" Margin="0,3"/>
+                                <TextBlock x:Name="TxtReviewEfi" Grid.Row="1" Grid.Column="1" Text="Partition 1 (System)" FontSize="11.5" FontWeight="SemiBold" Foreground="#0F172A" TextWrapping="Wrap" Margin="0,3"/>
+
+                                <TextBlock x:Name="LblReviewBoot" Grid.Row="2" Grid.Column="0" Text="Phân vùng Boot:" FontSize="11.5" Foreground="#64748B" Margin="0,3"/>
+                                <TextBlock x:Name="TxtReviewBoot" Grid.Row="2" Grid.Column="1" Text="Partition 3 (Windows)" FontSize="11.5" FontWeight="SemiBold" Foreground="#0F172A" TextWrapping="Wrap" Margin="0,3"/>
+
+                                <TextBlock x:Name="LblReviewFormat" Grid.Row="3" Grid.Column="0" Text="Định dạng:" FontSize="11.5" Foreground="#64748B" Margin="0,3"/>
+                                <TextBlock x:Name="TxtReviewFormat" Grid.Row="3" Grid.Column="1" Text="Có — xóa dữ liệu" FontSize="11.5" FontWeight="SemiBold" Foreground="#DC2626" TextWrapping="Wrap" Margin="0,3"/>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Card 3: Tùy chỉnh thiết lập -->
+                    <Border Grid.Row="1" Grid.Column="0" Background="#60FFFFFF" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="12" Padding="16,14" Margin="0,0,8,14">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                                <Path Data="{StaticResource LucideSettings}" Width="16" Height="16" Stretch="Uniform" Stroke="#0078D4" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="TxtReviewCardCustom" Text="Tùy chỉnh thiết lập" FontWeight="Bold" FontSize="13.5" Foreground="#1E293B" VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <Grid Margin="0,2,0,4">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="90"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <TextBlock x:Name="LblReviewLang" Grid.Row="0" Grid.Column="0" Text="Ngôn ngữ:" FontSize="11.5" Foreground="#64748B" Margin="0,3"/>
+                                <TextBlock x:Name="TxtReviewLanguage" Grid.Row="0" Grid.Column="1" Text="Tiếng Việt" FontSize="11.5" FontWeight="SemiBold" Foreground="#0F172A" TextWrapping="Wrap" Margin="0,3"/>
+
+                                <TextBlock x:Name="LblReviewRegion" Grid.Row="1" Grid.Column="0" Text="Khu vực:" FontSize="11.5" Foreground="#64748B" Margin="0,3"/>
+                                <TextBlock x:Name="TxtReviewRegion" Grid.Row="1" Grid.Column="1" Text="Việt Nam" FontSize="11.5" FontWeight="SemiBold" Foreground="#0F172A" TextWrapping="Wrap" Margin="0,3"/>
+
+                                <TextBlock x:Name="LblReviewCompName" Grid.Row="2" Grid.Column="0" Text="Tên máy:" FontSize="11.5" Foreground="#64748B" Margin="0,3"/>
+                                <TextBlock x:Name="TxtReviewComputerName" Grid.Row="2" Grid.Column="1" Text="Windows tự đặt" FontSize="11.5" FontWeight="SemiBold" Foreground="#0F172A" TextWrapping="Wrap" Margin="0,3"/>
+
+                                <TextBlock x:Name="LblReviewWifi" Grid.Row="3" Grid.Column="0" Text="Wi-Fi:" FontSize="11.5" Foreground="#64748B" Margin="0,3"/>
+                                <TextBlock x:Name="TxtReviewWifi" Grid.Row="3" Grid.Column="1" Text="Thiết lập thủ công" FontSize="11.5" FontWeight="SemiBold" Foreground="#0F172A" TextWrapping="Wrap" Margin="0,3"/>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Card 4: Tùy chọn WSAP -->
+                    <Border Grid.Row="1" Grid.Column="1" Background="#60FFFFFF" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="12" Padding="16,14" Margin="8,0,0,14">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                                <Path Data="{StaticResource LucideShield}" Width="16" Height="16" Stretch="Uniform" Stroke="#0078D4" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="TxtReviewCardOptions" Text="Tùy chọn WSAP" FontWeight="Bold" FontSize="13.5" Foreground="#1E293B" VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <Grid Margin="0,2,0,4">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="90"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <TextBlock x:Name="LblReviewRestart" Grid.Row="0" Grid.Column="0" Text="Khởi động lại:" FontSize="11.5" Foreground="#64748B" Margin="0,3"/>
+                                <TextBlock x:Name="TxtReviewReboot" Grid.Row="0" Grid.Column="1" Text="Bật" FontSize="11.5" FontWeight="SemiBold" Foreground="#0F172A" TextWrapping="Wrap" Margin="0,3"/>
+
+                                <TextBlock x:Name="LblReviewBootMenu" Grid.Row="1" Grid.Column="0" Text="Boot Menu:" FontSize="11.5" Foreground="#64748B" Margin="0,3"/>
+                                <TextBlock x:Name="TxtReviewBootMenu" Grid.Row="1" Grid.Column="1" Text="Bật" FontSize="11.5" FontWeight="SemiBold" Foreground="#0F172A" TextWrapping="Wrap" Margin="0,3"/>
+
+                                <TextBlock x:Name="LblReviewBloatware" Grid.Row="2" Grid.Column="0" Text="Gỡ bloatware:" FontSize="11.5" Foreground="#64748B" Margin="0,3"/>
+                                <TextBlock x:Name="TxtReviewBloatCount" Grid.Row="2" Grid.Column="1" Text="0 ứng dụng" FontSize="11.5" FontWeight="SemiBold" Foreground="#0F172A" TextWrapping="Wrap" Margin="0,3"/>
+
+                                <TextBlock x:Name="LblReviewOther" Grid.Row="3" Grid.Column="0" Text="Tùy chọn khác:" FontSize="11.5" Foreground="#64748B" Margin="0,3"/>
+                                <TextBlock x:Name="TxtReviewOther" Grid.Row="3" Grid.Column="1" Text="Tự động cấu hình" FontSize="11.5" FontWeight="SemiBold" Foreground="#0F172A" TextWrapping="Wrap" Margin="0,3"/>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <!-- Critical Warning Box -->
+                <Border x:Name="BorderReviewRisk" Background="#FFFBEB" BorderBrush="#FDE68A" BorderThickness="1" CornerRadius="10" Padding="16,14" Margin="0,0,0,16">
+                    <Grid>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="Auto"/>
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
-                         <Image Grid.Column="0" Source="pack://application:,,,/Images/windows.png" Width="35" Height="35" VerticalAlignment="Center" Margin="0,0,20,0"/>
-                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                            <TextBlock x:Name="WsapCardAdvancedTitle" Text="Advanced Options" FontWeight="Bold" FontSize="16" Margin="0,0,0,2"/>
-                            <TextBlock x:Name="WsapCardAdvancedDesc" Text="Configure additional installation settings." FontSize="13" Foreground="#555" TextWrapping="Wrap"/>
+                        <Path Grid.Column="0" Data="{StaticResource LucideTriangleAlert}" Width="20" Height="20" Stretch="Uniform" Stroke="#D97706" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Margin="0,1,12,0" VerticalAlignment="Top"/>
+                        <StackPanel Grid.Column="1">
+                            <TextBlock x:Name="TxtReviewRiskTitle" Text="Lưu ý quan trọng trước khi cài đặt Windows" FontWeight="Bold" FontSize="13" Foreground="#92400E"/>
+                            <TextBlock x:Name="TxtReviewRiskText" 
+                                       Text="Hãy đảm bảo bạn đã sao lưu dữ liệu quan trọng và xác minh đúng phân vùng đích. Việc áp dụng có thể ảnh hưởng tới các dữ liệu trên phân vùng Boot đã chọn." 
+                                       FontSize="11.5" Foreground="#B45309" TextWrapping="Wrap" LineHeight="17" Margin="0,4,0,0"/>
                         </StackPanel>
                     </Grid>
+                </Border>
 
-                    <!-- Options -->
-                    <Grid Grid.Row="1">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="20"/> <!-- Spacer -->
-                            <ColumnDefinition Width="*"/>
-                        </Grid.ColumnDefinitions>
-                        
-                        <StackPanel Grid.Column="0">
-                            <CheckBox x:Name="ChkAutoFormat" Content="Format target partition (Recommended)" IsChecked="True" Style="{StaticResource ModernCheckBoxStyle}"/>
-                            <CheckBox x:Name="ChkAutoRestart" Content="Auto Restart after preparation" IsChecked="True" Style="{StaticResource ModernCheckBoxStyle}"/>
-                            <CheckBox x:Name="ChkAddBootMenu" Content="Add entries to Boot Menu" IsChecked="True" Style="{StaticResource ModernCheckBoxStyle}"/>
-                        </StackPanel>
+                <!-- Confirmation Checkbox -->
+                <Border Background="#60FFFFFF" BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="10" Padding="14,12" Margin="0,0,0,10">
+                    <CheckBox x:Name="ChkConfirmDeploy" Style="{StaticResource RoundedCheckBoxStyle}" Margin="0">
+                        <TextBlock x:Name="TxtConfirmDeploy" Text="Tôi đã kiểm tra kỹ phiên bản Windows, ổ đĩa và phân vùng đích; hiểu rằng việc cài đặt thật có thể thay đổi dữ liệu trên thiết bị." 
+                                   FontSize="12" Foreground="#1E293B" TextWrapping="Wrap" LineHeight="17"/>
+                    </CheckBox>
+                </Border>
+            </StackPanel>
 
-                        <StackPanel Grid.Column="2">
-                             <CheckBox x:Name="ChkBypassWin11" Content="Bypass Windows 11 Requirements (TPM, Secure Boot)" IsChecked="False" Style="{StaticResource ModernCheckBoxStyle}"/>
-                             <CheckBox x:Name="ChkBypassNRO" Content="Bypass Microsoft Account (Create Local Account)" IsChecked="False" Style="{StaticResource ModernCheckBoxStyle}"/>
+            <!-- 5. Modern Footer Navigation Bar -->
+            <Border Background="Transparent" BorderBrush="#D0DFEE" BorderThickness="0,1,0,0" Padding="4,20,4,28" Margin="0,24,0,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Next Step Note -->
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Path Data="{StaticResource LucideInfo}" Width="20" Height="20" Stretch="Uniform" Stroke="#1575D3" StrokeThickness="2" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Margin="0,0,14,0" VerticalAlignment="Center"/>
+                        <StackPanel VerticalAlignment="Center">
+                            <TextBlock x:Name="TxtFooterTitle" Text="Bước tiếp theo: Tùy chỉnh cài đặt" FontWeight="SemiBold" FontSize="15" Foreground="#0F172A"/>
+                            <TextBlock x:Name="TxtFooterSubtitle" Text="Thiết lập ngôn ngữ, tài khoản, giao diện và các tùy chọn khác." FontSize="13" Foreground="#64748B" Margin="0,4,0,0"/>
                         </StackPanel>
-                    </Grid>
+                    </StackPanel>
+
+                    <!-- Action Buttons -->
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button x:Name="BtnStepBack" Content="← Quay lại" Background="White" Foreground="Black" Padding="24,10" FontSize="14" FontWeight="SemiBold" BorderBrush="#CBD5E1" BorderThickness="1" Margin="0,0,10,0" Cursor="Hand" Click="BtnStepBack_Click" Visibility="Collapsed">
+                            <Button.Resources>
+                                <Style TargetType="{x:Type Border}">
+                                    <Setter Property="CornerRadius" Value="8"/>
+                                </Style>
+                            </Button.Resources>
+                        </Button>
+                        <Button x:Name="BtnStepNext" Content="Tiếp tục →" Background="White" Foreground="Black" Padding="24,10" FontSize="14" FontWeight="SemiBold" BorderBrush="#CBD5E1" BorderThickness="1" Margin="0,0,4,0" Cursor="Hand" Click="BtnStepNext_Click">
+                            <Button.Resources>
+                                <Style TargetType="{x:Type Border}">
+                                    <Setter Property="CornerRadius" Value="8"/>
+                                </Style>
+                            </Button.Resources>
+                        </Button>
+                        <Button x:Name="BtnStart" Content="Start" Background="White" Foreground="Black" Padding="28,10" FontSize="14" FontWeight="SemiBold" BorderBrush="#CBD5E1" BorderThickness="1" Margin="0,0,4,0" Cursor="Hand" Click="BtnStart_Click" Visibility="Collapsed">
+                            <Button.Resources>
+                                <Style TargetType="{x:Type Border}">
+                                    <Setter Property="CornerRadius" Value="8"/>
+                                </Style>
+                            </Button.Resources>
+                        </Button>
+                    </StackPanel>
                 </Grid>
             </Border>
-
-            <WrapPanel Margin="0,0,0,30">
-                <Button x:Name="BtnStart" Content="Start" Style="{StaticResource ActionButtonStyle}" Width="150" Margin="0,0,20,10" Click="BtnStart_Click"/>
-                <Button x:Name="BtnRestart" Content="Restart" Style="{StaticResource ActionButtonStyle}" Width="150" Margin="0,0,20,10"/>
-                <Button x:Name="BtnReclaimX" Content="Reclaim Drive X" Style="{StaticResource ActionButtonStyle}" Width="150" Margin="0,0,20,10" Click="BtnReclaimX_Click"/>
-            </WrapPanel>
 
         </StackPanel>
         </ScrollViewer>

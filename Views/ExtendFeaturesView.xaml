@@ -11,26 +11,6 @@
     <Grid>
         <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="35,30,0,20">
             <StackPanel Margin="0,0,20,0">
-                
-                <!-- SYSTEM SECTION -->
-                <TextBlock x:Name="lblExtendSystem" Text="System" FontSize="29" FontWeight="SemiBold" Margin="0,0,0,20"/>
-                <Grid Margin="0,0,0,30">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="*"/>
-                    </Grid.ColumnDefinitions>
-                    <StackPanel Grid.Column="0">
-                         <CheckBox x:Name="EndTaskOnTaskbarChk" Content="End task in Taskbar" Style="{StaticResource ToggleSwitchStyle}" Margin="0,0,0,15" Checked="EndTaskOnTaskbar_Checked" Unchecked="EndTaskOnTaskbar_Unchecked"/>
-                         <CheckBox x:Name="TakeOwnershipChk" Content="&quot;Take Ownership&quot; in Right click" Style="{StaticResource ToggleSwitchStyle}" Margin="0,0,0,15" Checked="TakeOwnership_Checked" Unchecked="TakeOwnership_Unchecked"/>
-                         <CheckBox x:Name="GodModeChk" Content="&quot;God Mode&quot; in Right click" Style="{StaticResource ToggleSwitchStyle}" Margin="0,0,0,15" Checked="GodMode_Checked" Unchecked="GodMode_Unchecked"/>
-                    </StackPanel>
-                    <StackPanel Grid.Column="1">
-                        <CheckBox x:Name="VnTimeFormatChk" Content="Vietnamese Time Format" Style="{StaticResource ToggleSwitchStyle}" Margin="0,0,0,15" Checked="VnTimeFormat_Checked" Unchecked="VnTimeFormat_Unchecked"/>
-                        <CheckBox x:Name="DisableUACChk" Content="Disable UAC" Style="{StaticResource ToggleSwitchStyle}" Margin="0,0,0,15" Checked="DisableUAC_Checked" Unchecked="DisableUAC_Unchecked"/>
-                        <CheckBox x:Name="DisableBitLockerChk" Content="Disable BitLocker" Style="{StaticResource ToggleSwitchStyle}" Margin="0,0,0,15" Checked="DisableBitLocker_Checked" Unchecked="DisableBitLocker_Unchecked"/>
-                    </StackPanel>
-                </Grid>
-
                 <!-- ADD PROGRAM TO RIGHT CLICK -->
                 <TextBlock x:Name="lblExtendAddProgram" Text="Add program to Right click" FontSize="29" FontWeight="SemiBold" Margin="0,0,0,20"/>
                 <Grid Margin="0,0,0,15" HorizontalAlignment="Left" Width="600">

@@ -1,0 +1,409 @@
+﻿[2026-09-07 11:44:28] [CRASH - DispatcherUnhandledException]:
+Object reference not set to an instance of an object.
+Chi tiết StackTrace:
+   at HyperLisUI.Views.DashboardView.DashboardView_Loaded(Object sender, RoutedEventArgs e) in E:\GGAI\Design\Views\DashboardView.xaml.cs:line 121
+   at System.Threading.Tasks.Task.<>c.<ThrowAsync>b__128_0(Object state)
+   at System.Windows.Threading.ExceptionWrapper.InternalRealCall(Delegate callback, Object args, Int32 numArgs)
+   at System.Windows.Threading.ExceptionWrapper.TryCatchWhen(Object source, Delegate callback, Object args, Int32 numArgs, Delegate catchHandler)
+
+
+[2026-09-30 10:27:59] [PROCESS] cmd.exe /c powershell -NoProfile -ExecutionPolicy Bypass -Command "Get-Partition -ErrorAction SilentlyContinue | ForEach-Object { $vol = $_ | Get-Volume -ErrorAction SilentlyContinue; $_ | Select-Object DiskNumber, PartitionNumber, Size, Type, DriveLetter, @{Name='FileSystem';Expression={$vol.FileSystem}}, @{Name='Label';Expression={$vol.FileSystemLabel}} } | Sort-Object DiskNumber, PartitionNumber | ConvertTo-Csv -NoTypeInformation"
+[2026-09-30 10:28:01] [PROCESS] cmd.exe /c powershell -NoProfile -ExecutionPolicy Bypass -Command "Get-Disk -ErrorAction SilentlyContinue | Select-Object Number, PartitionStyle | ConvertTo-Csv -NoTypeInformation"
+[2026-10-21 10:11:16] [CRASH - DispatcherUnhandledException]:
+Object reference not set to an instance of an object.
+Chi tiết StackTrace:
+   at HyperLisUI.Views.DashboardView.DashboardView_Loaded(Object sender, RoutedEventArgs e) in E:\GGAI\Design\Views\DashboardView.xaml.cs:line 121
+   at System.Threading.Tasks.Task.<>c.<ThrowAsync>b__128_0(Object state)
+   at System.Windows.Threading.ExceptionWrapper.InternalRealCall(Delegate callback, Object args, Int32 numArgs)
+   at System.Windows.Threading.ExceptionWrapper.TryCatchWhen(Object source, Delegate callback, Object args, Int32 numArgs, Delegate catchHandler)
+
+
+[2026-10-21 11:14:08] [CRASH - DispatcherUnhandledException]:
+Object reference not set to an instance of an object.
+Chi tiết StackTrace:
+   at HyperLisUI.Views.DashboardView.DashboardView_Loaded(Object sender, RoutedEventArgs e) in E:\GGAI\Design\Views\DashboardView.xaml.cs:line 121
+   at System.Threading.Tasks.Task.<>c.<ThrowAsync>b__128_0(Object state)
+   at System.Windows.Threading.ExceptionWrapper.InternalRealCall(Delegate callback, Object args, Int32 numArgs)
+   at System.Windows.Threading.ExceptionWrapper.TryCatchWhen(Object source, Delegate callback, Object args, Int32 numArgs, Delegate catchHandler)
+
+
+[2026-10-21 11:24:07] [CRASH - DispatcherUnhandledException]:
+Object reference not set to an instance of an object.
+Chi tiết StackTrace:
+   at HyperLisUI.Views.DashboardView.DashboardView_Loaded(Object sender, RoutedEventArgs e) in E:\GGAI\Design\Views\DashboardView.xaml.cs:line 121
+   at System.Threading.Tasks.Task.<>c.<ThrowAsync>b__128_0(Object state)
+   at System.Windows.Threading.ExceptionWrapper.InternalRealCall(Delegate callback, Object args, Int32 numArgs)
+   at System.Windows.Threading.ExceptionWrapper.TryCatchWhen(Object source, Delegate callback, Object args, Int32 numArgs, Delegate catchHandler)
+
+
+[2026-10-21 11:29:39] [CRASH - DispatcherUnhandledException]:
+Object reference not set to an instance of an object.
+Chi tiết StackTrace:
+   at HyperLisUI.Views.DashboardView.DashboardView_Loaded(Object sender, RoutedEventArgs e) in E:\GGAI\Design\Views\DashboardView.xaml.cs:line 121
+   at System.Threading.Tasks.Task.<>c.<ThrowAsync>b__128_0(Object state)
+   at System.Windows.Threading.ExceptionWrapper.InternalRealCall(Delegate callback, Object args, Int32 numArgs)
+   at System.Windows.Threading.ExceptionWrapper.TryCatchWhen(Object source, Delegate callback, Object args, Int32 numArgs, Delegate catchHandler)
+
+
+[2026-10-21 11:41:02] [CRASH - DispatcherUnhandledException]:
+Object reference not set to an instance of an object.
+Chi tiết StackTrace:
+   at HyperLisUI.Views.DashboardView.DashboardView_Loaded(Object sender, RoutedEventArgs e) in E:\GGAI\Design\Views\DashboardView.xaml.cs:line 121
+   at System.Threading.Tasks.Task.<>c.<ThrowAsync>b__128_0(Object state)
+   at System.Windows.Threading.ExceptionWrapper.InternalRealCall(Delegate callback, Object args, Int32 numArgs)
+   at System.Windows.Threading.ExceptionWrapper.TryCatchWhen(Object source, Delegate callback, Object args, Int32 numArgs, Delegate catchHandler)
+
+
+[2026-10-21 11:49:07] [CRASH - DispatcherUnhandledException]:
+Object reference not set to an instance of an object.
+Chi tiết StackTrace:
+   at HyperLisUI.Views.DashboardView.DashboardView_Loaded(Object sender, RoutedEventArgs e) in E:\GGAI\Design\Views\DashboardView.xaml.cs:line 121
+   at System.Threading.Tasks.Task.<>c.<ThrowAsync>b__128_0(Object state)
+   at System.Windows.Threading.ExceptionWrapper.InternalRealCall(Delegate callback, Object args, Int32 numArgs)
+   at System.Windows.Threading.ExceptionWrapper.TryCatchWhen(Object source, Delegate callback, Object args, Int32 numArgs, Delegate catchHandler)
+
+
+[2026-10-21 11:49:25] [PROCESS] cmd.exe /c winget -v
+[2026-10-21 11:49:25] [CMD-START] Kind=Refresh; TimeoutMs=20000; Command="C:\ProgramData\chocolatey\bin\choco.exe" list --local-only --limit-output
+[2026-10-21 11:49:25] [CMD-START] Kind=Refresh; TimeoutMs=20000; Command=powershell -NoProfile -Command "& 'winget' list | Out-String -Width 512"
+[2026-10-21 11:49:27] [CMD-END] Kind=Refresh; ExitCode=0; TimedOut=False; DurationMs=1408; StdOut=advanced-ip-scanner|2.5.4594.1  anydesk.portable|9.7.3  brave|1.87.192  chocolatey|2.6.0  chocolatey-compatibility.extension|1.0.0  chocolatey-core.extension|1.4.0  chocolatey-dotnetfx.extension|1.0.1  chocolatey-os-dependency.extension|0.0.1  chocolatey-windowsupdate.extension|1.0.5  crystaldiskinf...; StdErr=
+[2026-10-21 11:49:29] [PROCESS] cmd.exe /c winget -v
+[2026-10-21 11:49:29] [CMD-START] Kind=Refresh; TimeoutMs=20000; Command="C:\ProgramData\chocolatey\bin\choco.exe" list --local-only --limit-output
+[2026-10-21 11:49:29] [CMD-START] Kind=Refresh; TimeoutMs=20000; Command=powershell -NoProfile -Command "& 'winget' list | Out-String -Width 512"
+[2026-10-21 11:49:30] [CMD-END] Kind=Refresh; ExitCode=0; TimedOut=False; DurationMs=1310; StdOut=advanced-ip-scanner|2.5.4594.1  anydesk.portable|9.7.3  brave|1.87.192  chocolatey|2.6.0  chocolatey-compatibility.extension|1.0.0  chocolatey-core.extension|1.4.0  chocolatey-dotnetfx.extension|1.0.1  chocolatey-os-dependency.extension|0.0.1  chocolatey-windowsupdate.extension|1.0.5  crystaldiskinf...; StdErr=
+[2026-10-21 11:49:32] [CMD-END] Kind=Refresh; ExitCode=0; TimedOut=False; DurationMs=7018; StdOut=Name                                                                    Id                                                                                    Version              Available           Source  ---------------------------------------------------------------------------------------------...; StdErr=
+[2026-10-21 11:49:33] [CMD-END] Kind=Refresh; ExitCode=0; TimedOut=False; DurationMs=3871; StdOut=Name                                                                    Id                                                                                    Version              Available           Source  ---------------------------------------------------------------------------------------------...; StdErr=
+[2026-10-21 13:29:20] [CRASH - DispatcherUnhandledException]:
+Object reference not set to an instance of an object.
+Chi tiết StackTrace:
+   at HyperLisUI.Views.DashboardView.DashboardView_Loaded(Object sender, RoutedEventArgs e) in E:\GGAI\Design\Views\DashboardView.xaml.cs:line 121
+   at System.Threading.Tasks.Task.<>c.<ThrowAsync>b__128_0(Object state)
+   at System.Windows.Threading.ExceptionWrapper.InternalRealCall(Delegate callback, Object args, Int32 numArgs)
+   at System.Windows.Threading.ExceptionWrapper.TryCatchWhen(Object source, Delegate callback, Object args, Int32 numArgs, Delegate catchHandler)
+
+
+[2026-10-21 13:49:20] [CRASH - DispatcherUnhandledException]:
+Object reference not set to an instance of an object.
+Chi tiết StackTrace:
+   at HyperLisUI.Views.DashboardView.DashboardView_Loaded(Object sender, RoutedEventArgs e) in E:\GGAI\Design\Views\DashboardView.xaml.cs:line 121
+   at System.Threading.Tasks.Task.<>c.<ThrowAsync>b__128_0(Object state)
+   at System.Windows.Threading.ExceptionWrapper.InternalRealCall(Delegate callback, Object args, Int32 numArgs)
+   at System.Windows.Threading.ExceptionWrapper.TryCatchWhen(Object source, Delegate callback, Object args, Int32 numArgs, Delegate catchHandler)
+
+
+[2026-10-21 14:08:30] [CRASH - DispatcherUnhandledException]:
+Object reference not set to an instance of an object.
+Chi tiết StackTrace:
+   at HyperLisUI.Views.DashboardView.DashboardView_Loaded(Object sender, RoutedEventArgs e) in E:\GGAI\Design\Views\DashboardView.xaml.cs:line 121
+   at System.Threading.Tasks.Task.<>c.<ThrowAsync>b__128_0(Object state)
+   at System.Windows.Threading.ExceptionWrapper.InternalRealCall(Delegate callback, Object args, Int32 numArgs)
+   at System.Windows.Threading.ExceptionWrapper.TryCatchWhen(Object source, Delegate callback, Object args, Int32 numArgs, Delegate catchHandler)
+
+
+[2026-10-21 14:17:37] [CRASH - DispatcherUnhandledException]:
+Object reference not set to an instance of an object.
+Chi tiết StackTrace:
+   at HyperLisUI.Views.DashboardView.DashboardView_Loaded(Object sender, RoutedEventArgs e) in E:\GGAI\Design\Views\DashboardView.xaml.cs:line 121
+   at System.Threading.Tasks.Task.<>c.<ThrowAsync>b__128_0(Object state)
+   at System.Windows.Threading.ExceptionWrapper.InternalRealCall(Delegate callback, Object args, Int32 numArgs)
+   at System.Windows.Threading.ExceptionWrapper.TryCatchWhen(Object source, Delegate callback, Object args, Int32 numArgs, Delegate catchHandler)
+
+
+[2026-10-21 14:29:57] [CRASH - DispatcherUnhandledException]:
+Object reference not set to an instance of an object.
+Chi tiết StackTrace:
+   at HyperLisUI.Views.DashboardView.DashboardView_Loaded(Object sender, RoutedEventArgs e) in E:\GGAI\Design\Views\DashboardView.xaml.cs:line 121
+   at System.Threading.Tasks.Task.<>c.<ThrowAsync>b__128_0(Object state)
+   at System.Windows.Threading.ExceptionWrapper.InternalRealCall(Delegate callback, Object args, Int32 numArgs)
+   at System.Windows.Threading.ExceptionWrapper.TryCatchWhen(Object source, Delegate callback, Object args, Int32 numArgs, Delegate catchHandler)
+
+
+[2026-10-21 14:30:47] [PROCESS] cmd.exe /c sc config AppXSvc start= demand
+[2026-10-21 14:30:47] [PROCESS] cmd.exe /c sc config StateRepository start= demand
+[2026-10-21 14:30:47] [PROCESS] cmd.exe /c sc config Appinfo start= demand
+[2026-10-21 14:30:47] [PROCESS] cmd.exe /c sc config AppReadiness start= demand
+[2026-10-21 14:30:47] [PROCESS] cmd.exe /c sc config ClipSVC start= demand
+[2026-10-21 14:30:47] [PROCESS] cmd.exe /c sc config LicenseManager start= demand
+[2026-10-21 14:30:52] [PROCESS] cmd.exe /c winget -v
+[2026-10-21 14:30:52] [CMD-START] Kind=Refresh; TimeoutMs=20000; Command="C:\ProgramData\chocolatey\bin\choco.exe" list --local-only --limit-output
+[2026-10-21 14:30:53] [CMD-START] Kind=Refresh; TimeoutMs=20000; Command=powershell -NoProfile -Command "& 'winget' list | Out-String -Width 512"
+[2026-10-21 14:30:54] [CMD-END] Kind=Refresh; ExitCode=0; TimedOut=False; DurationMs=1142; StdOut=advanced-ip-scanner|2.5.4594.1  anydesk.portable|9.7.3  brave|1.87.192  chocolatey|2.6.0  chocolatey-compatibility.extension|1.0.0  chocolatey-core.extension|1.4.0  chocolatey-dotnetfx.extension|1.0.1  chocolatey-os-dependency.extension|0.0.1  chocolatey-windowsupdate.extension|1.0.5  crystaldiskinf...; StdErr=
+[2026-10-21 14:30:57] [CMD-END] Kind=Refresh; ExitCode=0; TimedOut=False; DurationMs=4394; StdOut=Name                                                                    Id                                                                                    Version              Available           Source  ---------------------------------------------------------------------------------------------...; StdErr=
+[2026-10-21 14:30:59] [PROCESS] cmd.exe /c powershell -Command "Get-BitLockerVolume | Where-Object { $_.ProtectionStatus -eq 'On' }"
+[2026-10-21 14:42:51] [CRASH - DispatcherUnhandledException]:
+Object reference not set to an instance of an object.
+Chi tiết StackTrace:
+   at HyperLisUI.Views.DashboardView.DashboardView_Loaded(Object sender, RoutedEventArgs e) in E:\GGAI\Design\Views\DashboardView.xaml.cs:line 121
+   at System.Threading.Tasks.Task.<>c.<ThrowAsync>b__128_0(Object state)
+   at System.Windows.Threading.ExceptionWrapper.InternalRealCall(Delegate callback, Object args, Int32 numArgs)
+   at System.Windows.Threading.ExceptionWrapper.TryCatchWhen(Object source, Delegate callback, Object args, Int32 numArgs, Delegate catchHandler)
+
+
+[2026-10-21 14:49:34] [CRASH - DispatcherUnhandledException]:
+Object reference not set to an instance of an object.
+Chi tiết StackTrace:
+   at HyperLisUI.Views.DashboardView.DashboardView_Loaded(Object sender, RoutedEventArgs e) in E:\GGAI\Design\Views\DashboardView.xaml.cs:line 121
+   at System.Threading.Tasks.Task.<>c.<ThrowAsync>b__128_0(Object state)
+   at System.Windows.Threading.ExceptionWrapper.InternalRealCall(Delegate callback, Object args, Int32 numArgs)
+   at System.Windows.Threading.ExceptionWrapper.TryCatchWhen(Object source, Delegate callback, Object args, Int32 numArgs, Delegate catchHandler)
+
+
+[2026-10-21 14:49:38] [PROCESS] cmd.exe /c sc config AppXSvc start= demand
+[2026-10-21 14:49:38] [PROCESS] cmd.exe /c sc config StateRepository start= demand
+[2026-10-21 14:49:38] [PROCESS] cmd.exe /c sc config Appinfo start= demand
+[2026-10-21 14:49:38] [PROCESS] cmd.exe /c sc config AppReadiness start= demand
+[2026-10-21 14:49:38] [PROCESS] cmd.exe /c sc config ClipSVC start= demand
+[2026-10-21 14:49:39] [PROCESS] cmd.exe /c sc config LicenseManager start= demand
+[2026-10-21 14:49:46] [PROCESS] cmd.exe /c winget -v
+[2026-10-21 14:49:47] [CMD-START] Kind=Refresh; TimeoutMs=20000; Command="C:\ProgramData\chocolatey\bin\choco.exe" list --local-only --limit-output
+[2026-10-21 14:49:47] [CMD-START] Kind=Refresh; TimeoutMs=20000; Command=powershell -NoProfile -Command "& 'winget' list | Out-String -Width 512"
+[2026-10-21 14:49:48] [CMD-END] Kind=Refresh; ExitCode=0; TimedOut=False; DurationMs=1208; StdOut=advanced-ip-scanner|2.5.4594.1  anydesk.portable|9.7.3  brave|1.87.192  chocolatey|2.6.0  chocolatey-compatibility.extension|1.0.0  chocolatey-core.extension|1.4.0  chocolatey-dotnetfx.extension|1.0.1  chocolatey-os-dependency.extension|0.0.1  chocolatey-windowsupdate.extension|1.0.5  crystaldiskinf...; StdErr=
+[2026-10-21 14:49:48] [CMD-END] Kind=Refresh; ExitCode=0; TimedOut=False; DurationMs=1799; StdOut=Name                                                                    Id                                                                                    Version              Available           Source  ---------------------------------------------------------------------------------------------...; StdErr=
+[2026-10-21 15:04:44] [PROCESS] cmd.exe /c winget -v
+[2026-10-21 15:04:44] [CMD-START] Kind=Refresh; TimeoutMs=20000; Command="C:\ProgramData\chocolatey\bin\choco.exe" list --local-only --limit-output
+[2026-10-21 15:04:44] [CMD-START] Kind=Refresh; TimeoutMs=20000; Command=powershell -NoProfile -Command "& 'winget' list | Out-String -Width 512"
+[2026-10-21 15:04:45] [CMD-END] Kind=Refresh; ExitCode=0; TimedOut=False; DurationMs=1170; StdOut=advanced-ip-scanner|2.5.4594.1  anydesk.portable|9.7.3  brave|1.87.192  chocolatey|2.6.0  chocolatey-compatibility.extension|1.0.0  chocolatey-core.extension|1.4.0  chocolatey-dotnetfx.extension|1.0.1  chocolatey-os-dependency.extension|0.0.1  chocolatey-windowsupdate.extension|1.0.5  crystaldiskinf...; StdErr=
+[2026-10-21 15:04:46] [CMD-END] Kind=Refresh; ExitCode=0; TimedOut=False; DurationMs=1538; StdOut=Name                                                                    Id                                                                                    Version              Available           Source  ---------------------------------------------------------------------------------------------...; StdErr=
+[2026-10-21 19:47:02] [PROCESS] cmd.exe /c sc config AppXSvc start= demand
+[2026-10-21 19:47:02] [PROCESS] cmd.exe /c sc config StateRepository start= demand
+[2026-10-21 19:47:02] [PROCESS] cmd.exe /c sc config Appinfo start= demand
+[2026-10-21 19:47:02] [PROCESS] cmd.exe /c sc config AppReadiness start= demand
+[2026-10-21 19:47:02] [PROCESS] cmd.exe /c sc config ClipSVC start= demand
+[2026-10-21 19:47:02] [PROCESS] cmd.exe /c sc config LicenseManager start= demand
+[2026-10-21 19:47:07] [PROCESS] cmd.exe /c winget -v
+[2026-10-21 19:47:07] [CMD-START] Kind=Refresh; TimeoutMs=20000; Command="C:\ProgramData\chocolatey\bin\choco.exe" list --local-only --limit-output
+[2026-10-21 19:47:07] [CMD-START] Kind=Refresh; TimeoutMs=20000; Command=powershell -NoProfile -Command "& 'winget' list | Out-String -Width 512"
+[2026-10-21 19:47:08] [CMD-END] Kind=Refresh; ExitCode=0; TimedOut=False; DurationMs=1430; StdOut=advanced-ip-scanner|2.5.4594.1  anydesk.portable|9.7.3  brave|1.87.192  chocolatey|2.6.0  chocolatey-compatibility.extension|1.0.0  chocolatey-core.extension|1.4.0  chocolatey-dotnetfx.extension|1.0.1  chocolatey-os-dependency.extension|0.0.1  chocolatey-windowsupdate.extension|1.0.5  crystaldiskinf...; StdErr=
+[2026-10-21 19:47:27] [CMD-END] Kind=Refresh; ExitCode=-1; TimedOut=True; DurationMs=20050; StdOut=; StdErr=
+[2026-10-21 19:47:27] [DOWNLOAD] Winget refresh timed out.
+[2026-10-21 20:58:00] [PROCESS] cmd.exe /c powershell -Command "Get-BitLockerVolume | Where-Object { $_.ProtectionStatus -eq 'On' }"
+[2026-10-22 08:08:51] [CRASH - DispatcherUnhandledException]:
+Object reference not set to an instance of an object.
+Chi tiết StackTrace:
+   at HyperLisUI.Views.DashboardView.DashboardView_Loaded(Object sender, RoutedEventArgs e) in E:\GGAI\Design\Views\DashboardView.xaml.cs:line 277
+   at System.Threading.Tasks.Task.<>c.<ThrowAsync>b__128_0(Object state)
+   at System.Windows.Threading.ExceptionWrapper.InternalRealCall(Delegate callback, Object args, Int32 numArgs)
+   at System.Windows.Threading.ExceptionWrapper.TryCatchWhen(Object source, Delegate callback, Object args, Int32 numArgs, Delegate catchHandler)
+
+
+[2026-10-22 09:24:12] [PROCESS] cmd.exe /c sc config AppXSvc start= demand
+[2026-10-22 09:24:12] [PROCESS] cmd.exe /c sc config StateRepository start= demand
+[2026-10-22 09:24:12] [PROCESS] cmd.exe /c sc config Appinfo start= demand
+[2026-10-22 09:24:12] [PROCESS] cmd.exe /c sc config AppReadiness start= demand
+[2026-10-22 09:24:12] [PROCESS] cmd.exe /c sc config ClipSVC start= demand
+[2026-10-22 09:24:12] [PROCESS] cmd.exe /c sc config LicenseManager start= demand
+[2026-10-22 09:24:40] [PROCESS] cmd.exe /c winget -v
+[2026-10-22 09:24:40] [CMD-START] Kind=Refresh; TimeoutMs=20000; Command="C:\ProgramData\chocolatey\bin\choco.exe" list --local-only --limit-output
+[2026-10-22 09:24:40] [CMD-START] Kind=Refresh; TimeoutMs=20000; Command=powershell -NoProfile -Command "& 'winget' list | Out-String -Width 512"
+[2026-10-22 09:24:42] [CMD-END] Kind=Refresh; ExitCode=0; TimedOut=False; DurationMs=1407; StdOut=advanced-ip-scanner|2.5.4594.1  anydesk.portable|9.7.3  brave|1.87.192  chocolatey|2.6.0  chocolatey-compatibility.extension|1.0.0  chocolatey-core.extension|1.4.0  chocolatey-dotnetfx.extension|1.0.1  chocolatey-os-dependency.extension|0.0.1  chocolatey-windowsupdate.extension|1.0.5  crystaldiskinf...; StdErr=
+[2026-10-22 09:24:45] [CMD-END] Kind=Refresh; ExitCode=0; TimedOut=False; DurationMs=4447; StdOut=Name                                                                    Id                                                                                    Version              Available           Source  ---------------------------------------------------------------------------------------------...; StdErr=
+[2026-10-22 09:56:51] [PROCESS] cmd.exe /c sc config AppXSvc start= demand
+[2026-10-22 09:56:51] [PROCESS] cmd.exe /c sc config StateRepository start= demand
+[2026-10-22 09:56:51] [PROCESS] cmd.exe /c sc config Appinfo start= demand
+[2026-10-22 09:56:51] [PROCESS] cmd.exe /c sc config AppReadiness start= demand
+[2026-10-22 09:56:51] [PROCESS] cmd.exe /c sc config ClipSVC start= demand
+[2026-10-22 09:56:52] [PROCESS] cmd.exe /c sc config LicenseManager start= demand
+[2026-10-22 10:17:01] [PROCESS] cmd.exe /c winget -v
+[2026-10-22 10:17:01] [CMD-START] Kind=Refresh; TimeoutMs=20000; Command="C:\ProgramData\chocolatey\bin\choco.exe" list --local-only --limit-output
+[2026-10-22 10:17:01] [CMD-START] Kind=Refresh; TimeoutMs=20000; Command=powershell -NoProfile -Command "& 'winget' list | Out-String -Width 512"
+[2026-10-22 10:17:03] [CMD-END] Kind=Refresh; ExitCode=0; TimedOut=False; DurationMs=1540; StdOut=advanced-ip-scanner|2.5.4594.1  anydesk.portable|9.7.3  brave|1.87.192  chocolatey|2.6.0  chocolatey-compatibility.extension|1.0.0  chocolatey-core.extension|1.4.0  chocolatey-dotnetfx.extension|1.0.1  chocolatey-os-dependency.extension|0.0.1  chocolatey-windowsupdate.extension|1.0.5  crystaldiskinf...; StdErr=
+[2026-10-22 10:17:06] [CMD-END] Kind=Refresh; ExitCode=0; TimedOut=False; DurationMs=4631; StdOut=Name                                                                    Id                                                                                    Version              Available           Source  ---------------------------------------------------------------------------------------------...; StdErr=
+[2026-10-22 10:17:21] [PROCESS] cmd.exe /c powershell -Command "Get-BitLockerVolume | Where-Object { $_.ProtectionStatus -eq 'On' }"
+[2026-10-22 10:17:23] [PROCESS] cmd.exe /c powershell -NoProfile -ExecutionPolicy Bypass -Command "Get-Partition -ErrorAction SilentlyContinue | ForEach-Object { $vol = $_ | Get-Volume -ErrorAction SilentlyContinue; $_ | Select-Object DiskNumber, PartitionNumber, Size, Type, DriveLetter, @{Name='FileSystem';Expression={$vol.FileSystem}}, @{Name='Label';Expression={$vol.FileSystemLabel}} } | Sort-Object DiskNumber, PartitionNumber | ConvertTo-Csv -NoTypeInformation"
+[2026-10-22 10:17:24] [PROCESS] cmd.exe /c powershell -NoProfile -ExecutionPolicy Bypass -Command "Get-Disk -ErrorAction SilentlyContinue | Select-Object Number, PartitionStyle | ConvertTo-Csv -NoTypeInformation"
+[2026-10-22 10:18:14] [PROCESS] cmd.exe /c powershell -Command "Get-BitLockerVolume | Where-Object { $_.ProtectionStatus -eq 'On' }"
+[2026-10-22 10:18:15] [PROCESS] cmd.exe /c powershell -NoProfile -ExecutionPolicy Bypass -Command "Get-Partition -ErrorAction SilentlyContinue | ForEach-Object { $vol = $_ | Get-Volume -ErrorAction SilentlyContinue; $_ | Select-Object DiskNumber, PartitionNumber, Size, Type, DriveLetter, @{Name='FileSystem';Expression={$vol.FileSystem}}, @{Name='Label';Expression={$vol.FileSystemLabel}} } | Sort-Object DiskNumber, PartitionNumber | ConvertTo-Csv -NoTypeInformation"
+[2026-10-22 10:18:17] [PROCESS] cmd.exe /c powershell -NoProfile -ExecutionPolicy Bypass -Command "Get-Disk -ErrorAction SilentlyContinue | Select-Object Number, PartitionStyle | ConvertTo-Csv -NoTypeInformation"
+[2026-10-22 10:18:36] [PROCESS] cmd.exe /c powershell -Command "Get-BitLockerVolume | Where-Object { $_.ProtectionStatus -eq 'On' }"
+[2026-10-22 10:18:40] [PROCESS] cmd.exe /c powershell -Command "Get-WmiObject Win32_ComputerSystem | Select-Object -ExpandProperty Manufacturer"
+[2026-10-22 10:18:40] [PROCESS] cmd.exe /c powershell -Command "Get-WmiObject Win32_ComputerSystem | Select-Object -ExpandProperty Model"
+[2026-10-22 10:18:40] [PROCESS] cmd.exe /c powershell -Command "Get-WmiObject Win32_BIOS | Select-Object -ExpandProperty SerialNumber"
+[2026-10-22 10:18:41] [PROCESS] cmd.exe /c powershell -Command "Get-WmiObject Win32_BaseBoard | Select-Object -ExpandProperty Product"
+[2026-10-22 10:18:41] [PROCESS] cmd.exe /c powershell -Command "(Get-WmiObject Win32_SystemEnclosure).ChassisTypes"
+[2026-10-22 10:20:57] [PROCESS] cmd.exe /c powershell -NoProfile -ExecutionPolicy Bypass -Command "Get-Partition -ErrorAction SilentlyContinue | ForEach-Object { $vol = $_ | Get-Volume -ErrorAction SilentlyContinue; $_ | Select-Object DiskNumber, PartitionNumber, Size, Type, DriveLetter, @{Name='FileSystem';Expression={$vol.FileSystem}}, @{Name='Label';Expression={$vol.FileSystemLabel}} } | Sort-Object DiskNumber, PartitionNumber | ConvertTo-Csv -NoTypeInformation"
+[2026-10-22 10:20:58] [PROCESS] cmd.exe /c powershell -NoProfile -ExecutionPolicy Bypass -Command "Get-Disk -ErrorAction SilentlyContinue | Select-Object Number, PartitionStyle | ConvertTo-Csv -NoTypeInformation"
+[2026-10-22 11:26:06] [PROCESS] cmd.exe /c sc config AppXSvc start= demand
+[2026-10-22 11:26:06] [PROCESS] cmd.exe /c sc config StateRepository start= demand
+[2026-10-22 11:26:06] [CRASH - DispatcherUnhandledException]:
+Object reference not set to an instance of an object.
+Chi tiết StackTrace:
+   at HyperLisUI.Views.DashboardView.DashboardView_Loaded(Object sender, RoutedEventArgs e) in E:\GGAI\Design\Views\DashboardView.xaml.cs:line 277
+   at System.Threading.Tasks.Task.<>c.<ThrowAsync>b__128_0(Object state)
+   at System.Windows.Threading.ExceptionWrapper.InternalRealCall(Delegate callback, Object args, Int32 numArgs)
+   at System.Windows.Threading.ExceptionWrapper.TryCatchWhen(Object source, Delegate callback, Object args, Int32 numArgs, Delegate catchHandler)
+
+
+[2026-10-22 11:26:07] [PROCESS] cmd.exe /c sc config Appinfo start= demand
+[2026-10-22 11:26:07] [PROCESS] cmd.exe /c sc config AppReadiness start= demand
+[2026-10-22 11:26:07] [PROCESS] cmd.exe /c sc config ClipSVC start= demand
+[2026-10-22 11:26:07] [PROCESS] cmd.exe /c sc config LicenseManager start= demand
+[2026-10-22 11:39:38] [PROCESS] cmd.exe /c sc config AppXSvc start= demand
+[2026-10-22 11:39:38] [PROCESS] cmd.exe /c sc config StateRepository start= demand
+[2026-10-22 11:39:38] [PROCESS] cmd.exe /c sc config Appinfo start= demand
+[2026-10-22 11:39:38] [PROCESS] cmd.exe /c sc config AppReadiness start= demand
+[2026-10-22 11:39:38] [PROCESS] cmd.exe /c sc config ClipSVC start= demand
+[2026-10-22 11:39:38] [PROCESS] cmd.exe /c sc config LicenseManager start= demand
+[2026-10-22 11:50:32] [PROCESS] cmd.exe /c sc config AppXSvc start= demand
+[2026-10-22 11:50:32] [PROCESS] cmd.exe /c sc config StateRepository start= demand
+[2026-10-22 11:50:32] [PROCESS] cmd.exe /c sc config Appinfo start= demand
+[2026-10-22 11:50:32] [PROCESS] cmd.exe /c sc config AppReadiness start= demand
+[2026-10-22 11:50:32] [PROCESS] cmd.exe /c sc config ClipSVC start= demand
+[2026-10-22 11:50:33] [PROCESS] cmd.exe /c sc config LicenseManager start= demand
+[2026-10-22 11:57:24] [PROCESS] cmd.exe /c sc config AppXSvc start= demand
+[2026-10-22 11:57:24] [PROCESS] cmd.exe /c sc config StateRepository start= demand
+[2026-10-22 11:57:24] [PROCESS] cmd.exe /c sc config Appinfo start= demand
+[2026-10-22 11:57:24] [PROCESS] cmd.exe /c sc config AppReadiness start= demand
+[2026-10-22 11:57:24] [PROCESS] cmd.exe /c sc config ClipSVC start= demand
+[2026-10-22 11:57:25] [PROCESS] cmd.exe /c sc config LicenseManager start= demand
+[2026-10-22 13:20:14] [PROCESS] cmd.exe /c sc config AppXSvc start= demand
+[2026-10-22 13:20:14] [PROCESS] cmd.exe /c sc config StateRepository start= demand
+[2026-10-22 13:20:14] [PROCESS] cmd.exe /c sc config Appinfo start= demand
+[2026-10-22 13:20:14] [PROCESS] cmd.exe /c sc config AppReadiness start= demand
+[2026-10-22 13:20:14] [PROCESS] cmd.exe /c sc config ClipSVC start= demand
+[2026-10-22 13:20:15] [PROCESS] cmd.exe /c sc config LicenseManager start= demand
+[2026-10-22 13:31:56] [PROCESS] cmd.exe /c winget -v
+[2026-10-22 13:31:56] [CMD-START] Kind=Refresh; TimeoutMs=20000; Command="C:\ProgramData\chocolatey\bin\choco.exe" list --local-only --limit-output
+[2026-10-22 13:31:56] [CMD-START] Kind=Refresh; TimeoutMs=20000; Command=powershell -NoProfile -Command "& 'winget' list | Out-String -Width 512"
+[2026-10-22 13:31:57] [CMD-END] Kind=Refresh; ExitCode=0; TimedOut=False; DurationMs=1425; StdOut=advanced-ip-scanner|2.5.4594.1  anydesk.portable|9.7.3  brave|1.87.192  chocolatey|2.6.0  chocolatey-compatibility.extension|1.0.0  chocolatey-core.extension|1.4.0  chocolatey-dotnetfx.extension|1.0.1  chocolatey-os-dependency.extension|0.0.1  chocolatey-windowsupdate.extension|1.0.5  crystaldiskinf...; StdErr=
+[2026-10-22 13:32:00] [CMD-END] Kind=Refresh; ExitCode=0; TimedOut=False; DurationMs=3922; StdOut=Name                                                                    Id                                                                                    Version              Available           Source  ---------------------------------------------------------------------------------------------...; StdErr=
+[2026-10-22 13:32:01] [PROCESS] cmd.exe /c winget -v
+[2026-10-22 13:32:01] [CMD-START] Kind=Refresh; TimeoutMs=20000; Command="C:\ProgramData\chocolatey\bin\choco.exe" list --local-only --limit-output
+[2026-10-22 13:32:01] [CMD-START] Kind=Refresh; TimeoutMs=20000; Command=powershell -NoProfile -Command "& 'winget' list | Out-String -Width 512"
+[2026-10-22 13:32:02] [CMD-END] Kind=Refresh; ExitCode=0; TimedOut=False; DurationMs=1239; StdOut=advanced-ip-scanner|2.5.4594.1  anydesk.portable|9.7.3  brave|1.87.192  chocolatey|2.6.0  chocolatey-compatibility.extension|1.0.0  chocolatey-core.extension|1.4.0  chocolatey-dotnetfx.extension|1.0.1  chocolatey-os-dependency.extension|0.0.1  chocolatey-windowsupdate.extension|1.0.5  crystaldiskinf...; StdErr=
+[2026-10-22 13:32:02] [CMD-END] Kind=Refresh; ExitCode=0; TimedOut=False; DurationMs=1329; StdOut=Name                                                                    Id                                                                                    Version              Available           Source  ---------------------------------------------------------------------------------------------...; StdErr=
+[2026-10-22 13:35:29] [PROCESS] cmd.exe /c powershell -Command "Get-BitLockerVolume | Where-Object { $_.ProtectionStatus -eq 'On' }"
+[2026-10-22 13:50:28] [CRASH - DispatcherUnhandledException]:
+Object reference not set to an instance of an object.
+Chi tiết StackTrace:
+   at HyperLisUI.Views.DashboardView.DashboardView_Loaded(Object sender, RoutedEventArgs e) in E:\GGAI\Design\Views\DashboardView.xaml.cs:line 277
+   at System.Threading.Tasks.Task.<>c.<ThrowAsync>b__128_0(Object state)
+   at System.Windows.Threading.ExceptionWrapper.InternalRealCall(Delegate callback, Object args, Int32 numArgs)
+   at System.Windows.Threading.ExceptionWrapper.TryCatchWhen(Object source, Delegate callback, Object args, Int32 numArgs, Delegate catchHandler)
+
+
+[2026-10-22 13:50:28] [PROCESS] cmd.exe /c sc config AppXSvc start= demand
+[2026-10-22 13:50:28] [PROCESS] cmd.exe /c sc config StateRepository start= demand
+[2026-10-22 13:50:28] [PROCESS] cmd.exe /c sc config Appinfo start= demand
+[2026-10-22 13:50:28] [PROCESS] cmd.exe /c sc config AppReadiness start= demand
+[2026-10-22 13:50:29] [PROCESS] cmd.exe /c sc config ClipSVC start= demand
+[2026-10-22 13:50:29] [PROCESS] cmd.exe /c sc config LicenseManager start= demand
+[2026-10-22 13:57:08] [PROCESS] cmd.exe /c sc config AppXSvc start= demand
+[2026-10-22 13:57:08] [PROCESS] cmd.exe /c sc config StateRepository start= demand
+[2026-10-22 13:57:09] [PROCESS] cmd.exe /c sc config Appinfo start= demand
+[2026-10-22 13:57:09] [PROCESS] cmd.exe /c sc config AppReadiness start= demand
+[2026-10-22 13:57:09] [PROCESS] cmd.exe /c sc config ClipSVC start= demand
+[2026-10-22 13:57:09] [PROCESS] cmd.exe /c sc config LicenseManager start= demand
+[2026-10-22 13:59:06] [PROCESS] cmd.exe /c sc config AppXSvc start= demand
+[2026-10-22 13:59:06] [PROCESS] cmd.exe /c sc config StateRepository start= demand
+[2026-10-22 13:59:06] [PROCESS] cmd.exe /c sc config Appinfo start= demand
+[2026-10-22 13:59:06] [PROCESS] cmd.exe /c sc config AppReadiness start= demand
+[2026-10-22 13:59:06] [PROCESS] cmd.exe /c sc config ClipSVC start= demand
+[2026-10-22 13:59:06] [PROCESS] cmd.exe /c sc config LicenseManager start= demand
+[2026-10-22 13:59:28] [PROCESS] cmd.exe /c sc config AppXSvc start= demand
+[2026-10-22 13:59:28] [PROCESS] cmd.exe /c sc config StateRepository start= demand
+[2026-10-22 13:59:28] [PROCESS] cmd.exe /c sc config Appinfo start= demand
+[2026-10-22 13:59:28] [PROCESS] cmd.exe /c sc config AppReadiness start= demand
+[2026-10-22 13:59:28] [PROCESS] cmd.exe /c sc config ClipSVC start= demand
+[2026-10-22 13:59:28] [PROCESS] cmd.exe /c sc config LicenseManager start= demand
+[2026-10-22 13:59:39] [PROCESS] cmd.exe /c sc config AppXSvc start= demand
+[2026-10-22 13:59:39] [PROCESS] cmd.exe /c sc config StateRepository start= demand
+[2026-10-22 13:59:39] [PROCESS] cmd.exe /c sc config Appinfo start= demand
+[2026-10-22 13:59:39] [PROCESS] cmd.exe /c sc config AppReadiness start= demand
+[2026-10-22 13:59:40] [PROCESS] cmd.exe /c sc config ClipSVC start= demand
+[2026-10-22 13:59:40] [PROCESS] cmd.exe /c sc config LicenseManager start= demand
+[2026-10-22 14:05:50] [PROCESS] cmd.exe /c sc config AppXSvc start= demand
+[2026-10-22 14:05:50] [PROCESS] cmd.exe /c sc config StateRepository start= demand
+[2026-10-22 14:05:50] [PROCESS] cmd.exe /c sc config Appinfo start= demand
+[2026-10-22 14:05:50] [PROCESS] cmd.exe /c sc config AppReadiness start= demand
+[2026-10-22 14:05:50] [PROCESS] cmd.exe /c sc config ClipSVC start= demand
+[2026-10-22 14:05:51] [PROCESS] cmd.exe /c sc config LicenseManager start= demand
+[2026-10-22 15:20:54] [PROCESS] cmd.exe /c sc config AppXSvc start= demand
+[2026-10-22 15:20:54] [PROCESS] cmd.exe /c sc config StateRepository start= demand
+[2026-10-22 15:20:54] [PROCESS] cmd.exe /c sc config Appinfo start= demand
+[2026-10-22 15:20:54] [PROCESS] cmd.exe /c sc config AppReadiness start= demand
+[2026-10-22 15:20:54] [PROCESS] cmd.exe /c sc config ClipSVC start= demand
+[2026-10-22 15:20:54] [PROCESS] cmd.exe /c sc config LicenseManager start= demand
+[2026-10-22 15:37:06] [PROCESS] cmd.exe /c sc config AppXSvc start= demand
+[2026-10-22 15:37:06] [PROCESS] cmd.exe /c sc config StateRepository start= demand
+[2026-10-22 15:37:06] [PROCESS] cmd.exe /c sc config Appinfo start= demand
+[2026-10-22 15:37:06] [PROCESS] cmd.exe /c sc config AppReadiness start= demand
+[2026-10-22 15:37:06] [PROCESS] cmd.exe /c sc config ClipSVC start= demand
+[2026-10-22 15:37:07] [PROCESS] cmd.exe /c sc config LicenseManager start= demand
+[2026-10-22 15:45:45] [PROCESS] cmd.exe /c sc config AppXSvc start= demand
+[2026-10-22 15:45:45] [PROCESS] cmd.exe /c sc config StateRepository start= demand
+[2026-10-22 15:45:45] [PROCESS] cmd.exe /c sc config Appinfo start= demand
+[2026-10-22 15:45:45] [PROCESS] cmd.exe /c sc config AppReadiness start= demand
+[2026-10-22 15:45:45] [PROCESS] cmd.exe /c sc config ClipSVC start= demand
+[2026-10-22 15:45:45] [PROCESS] cmd.exe /c sc config LicenseManager start= demand
+[2026-10-22 15:46:39] [PROCESS] cmd.exe /c sc config AppXSvc start= demand
+[2026-10-22 15:46:39] [PROCESS] cmd.exe /c sc config StateRepository start= demand
+[2026-10-22 15:46:39] [PROCESS] cmd.exe /c sc config Appinfo start= demand
+[2026-10-22 15:46:39] [PROCESS] cmd.exe /c sc config AppReadiness start= demand
+[2026-10-22 15:46:39] [PROCESS] cmd.exe /c sc config ClipSVC start= demand
+[2026-10-22 15:46:39] [PROCESS] cmd.exe /c sc config LicenseManager start= demand
+[2026-10-22 15:56:09] [PROCESS] cmd.exe /c sc config AppXSvc start= demand
+[2026-10-22 15:56:09] [PROCESS] cmd.exe /c sc config StateRepository start= demand
+[2026-10-22 15:56:09] [PROCESS] cmd.exe /c sc config Appinfo start= demand
+[2026-10-22 15:56:09] [PROCESS] cmd.exe /c sc config AppReadiness start= demand
+[2026-10-22 15:56:10] [PROCESS] cmd.exe /c sc config ClipSVC start= demand
+[2026-10-22 15:56:10] [PROCESS] cmd.exe /c sc config LicenseManager start= demand
+[2026-10-22 16:03:13] [PROCESS] cmd.exe /c sc config AppXSvc start= demand
+[2026-10-22 16:03:13] [PROCESS] cmd.exe /c sc config StateRepository start= demand
+[2026-10-22 16:03:13] [PROCESS] cmd.exe /c sc config Appinfo start= demand
+[2026-10-22 16:03:13] [PROCESS] cmd.exe /c sc config AppReadiness start= demand
+[2026-10-22 16:03:14] [PROCESS] cmd.exe /c sc config ClipSVC start= demand
+[2026-10-22 16:03:14] [PROCESS] cmd.exe /c sc config LicenseManager start= demand
+[2026-10-22 16:06:19] [PROCESS] cmd.exe /c winget -v
+[2026-10-22 16:06:20] [CMD-START] Kind=Refresh; TimeoutMs=20000; Command="C:\ProgramData\chocolatey\bin\choco.exe" list --local-only --limit-output
+[2026-10-22 16:06:20] [CMD-START] Kind=Refresh; TimeoutMs=20000; Command=powershell -NoProfile -Command "& 'winget' list | Out-String -Width 512"
+[2026-10-22 16:06:21] [CMD-END] Kind=Refresh; ExitCode=0; TimedOut=False; DurationMs=1469; StdOut=advanced-ip-scanner|2.5.4594.1  anydesk.portable|9.7.3  brave|1.87.192  chocolatey|2.6.0  chocolatey-compatibility.extension|1.0.0  chocolatey-core.extension|1.4.0  chocolatey-dotnetfx.extension|1.0.1  chocolatey-os-dependency.extension|0.0.1  chocolatey-windowsupdate.extension|1.0.5  crystaldiskinf...; StdErr=
+[2026-10-22 16:06:24] [CMD-END] Kind=Refresh; ExitCode=0; TimedOut=False; DurationMs=4645; StdOut=Name                                                                    Id                                                                                    Version              Available           Source  ---------------------------------------------------------------------------------------------...; StdErr=
+[2026-10-22 16:26:10] [PROCESS] cmd.exe /c sc config AppXSvc start= demand
+[2026-10-22 16:26:10] [PROCESS] cmd.exe /c sc config StateRepository start= demand
+[2026-10-22 16:26:10] [PROCESS] cmd.exe /c sc config Appinfo start= demand
+[2026-10-22 16:26:10] [PROCESS] cmd.exe /c sc config AppReadiness start= demand
+[2026-10-22 16:26:10] [PROCESS] cmd.exe /c sc config ClipSVC start= demand
+[2026-10-22 16:26:11] [PROCESS] cmd.exe /c sc config LicenseManager start= demand
+[2026-10-22 16:26:14] [PROCESS] cmd.exe /c winget -v
+[2026-10-22 16:26:14] [CMD-START] Kind=Refresh; TimeoutMs=20000; Command="C:\ProgramData\chocolatey\bin\choco.exe" list --local-only --limit-output
+[2026-10-22 16:26:14] [CMD-START] Kind=Refresh; TimeoutMs=20000; Command=powershell -NoProfile -Command "& 'winget' list | Out-String -Width 512"
+[2026-10-22 16:26:15] [CMD-END] Kind=Refresh; ExitCode=0; TimedOut=False; DurationMs=1459; StdOut=advanced-ip-scanner|2.5.4594.1  anydesk.portable|9.7.3  brave|1.87.192  chocolatey|2.6.0  chocolatey-compatibility.extension|1.0.0  chocolatey-core.extension|1.4.0  chocolatey-dotnetfx.extension|1.0.1  chocolatey-os-dependency.extension|0.0.1  chocolatey-windowsupdate.extension|1.0.5  crystaldiskinf...; StdErr=
+[2026-10-22 16:26:17] [CMD-END] Kind=Refresh; ExitCode=0; TimedOut=False; DurationMs=3102; StdOut=Name                                                                    Id                                                                                    Version              Available           Source  ---------------------------------------------------------------------------------------------...; StdErr=
+[2026-10-23 07:59:03] [PROCESS] cmd.exe /c sc config AppXSvc start= demand
+[2026-10-23 07:59:03] [PROCESS] cmd.exe /c sc config StateRepository start= demand
+[2026-10-23 07:59:03] [PROCESS] cmd.exe /c sc config Appinfo start= demand
+[2026-10-23 07:59:03] [PROCESS] cmd.exe /c sc config AppReadiness start= demand
+[2026-10-23 07:59:03] [PROCESS] cmd.exe /c sc config ClipSVC start= demand
+[2026-10-23 07:59:03] [PROCESS] cmd.exe /c sc config LicenseManager start= demand
+[2026-10-23 07:59:17] [PROCESS] cmd.exe /c winget -v
+[2026-10-23 07:59:17] [CMD-START] Kind=Refresh; TimeoutMs=20000; Command="C:\ProgramData\chocolatey\bin\choco.exe" list --local-only --limit-output
+[2026-10-23 07:59:17] [CMD-START] Kind=Refresh; TimeoutMs=20000; Command=powershell -NoProfile -Command "& 'winget' list | Out-String -Width 512"
+[2026-10-23 07:59:19] [CMD-END] Kind=Refresh; ExitCode=0; TimedOut=False; DurationMs=1318; StdOut=advanced-ip-scanner|2.5.4594.1  anydesk.portable|9.7.3  brave|1.87.192  chocolatey|2.6.0  chocolatey-compatibility.extension|1.0.0  chocolatey-core.extension|1.4.0  chocolatey-dotnetfx.extension|1.0.1  chocolatey-os-dependency.extension|0.0.1  chocolatey-windowsupdate.extension|1.0.5  crystaldiskinf...; StdErr=
+[2026-10-23 07:59:22] [CMD-END] Kind=Refresh; ExitCode=0; TimedOut=False; DurationMs=4576; StdOut=Name                                                                    Id                                                                                    Version              Available           Source  ---------------------------------------------------------------------------------------------...; StdErr=
+[2026-10-23 07:59:53] [PROCESS] cmd.exe /c powershell -Command "Get-BitLockerVolume | Where-Object { $_.ProtectionStatus -eq 'On' }"
+[2026-10-23 07:59:56] [PROCESS] cmd.exe /c powershell -NoProfile -ExecutionPolicy Bypass -Command "Get-Partition -ErrorAction SilentlyContinue | ForEach-Object { $vol = $_ | Get-Volume -ErrorAction SilentlyContinue; $_ | Select-Object DiskNumber, PartitionNumber, Size, Type, DriveLetter, @{Name='FileSystem';Expression={$vol.FileSystem}}, @{Name='Label';Expression={$vol.FileSystemLabel}} } | Sort-Object DiskNumber, PartitionNumber | ConvertTo-Csv -NoTypeInformation"
+[2026-10-23 07:59:58] [PROCESS] cmd.exe /c powershell -NoProfile -ExecutionPolicy Bypass -Command "Get-Disk -ErrorAction SilentlyContinue | Select-Object Number, PartitionStyle | ConvertTo-Csv -NoTypeInformation"
+[2026-10-23 09:04:52] [PROCESS] cmd.exe /c sc config AppXSvc start= demand
+[2026-10-23 09:04:52] [PROCESS] cmd.exe /c sc config StateRepository start= demand
+[2026-10-23 09:04:52] [PROCESS] cmd.exe /c sc config Appinfo start= demand
+[2026-10-23 09:04:52] [PROCESS] cmd.exe /c sc config AppReadiness start= demand
+[2026-10-23 09:04:53] [PROCESS] cmd.exe /c sc config ClipSVC start= demand
+[2026-10-23 09:04:53] [PROCESS] cmd.exe /c sc config LicenseManager start= demand
+[2026-10-23 09:05:09] [PROCESS] cmd.exe /c winget -v
+[2026-10-23 09:05:09] [CMD-START] Kind=Refresh; TimeoutMs=20000; Command="C:\ProgramData\chocolatey\bin\choco.exe" list --local-only --limit-output
+[2026-10-23 09:05:09] [CMD-START] Kind=Refresh; TimeoutMs=20000; Command=powershell -NoProfile -Command "& 'winget' list | Out-String -Width 512"
+[2026-10-23 09:05:10] [CMD-END] Kind=Refresh; ExitCode=0; TimedOut=False; DurationMs=1494; StdOut=advanced-ip-scanner|2.5.4594.1  anydesk.portable|9.7.3  brave|1.87.192  chocolatey|2.6.0  chocolatey-compatibility.extension|1.0.0  chocolatey-core.extension|1.4.0  chocolatey-dotnetfx.extension|1.0.1  chocolatey-os-dependency.extension|0.0.1  chocolatey-windowsupdate.extension|1.0.5  crystaldiskinf...; StdErr=
+[2026-10-23 09:05:13] [CMD-END] Kind=Refresh; ExitCode=0; TimedOut=False; DurationMs=4242; StdOut=Name                                                                    Id                                                                                    Version              Available           Source  ---------------------------------------------------------------------------------------------...; StdErr=
+[2026-10-23 09:05:39] [PROCESS] cmd.exe /c powershell -NoProfile -ExecutionPolicy Bypass -Command "Get-Partition -ErrorAction SilentlyContinue | ForEach-Object { $vol = $_ | Get-Volume -ErrorAction SilentlyContinue; $_ | Select-Object DiskNumber, PartitionNumber, Size, Type, DriveLetter, @{Name='FileSystem';Expression={$vol.FileSystem}}, @{Name='Label';Expression={$vol.FileSystemLabel}} } | Sort-Object DiskNumber, PartitionNumber | ConvertTo-Csv -NoTypeInformation"
+[2026-10-23 09:05:40] [PROCESS] cmd.exe /c powershell -NoProfile -ExecutionPolicy Bypass -Command "Get-Disk -ErrorAction SilentlyContinue | Select-Object Number, PartitionStyle | ConvertTo-Csv -NoTypeInformation"
+[2026-10-22 20:52:03] [CRASH - DispatcherUnhandledException]:
+Object reference not set to an instance of an object.
+Chi tiết StackTrace:
+   at HyperLisUI.Views.DashboardView.DashboardView_Loaded(Object sender, RoutedEventArgs e) in E:\GGAI\Design\Views\DashboardView.xaml.cs:line 278
+   at System.Threading.Tasks.Task.<>c.<ThrowAsync>b__128_0(Object state)
+   at System.Windows.Threading.ExceptionWrapper.InternalRealCall(Delegate callback, Object args, Int32 numArgs)
+   at System.Windows.Threading.ExceptionWrapper.TryCatchWhen(Object source, Delegate callback, Object args, Int32 numArgs, Delegate catchHandler)
+
+
+[2026-10-22 20:52:14] [PROCESS] cmd.exe /c powershell -NoProfile -ExecutionPolicy Bypass -Command "Get-Partition -ErrorAction SilentlyContinue | ForEach-Object { $vol = $_ | Get-Volume -ErrorAction SilentlyContinue; $_ | Select-Object DiskNumber, PartitionNumber, Size, Type, DriveLetter, @{Name='FileSystem';Expression={$vol.FileSystem}}, @{Name='Label';Expression={$vol.FileSystemLabel}} } | Sort-Object DiskNumber, PartitionNumber | ConvertTo-Csv -NoTypeInformation"
+[2026-10-22 20:52:21] [PROCESS] cmd.exe /c powershell -NoProfile -ExecutionPolicy Bypass -Command "Get-Disk -ErrorAction SilentlyContinue | Select-Object Number, PartitionStyle | ConvertTo-Csv -NoTypeInformation"

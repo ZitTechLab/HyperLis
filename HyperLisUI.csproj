@@ -15,8 +15,8 @@
     <AssemblyTitle>HyperLis</AssemblyTitle>
     <Company>Zit's Tech Lab</Company>
     <Product>HyperLis Optimize</Product>
-    <Version>1.0.7</Version>
-    <FileVersion>1.0.7</FileVersion>
+    <Version>1.0.8</Version>
+    <FileVersion>1.0.8</FileVersion>
     <NeutralLanguage>en-US</NeutralLanguage>
     <IncludeActivationScripts>false</IncludeActivationScripts>
   </PropertyGroup>
@@ -60,6 +60,9 @@
     </Content>
     <Content Include="Warehouse\winget-cli\**">
       <Link>Config\winget-cli\%(RecursiveDir)%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Config\autounattend.xml">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <Content Include="Warehouse\MSI.exe">
@@ -122,6 +125,10 @@
     <EmbeddedResource Remove="Warehouse\**" />
     <None Remove="Warehouse\**" />
     <Page Remove="Warehouse\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="Warehouse\unattend-generator-master\UnattendGenerator.csproj" />
   </ItemGroup>
 
   <ItemGroup>

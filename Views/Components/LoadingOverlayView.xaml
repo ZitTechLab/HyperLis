@@ -24,20 +24,22 @@
     </UserControl.Resources>
 
     <Border Background="#B3E6F4F9" CornerRadius="15" ClipToBounds="True" UseLayoutRounding="True" SnapsToDevicePixels="True"> <!-- Semi-transparent background matching theme -->
-        <Grid>
+        <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
             <!-- Shadow Layer -->
-            <Border Background="#E6F4F9" CornerRadius="12" Width="700" Height="500" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <Border Background="#E6F4F9" CornerRadius="12" 
+                    Width="{Binding ActualWidth, ElementName=ContentBorder}" 
+                    Height="{Binding ActualHeight, ElementName=ContentBorder}">
                  <Border.Effect>
                     <DropShadowEffect BlurRadius="20" Color="#444" Opacity="0.3" ShadowDepth="5" RenderingBias="Quality"/>
                 </Border.Effect>
             </Border>
 
             <!-- Content Layer -->
-            <Border Background="#E6F4F9" CornerRadius="12" Width="700" Height="500" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="30" TextOptions.TextFormattingMode="Display" TextOptions.TextRenderingMode="ClearType">
+            <Border x:Name="ContentBorder" Background="#E6F4F9" CornerRadius="12" Width="700" MinHeight="500" Padding="30,22" TextOptions.TextFormattingMode="Display" TextOptions.TextRenderingMode="ClearType">
                 
                 <Grid>
                     <Grid.RowDefinitions>
-                        <RowDefinition Height="*"/>   <!-- Carousel Content -->
+                        <RowDefinition Height="Auto"/> <!-- Carousel Content -->
                         <RowDefinition Height="Auto"/> <!-- Dots -->
                         <RowDefinition Height="Auto"/> <!-- Progress Section -->
                         <RowDefinition Height="Auto"/> <!-- Cancel Button -->
@@ -62,13 +64,13 @@
 
                          <!-- Content -->
                          <StackPanel Grid.Column="1" VerticalAlignment="Center" HorizontalAlignment="Center">
-                             <Border Background="#33000000" CornerRadius="8" Margin="0,0,0,20" HorizontalAlignment="Center">
+                             <Border Background="#33000000" CornerRadius="8" Margin="0,0,0,12" HorizontalAlignment="Center">
                                  <!-- Placeholder Image logic handled in code -->
-                                 <Image x:Name="CarouselImage" Height="135" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
+                                 <Image x:Name="CarouselImage" Height="120" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
                              </Border>
                              
-                             <TextBlock x:Name="CarouselTitle" Text="Did you know?" FontSize="22" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,5"/>
-                             <TextBlock x:Name="CarouselDesc" Text="You can relax while we do the heavy lifting." FontSize="16" Foreground="#555" TextWrapping="Wrap" TextAlignment="Center" MaxWidth="500"/>
+                             <TextBlock x:Name="CarouselTitle" Text="Did you know?" FontSize="22" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,4"/>
+                             <TextBlock x:Name="CarouselDesc" Text="You can relax while we do the heavy lifting." FontSize="15" Foreground="#555" TextWrapping="Wrap" TextAlignment="Center" MaxWidth="500"/>
                          </StackPanel>
 
                          <!-- Right Arrow -->
@@ -82,12 +84,12 @@
                     </Grid>
 
                     <!-- Dots Pagination -->
-                    <StackPanel x:Name="DotsPanel" Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,15"/>
+                    <StackPanel x:Name="DotsPanel" Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,12"/>
 
                     <!-- Progress Section -->
-                    <StackPanel Grid.Row="2" Margin="0,0,0,15">
+                    <StackPanel Grid.Row="2" Margin="0,0,0,14">
                         <TextBlock x:Name="StatusTitle" Text="Processing..." FontSize="18" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,4"/>
-                        <TextBlock x:Name="StatusSubTitle" Text="Step 1 of 3: Preparing..." FontSize="13" Foreground="#555" HorizontalAlignment="Center" Margin="0,0,0,10"/>
+                        <TextBlock x:Name="StatusSubTitle" Text="Step 1 of 3: Preparing..." FontSize="13" Foreground="#555" HorizontalAlignment="Center" Margin="0,0,0,10" MaxWidth="520" TextWrapping="Wrap" TextAlignment="Center"/>
                         
                         <Grid Width="520">
                             <StackPanel>
@@ -116,7 +118,7 @@
                                         <DockPanel Margin="0,0,0,4">
                                             <StackPanel Orientation="Horizontal" DockPanel.Dock="Left">
                                                 <TextBlock Text="📄 " FontSize="12" VerticalAlignment="Center"/>
-                                                <TextBlock x:Name="CurrentFileNameText" Text="Preparing..." FontSize="12" FontWeight="Medium" Foreground="#1E293B" MaxWidth="380" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+                                                <TextBlock x:Name="CurrentFileNameText" Text="Preparing..." FontSize="12" FontWeight="Medium" Foreground="#1E293B" MaxWidth="460" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
                                             </StackPanel>
                                             <TextBlock x:Name="FilePercentText" Text="0%" FontSize="12" FontWeight="SemiBold" Foreground="#0284C7" HorizontalAlignment="Right" DockPanel.Dock="Right" VerticalAlignment="Center"/>
                                         </DockPanel>
@@ -144,7 +146,7 @@
                     </StackPanel>
 
                     <!-- Cancel Button -->
-                    <Button Grid.Row="3" Content="Cancel" Width="120" Height="35" Background="#87CEEB" Foreground="Black" BorderThickness="0" HorizontalAlignment="Center" Click="CancelButton_Click">
+                    <Button Grid.Row="3" x:Name="CancelBtn" Content="Cancel" Width="120" Height="35" Background="#87CEEB" Foreground="Black" BorderThickness="0" HorizontalAlignment="Center" Click="CancelButton_Click">
                          <Button.Resources>
                              <Style TargetType="Border">
                                  <Setter Property="CornerRadius" Value="17"/>

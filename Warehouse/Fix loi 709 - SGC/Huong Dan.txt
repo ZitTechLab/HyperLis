@@ -1,0 +1,5 @@
+hướng dẫn bạn sửa lỗi 709 như sau:
+Bước 1: Chuột phải File Fix Print --> Run as Administrator
+Bước 2: Copy 3 file trong thư mục Spooler64
+Bước 3: Vào đường dẫn C:\Windows\System32 --> Paste 3 file đó vào
+Bước 4: Vào Services --> Chuột phải mục Print Spooler --> chọn Start

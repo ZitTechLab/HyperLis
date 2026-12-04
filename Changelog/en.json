@@ -164,5 +164,21 @@
         ],
         "version_label": "VERSION INFORMATION",
         "version_value": "v1.0.7 Official"
+    },
+    "v1.0.8 Official": {
+        "title": "HYPERLIS - Changelog v1.0.8 Official",
+        "summary_title": "RELEASE SUMMARY",
+        "content": [
+            "Added the disk space scanning feature - Storage Space Analyzer (SSA): Helps analyze which items are consuming storage space.",
+            "Added the automated Windows installation configuration generator - Unattend Studio.",
+            "Integrated HyperLis Autounattend into WSAP: Automatically customizes and optimizes Windows for Work & Gaming during installation.",
+            "Added additional customization options when installing Windows using WSAP.",
+            "Reorganized the navigation bar to display all feature tabs.",
+            "Moved several tweaks from Extend Features to the Windows section.",
+            "Updated the interface of the Software Installer.",
+            "Added Vietnamese keyboard apps to Downloads - App Installer: EvKey and Unikey."
+        ],
+        "version_label": "VERSION INFORMATION",
+        "version_value": "v1.0.8 Official"
     }
 }

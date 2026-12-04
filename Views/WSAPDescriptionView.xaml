@@ -5,15 +5,160 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              mc:Ignorable="d" 
              d:DesignHeight="700" d:DesignWidth="300">
-    <StackPanel>
-        <TextBlock Text="Description:" FontWeight="SemiBold" FontSize="19" Margin="0,0,0,15" Foreground="#333"/>
-        <TextBlock Text="Windows Setup Automatic Protocol (WSAP) lets you install or reinstall Windows automatically, right from your PC.&#x0a;No USB required, no complicated steps — just a smooth, guided process.&#x0a;Fast, simple, and reliable, so you can get back to work or play in no time." 
-                   TextWrapping="Wrap" FontSize="17" LineHeight="22" Margin="0,0,0,25" Foreground="#333"/>
+    <Grid>
+        <!-- Panel 1: Original Description (Step 1) -->
+        <StackPanel x:Name="DescriptionPanel" Visibility="Visible">
+            <TextBlock Text="Description:" FontWeight="SemiBold" FontSize="19" Margin="0,0,0,15" Foreground="#333"/>
+            <TextBlock Text="Windows Setup Automatic Protocol (WSAP) lets you install or reinstall Windows automatically, right from your PC.&#x0a;No USB required, no complicated steps — just a smooth, guided process.&#x0a;Fast, simple, and reliable, so you can get back to work or play in no time." 
+                       TextWrapping="Wrap" FontSize="17" LineHeight="22" Margin="0,0,0,25" Foreground="#333"/>
 
-        <Separator Background="White" Opacity="0.5" Margin="0,10"/>
+            <Separator Background="White" Opacity="0.5" Margin="0,10"/>
+            <TextBlock Text="Mô tả:" FontWeight="SemiBold" FontSize="19" Margin="0,0,0,15" Foreground="#333"/>
+            <TextBlock Text="Windows Setup Automatic Protocol (WSAP) cho phép bạn cài đặt hoặc cài lại Windows tự động ngay từ máy tính của mình.&#x0a;Không cần USB, không cần thao tác phức tạp — chỉ là một quá trình trơn tru, được hướng dẫn chi tiết.&#x0a;Nhanh chóng, đơn giản và đáng tin cậy, giúp bạn có thể tiếp tục công việc hoặc giải trí ngay lập tức." 
+                       TextWrapping="Wrap" FontSize="17" LineHeight="22" Foreground="#333"/>
+        </StackPanel>
 
-        <TextBlock Text="Mô tả:" FontWeight="SemiBold" FontSize="19" Margin="0,15,0,15" Foreground="#333"/>
-        <TextBlock Text="Windows Setup Automatic Protocol (WSAP) cho phép bạn cài đặt hoặc cài lại Windows tự động ngay từ máy tính của mình.&#x0a;Không cần USB, không cần thao tác phức tạp — chỉ là một quá trình trơn tru, được hướng dẫn chi tiết.&#x0a;Nhanh chóng, đơn giản và đáng tin cậy, giúp bạn có thể tiếp tục công việc hoặc giải trí ngay lập tức." 
-                   TextWrapping="Wrap" FontSize="17" LineHeight="22" Foreground="#333"/>
-    </StackPanel>
+        <!-- Panel 2: Configuration Summary & Tips (Step 2 & 3) -->
+        <ScrollViewer x:Name="SummaryPanel" VerticalScrollBarVisibility="Auto" Visibility="Collapsed">
+            <StackPanel Margin="0,0,4,0">
+                <!-- Card 1: Tóm tắt cấu hình -->
+                <Border Background="Transparent" BorderThickness="0" Padding="0" Margin="0,0,0,16">
+                    <StackPanel>
+                        <!-- Header Card 1 -->
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,12">
+                            <Border Width="32" Height="32" CornerRadius="9" Background="#EEF6FF" Margin="0,0,10,0" VerticalAlignment="Center">
+                                <Path Data="{StaticResource LucideClipboardList}" Stroke="#1675EF" StrokeThickness="1.8" Width="17" Height="17" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <TextBlock x:Name="TxtSummaryHeader" Text="Tóm tắt cấu hình" FontSize="16" FontWeight="Bold" Foreground="#15283E" VerticalAlignment="Center"/>
+                        </StackPanel>
+
+                        <!-- Inner Content Box -->
+                        <Border Background="Transparent" BorderThickness="0" Padding="0,2">
+                            <StackPanel>
+                                <!-- Item 1: Phiên bản Windows -->
+                                <Border BorderThickness="0,0,0,1" BorderBrush="#E2EDF8" Padding="0,9,0,9">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="26"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Path Grid.Column="0" Data="{StaticResource LucideWindows}" Fill="#227BD8" Width="16" Height="16" Stretch="Uniform" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,2,0,0"/>
+                                        <StackPanel Grid.Column="1">
+                                            <TextBlock x:Name="LblSummaryEdition" Text="Phiên bản Windows" FontSize="10.5" Foreground="#6B829C" Margin="0,0,0,2"/>
+                                            <TextBlock x:Name="TxtSummaryEdition" Text="Windows 11 Pro (x64)" FontSize="12.5" FontWeight="Bold" Foreground="#15283E" TextWrapping="Wrap"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+
+                                <!-- Item 2: Tệp ISO -->
+                                <Border BorderThickness="0,0,0,1" BorderBrush="#E2EDF8" Padding="0,9,0,9">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="26"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Path Grid.Column="0" Data="{StaticResource LucideDisc}" Stroke="#227BD8" StrokeThickness="1.8" Width="16" Height="16" Stretch="Uniform" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,2,0,0"/>
+                                        <StackPanel Grid.Column="1">
+                                            <TextBlock x:Name="LblSummaryIso" Text="Tệp ISO" FontSize="10.5" Foreground="#6B829C" Margin="0,0,0,2"/>
+                                            <TextBlock x:Name="TxtSummaryIso" Text="Windows_11_24H2_English_x64.iso" FontSize="12.5" FontWeight="Bold" Foreground="#15283E" TextTrimming="CharacterEllipsis"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+
+                                <!-- Item 3: Ổ đĩa đích -->
+                                <Border BorderThickness="0,0,0,1" BorderBrush="#E2EDF8" Padding="0,9,0,9">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="26"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Path Grid.Column="0" Data="{StaticResource LucideHardDrive}" Stroke="#227BD8" StrokeThickness="1.8" Width="16" Height="16" Stretch="Uniform" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,2,0,0"/>
+                                        <StackPanel Grid.Column="1">
+                                            <TextBlock x:Name="LblSummaryDisk" Text="Ổ đĩa đích" FontSize="10.5" Foreground="#6B829C" Margin="0,0,0,2"/>
+                                            <TextBlock x:Name="TxtSummaryDisk" Text="Disk 1 (477 GB) — GPT" FontSize="12.5" FontWeight="Bold" Foreground="#15283E" TextWrapping="Wrap"/>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+
+                                <!-- Item 4: Tùy chỉnh nâng cao -->
+                                <Border Padding="0,9,0,9">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="26"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="Auto"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Path Grid.Column="0" Data="{StaticResource LucideSlidersHorizontal}" Stroke="#227BD8" StrokeThickness="1.8" Width="16" Height="16" Stretch="Uniform" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="0,2,0,0"/>
+                                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                            <TextBlock x:Name="LblSummaryAdv" Text="Tùy chỉnh nâng cao" FontSize="10.5" Foreground="#6B829C" Margin="0,0,0,2"/>
+                                            <TextBlock x:Name="TxtSummaryAdvanced" Text="Giữ cài đặt mặc định" FontSize="12.5" FontWeight="Bold" Foreground="#15283E" TextWrapping="Wrap"/>
+                                        </StackPanel>
+                                        <Path Grid.Column="2" Data="{StaticResource LucideChevronRight}" Stroke="#41749F" StrokeThickness="2" Width="10" Height="10" Stretch="Uniform" VerticalAlignment="Center" Margin="6,0,2,0"/>
+                                    </Grid>
+                                </Border>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Border>
+
+                <!-- Card 2: Gợi ý nhanh -->
+                <Border Background="Transparent" BorderThickness="0" Padding="0">
+                    <StackPanel>
+                        <!-- Header Card 2 -->
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,12">
+                            <Border Width="32" Height="32" CornerRadius="9" Background="#EEF6FF" Margin="0,0,10,0" VerticalAlignment="Center">
+                                <Path Data="{StaticResource LucideLightbulb}" Stroke="#1675EF" StrokeThickness="1.8" Width="17" Height="17" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <TextBlock x:Name="TxtTipsHeader" Text="Gợi ý nhanh" FontSize="16" FontWeight="Bold" Foreground="#15283E" VerticalAlignment="Center"/>
+                        </StackPanel>
+
+                        <!-- Tip 1: Khuyến dùng -->
+                        <Border Background="#E6F8ED" BorderBrush="#BFEBD1" BorderThickness="1" CornerRadius="11" Padding="11,10" Margin="0,0,0,9">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Path Grid.Column="0" Data="{StaticResource LucideThumbsUp}" Stroke="#119157" StrokeThickness="1.8" Width="17" Height="17" Stretch="Uniform" VerticalAlignment="Top" Margin="0,2,10,0"/>
+                                <StackPanel Grid.Column="1">
+                                    <TextBlock x:Name="TxtTipRecommendTitle" Text="Khuyến dùng" FontWeight="Bold" FontSize="12" Foreground="#166943"/>
+                                    <TextBlock x:Name="TxtTipRecommendBody" Text="Giữ các giá trị mặc định nếu bạn không có yêu cầu đặc biệt." FontSize="11" Foreground="#355848" TextWrapping="Wrap" LineHeight="15" Margin="0,3,0,0"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <!-- Tip 2: An toàn -->
+                        <Border Background="#F4F8FD" BorderBrush="#DCE6F6" BorderThickness="1" CornerRadius="11" Padding="11,10" Margin="0,0,0,9">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Path Grid.Column="0" Data="{StaticResource LucideShieldCheck}" Stroke="#2177DF" StrokeThickness="1.8" Width="17" Height="17" Stretch="Uniform" VerticalAlignment="Top" Margin="0,2,10,0"/>
+                                <StackPanel Grid.Column="1">
+                                    <TextBlock x:Name="TxtTipSafetyTitle" Text="An toàn" FontWeight="Bold" FontSize="12" Foreground="#284A67"/>
+                                    <TextBlock x:Name="TxtTipSafetyBody" Text="Hãy kiểm tra phân vùng đích và sao lưu dữ liệu trước khi triển khai thật." FontSize="11" Foreground="#46617C" TextWrapping="Wrap" LineHeight="15" Margin="0,3,0,0"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+
+                        <!-- Tip 3: Lưu ý / Cảnh báo -->
+                        <Border x:Name="BorderTipRisk" Background="#FFF7DF" BorderBrush="#F3DE9A" BorderThickness="1" CornerRadius="11" Padding="11,10">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <Path x:Name="PathTipRiskIcon" Grid.Column="0" Data="{StaticResource LucideTriangleAlert}" Stroke="#CE8119" StrokeThickness="1.8" Width="17" Height="17" Stretch="Uniform" VerticalAlignment="Top" Margin="0,2,10,0"/>
+                                <StackPanel Grid.Column="1">
+                                    <TextBlock x:Name="TxtTipRiskTitle" Text="Lưu ý" FontWeight="Bold" FontSize="12" Foreground="#9A5709"/>
+                                    <TextBlock x:Name="TxtTipRiskBody" Text="Nếu bật định dạng phân vùng đích, dữ liệu trên phân vùng đó có thể bị xóa." FontSize="11" Foreground="#5A4A28" TextWrapping="Wrap" LineHeight="15" Margin="0,3,0,0"/>
+                                </StackPanel>
+                            </Grid>
+                        </Border>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
 </UserControl>

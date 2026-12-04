@@ -45,6 +45,33 @@ namespace HyperLisUI.Views.Components
                 InitializeSlides();
                 UpdateSlide();
                 _slideTimer.Start();
+                Localize();
+            }
+            catch { }
+        }
+
+        public void Localize()
+        {
+            try
+            {
+                if (CancelBtn != null)
+                {
+                    CancelBtn.Content = HyperLisUI.Helpers.LocalizationService.Get("btnCancel") 
+                        ?? HyperLisUI.Helpers.LocalizationService.Get("SSA_Cancel") 
+                        ?? "Cancel";
+                }
+            }
+            catch { }
+        }
+
+        public void SetTitle(string title)
+        {
+            try
+            {
+                if (StatusTitle != null)
+                {
+                    StatusTitle.Text = title;
+                }
             }
             catch { }
         }
@@ -321,6 +348,63 @@ namespace HyperLisUI.Views.Components
             }
         }
 
+        public void UpdateStorageScanProgress(int percentage, string subtitle, string currentDir, string fileStats, string timeStats)
+        {
+            SingleProgressBar.Visibility = Visibility.Visible;
+            if (DetailedProgressContainer != null)
+            {
+                DetailedProgressContainer.Visibility = Visibility.Visible;
+            }
+
+            // Hide the duplicate per-file progress bar & percentage during disk scan
+            if (FileProgressBar != null)
+            {
+                FileProgressBar.Visibility = Visibility.Collapsed;
+            }
+            if (FilePercentText != null)
+            {
+                FilePercentText.Visibility = Visibility.Collapsed;
+            }
+
+            int clampedOverall = Math.Clamp(percentage, 0, 100);
+
+            if (StatusSubTitle != null)
+            {
+                if (string.IsNullOrEmpty(subtitle))
+                {
+                    StatusSubTitle.Visibility = Visibility.Collapsed;
+                }
+                else
+                {
+                    StatusSubTitle.Visibility = Visibility.Visible;
+                    StatusSubTitle.Text = subtitle;
+                }
+            }
+
+            if (OverallPercentText != null)
+            {
+                OverallPercentText.Text = $"{clampedOverall}%";
+            }
+
+            DoubleAnimation overallAnim = new DoubleAnimation(clampedOverall, TimeSpan.FromMilliseconds(200));
+            SingleProgressBar.BeginAnimation(System.Windows.Controls.Primitives.RangeBase.ValueProperty, overallAnim);
+
+            if (CurrentFileNameText != null)
+            {
+                CurrentFileNameText.Text = string.IsNullOrEmpty(currentDir) ? "Analyzing..." : currentDir;
+            }
+
+            if (TransferSizeText != null)
+            {
+                TransferSizeText.Text = string.IsNullOrEmpty(fileStats) ? "" : fileStats;
+            }
+
+            if (TransferSpeedText != null)
+            {
+                TransferSpeedText.Text = string.IsNullOrEmpty(timeStats) ? "" : timeStats;
+            }
+        }
+
         public void Reset()
         {
             SingleProgressBar.BeginAnimation(System.Windows.Controls.Primitives.RangeBase.ValueProperty, null);
@@ -329,17 +413,26 @@ namespace HyperLisUI.Views.Components
             {
                 FileProgressBar.BeginAnimation(System.Windows.Controls.Primitives.RangeBase.ValueProperty, null);
                 FileProgressBar.Value = 0;
+                FileProgressBar.Visibility = Visibility.Visible;
             }
             if (DetailedProgressContainer != null)
             {
                 DetailedProgressContainer.Visibility = Visibility.Collapsed;
             }
             if (OverallPercentText != null) OverallPercentText.Text = "0%";
-            if (FilePercentText != null) FilePercentText.Text = "0%";
+            if (FilePercentText != null)
+            {
+                FilePercentText.Text = "0%";
+                FilePercentText.Visibility = Visibility.Visible;
+            }
             if (CurrentFileNameText != null) CurrentFileNameText.Text = "Preparing...";
             if (TransferSizeText != null) TransferSizeText.Text = "0 MB / 0 MB";
             if (TransferSpeedText != null) TransferSpeedText.Text = "0 MB/s";
-            StatusSubTitle.Text = "Initializing...";
+            if (StatusSubTitle != null)
+            {
+                StatusSubTitle.Visibility = Visibility.Visible;
+                StatusSubTitle.Text = "Initializing...";
+            }
         }
     }
 }

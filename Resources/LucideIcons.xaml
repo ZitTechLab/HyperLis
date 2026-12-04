@@ -1,0 +1,267 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- LUCIDE ICONS (24x24 Vector Geometries) -->
+
+    <!-- Dashboard / Home -->
+    <GeometryGroup x:Key="LucideHouse">
+        <PathGeometry Figures="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8 M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+    </GeometryGroup>
+
+    <!-- Optimization Group -->
+    <GeometryGroup x:Key="LucideGauge">
+        <PathGeometry Figures="m12 14 4-4 M3.34 19a10 10 0 1 1 17.32 0" />
+    </GeometryGroup>
+
+    <GeometryGroup x:Key="LucideSlidersHorizontal">
+        <PathGeometry Figures="M10 5H3 M12 19H3 M14 3v4 M16 17v4 M21 12h-9 M21 19h-5 M21 5h-7 M8 10v4 M8 12H3" />
+    </GeometryGroup>
+
+    <GeometryGroup x:Key="LucideRocket">
+        <PathGeometry Figures="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5 M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09 M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05" />
+    </GeometryGroup>
+
+    <GeometryGroup x:Key="LucideTrash">
+        <PathGeometry Figures="M10 11v6 M14 11v6 M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6 M3 6h18 M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+    </GeometryGroup>
+
+    <GeometryGroup x:Key="LucideGlobe">
+        <EllipseGeometry Center="12,12" RadiusX="10" RadiusY="10" />
+        <PathGeometry Figures="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20 M2 12h20" />
+    </GeometryGroup>
+
+    <!-- Apps & Software Group -->
+    <GeometryGroup x:Key="LucidePackage">
+        <PathGeometry Figures="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z M12 22V12 M3.29 7 L12 12 L20.71 7 M7.5 4.27 L16.5 9.42" />
+    </GeometryGroup>
+
+    <!-- Windows & Apps Group -->
+    <GeometryGroup x:Key="LucideMonitor">
+        <RectangleGeometry Rect="2,3,20,14" RadiusX="2" RadiusY="2" />
+        <LineGeometry StartPoint="8,21" EndPoint="16,21" />
+        <LineGeometry StartPoint="12,17" EndPoint="12,21" />
+    </GeometryGroup>
+
+    <GeometryGroup x:Key="LucideLayoutGrid">
+        <RectangleGeometry Rect="3,3,7,7" RadiusX="1" RadiusY="1" />
+        <RectangleGeometry Rect="14,3,7,7" RadiusX="1" RadiusY="1" />
+        <RectangleGeometry Rect="14,14,7,7" RadiusX="1" RadiusY="1" />
+        <RectangleGeometry Rect="3,14,7,7" RadiusX="1" RadiusY="1" />
+    </GeometryGroup>
+
+    <GeometryGroup x:Key="LucideDownload">
+        <PathGeometry Figures="M12 15V3 M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4 M7 10 L12 15 L17 10" />
+    </GeometryGroup>
+
+    <GeometryGroup x:Key="LucideFileText">
+        <PathGeometry Figures="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z M14 2v5a1 1 0 0 0 1 1h5 M10 9H8 M16 13H8 M16 17H8" />
+    </GeometryGroup>
+
+    <!-- Repair & Recovery Group -->
+    <GeometryGroup x:Key="LucideWrench">
+        <PathGeometry Figures="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z" />
+    </GeometryGroup>
+
+    <GeometryGroup x:Key="LucideTriangleAlert">
+        <PathGeometry Figures="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3 M12 9v4 M12 17h.01" />
+    </GeometryGroup>
+
+    <GeometryGroup x:Key="LucidePrinter">
+        <PathGeometry Figures="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2 M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" />
+        <RectangleGeometry Rect="6,14,12,8" RadiusX="1" RadiusY="1" />
+    </GeometryGroup>
+
+    <GeometryGroup x:Key="LucideHardDrive">
+        <PathGeometry Figures="M10 16h.01 M2.212 11.577a2 2 0 0 0-.212.896V18a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5.527a2 2 0 0 0-.212-.896L18.55 5.11A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z M21.946 12.013H2.054 M6 16h.01" />
+    </GeometryGroup>
+
+    <GeometryGroup x:Key="LucideUsb">
+        <EllipseGeometry Center="10,7" RadiusX="1" RadiusY="1" />
+        <EllipseGeometry Center="4,20" RadiusX="1" RadiusY="1" />
+        <PathGeometry Figures="M4.7 19.3 L19 5 M21 3 L18 4 L20 6 Z M9.26 7.68 L5 12 L7 17 M10 14 L15 16 L18.5 12.5 M18 12 L19 11 L20 12 L19 13 Z" />
+    </GeometryGroup>
+
+    <!-- Hardware & System Group -->
+    <GeometryGroup x:Key="LucideCpu">
+        <PathGeometry Figures="M12 20v2 M12 2v2 M17 20v2 M17 2v2 M2 12h2 M2 17h2 M2 7h2 M20 12h2 M20 17h2 M20 7h2 M7 20v2 M7 2v2" />
+        <RectangleGeometry Rect="4,4,16,16" RadiusX="2" RadiusY="2" />
+        <RectangleGeometry Rect="8,8,8,8" RadiusX="1" RadiusY="1" />
+    </GeometryGroup>
+
+    <GeometryGroup x:Key="LucideActivity">
+        <PathGeometry Figures="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" />
+    </GeometryGroup>
+
+    <!-- Advanced Tools Group -->
+    <GeometryGroup x:Key="LucideKey">
+        <EllipseGeometry Center="15.5,7.5" RadiusX="5.5" RadiusY="5.5" />
+        <PathGeometry Figures="M2 21 L11.6 11.4 M7.5 15.5 L9.8 17.8 a1 1 0 0 1 0 1.4 l-2.1 2.1 a1 1 0 0 1-1.4 0 L4 19" />
+    </GeometryGroup>
+
+    <GeometryGroup x:Key="LucideRefreshCw">
+        <PathGeometry Figures="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8 M21 3v5h-5 M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16 M8 16H3v5" />
+    </GeometryGroup>
+
+    <GeometryGroup x:Key="LucidePuzzle">
+        <PathGeometry Figures="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z" />
+    </GeometryGroup>
+
+    <GeometryGroup x:Key="LucideSettings">
+        <EllipseGeometry Center="12,12" RadiusX="3" RadiusY="3" />
+        <PathGeometry Figures="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" />
+    </GeometryGroup>
+
+    <!-- Chevron Indicator for Accordion -->
+    <GeometryGroup x:Key="LucideChevronDown">
+        <PathGeometry Figures="M6 9 L12 15 L18 9" />
+    </GeometryGroup>
+
+    <!-- Shield -->
+    <GeometryGroup x:Key="LucideShield">
+        <PathGeometry Figures="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+    </GeometryGroup>
+
+    <!-- User / Account -->
+    <GeometryGroup x:Key="LucideUser">
+        <EllipseGeometry Center="12,7" RadiusX="4" RadiusY="4" />
+        <PathGeometry Figures="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+    </GeometryGroup>
+
+    <!-- Clock -->
+    <GeometryGroup x:Key="LucideClock">
+        <EllipseGeometry Center="12,12" RadiusX="10" RadiusY="10" />
+        <PathGeometry Figures="M12 6v6l4 2" />
+    </GeometryGroup>
+
+    <!-- Wifi -->
+    <GeometryGroup x:Key="LucideWifi">
+        <PathGeometry Figures="M2 8.82a15 15 0 0 1 20 0 M5 12.86a10 10 0 0 1 14 0 M8.5 16.43a5 5 0 0 1 7 0 M12 20h.01" />
+    </GeometryGroup>
+
+    <!-- Sparkles -->
+    <GeometryGroup x:Key="LucideSparkles">
+        <PathGeometry Figures="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z" />
+    </GeometryGroup>
+
+    <!-- Side Panel WSAP Icons -->
+    <GeometryGroup x:Key="LucideClipboardList">
+        <RectangleGeometry Rect="5,4,14,18" RadiusX="2" RadiusY="2" />
+        <RectangleGeometry Rect="9,2,6,4" RadiusX="1" RadiusY="1" />
+        <LineGeometry StartPoint="9,11" EndPoint="15,11" />
+        <LineGeometry StartPoint="9,15" EndPoint="15,15" />
+    </GeometryGroup>
+
+    <GeometryGroup x:Key="LucideWindows">
+        <PathGeometry Figures="M3 5.2 10.7 4v7.5H3zm9.3-1.4L21 2.4v9.1h-8.7zM3 13h7.7v7.3L3 19zM12.3 13H21v9l-8.7-1.4z" />
+    </GeometryGroup>
+
+    <GeometryGroup x:Key="LucideDisc">
+        <EllipseGeometry Center="12,12" RadiusX="9" RadiusY="9" />
+        <EllipseGeometry Center="12,12" RadiusX="2.5" RadiusY="2.5" />
+        <PathGeometry Figures="M7 3.5 9 8 M17 20l-2-4" />
+    </GeometryGroup>
+
+    <GeometryGroup x:Key="LucideLightbulb">
+        <PathGeometry Figures="M9 18h6 M10 22h4 M9 14a7 7 0 1 1 6 0l-1 4h-4z" />
+    </GeometryGroup>
+
+    <GeometryGroup x:Key="LucideThumbsUp">
+        <PathGeometry Figures="M7 10v11H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2z M7 10l5-8a2 2 0 0 1 2 2l-1 5h6a3 3 0 0 1 3 3l-1 7a3 3 0 0 1-3 2H7" />
+    </GeometryGroup>
+
+    <GeometryGroup x:Key="LucideShieldCheck">
+        <PathGeometry Figures="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z m-3-10 2 2 4-4" />
+    </GeometryGroup>
+
+    <GeometryGroup x:Key="LucideChevronRight">
+        <PathGeometry Figures="m9 18 6-6-6-6" />
+    </GeometryGroup>
+
+    <GeometryGroup x:Key="LucideChevronLeft">
+        <PathGeometry Figures="m15 18-6-6 6-6" />
+    </GeometryGroup>
+
+    <!-- Upload / Import -->
+    <GeometryGroup x:Key="LucideUpload">
+        <PathGeometry Figures="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4 M17 8 L12 3 L7 8 M12 3v12" />
+    </GeometryGroup>
+
+    <!-- Eye / Preview -->
+    <GeometryGroup x:Key="LucideEye">
+        <PathGeometry Figures="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+        <EllipseGeometry Center="12,12" RadiusX="3" RadiusY="3" />
+    </GeometryGroup>
+
+    <!-- Code / Scripts -->
+    <GeometryGroup x:Key="LucideCode">
+        <PathGeometry Figures="m16 18 6-6-6-6 M8 6l-6 6 6 6" />
+    </GeometryGroup>
+
+    <!-- Search -->
+    <GeometryGroup x:Key="LucideSearch">
+        <EllipseGeometry Center="11,11" RadiusX="8" RadiusY="8" />
+        <PathGeometry Figures="m21 21-4.3-4.3" />
+    </GeometryGroup>
+
+    <!-- Copy -->
+    <GeometryGroup x:Key="LucideCopy">
+        <PathGeometry Figures="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+        <RectangleGeometry Rect="8,8,14,14" RadiusX="2" RadiusY="2" />
+    </GeometryGroup>
+
+    <!-- X / Close -->
+    <GeometryGroup x:Key="LucideX">
+        <PathGeometry Figures="M18 6 6 18 M6 6l12 12" />
+    </GeometryGroup>
+
+    <!-- Check -->
+    <GeometryGroup x:Key="LucideCheck">
+        <PathGeometry Figures="M20 6 9 17 4 12" />
+    </GeometryGroup>
+
+    <!-- Arrow Left / Back -->
+    <GeometryGroup x:Key="LucideArrowLeft">
+        <PathGeometry Figures="M19 12H5 M12 19l-7-7 7-7" />
+    </GeometryGroup>
+
+    <!-- Plus -->
+    <GeometryGroup x:Key="LucidePlus">
+        <PathGeometry Figures="M5 12h14 M12 5v14" />
+    </GeometryGroup>
+
+    <!-- Edit / Pencil -->
+    <GeometryGroup x:Key="LucideEdit">
+        <PathGeometry Figures="m4 20 4-.7L20 7l-3-3L5 16z M15 6l3 3" />
+    </GeometryGroup>
+
+    <!-- Info / Status Circle Icons -->
+    <GeometryGroup x:Key="LucideInfo">
+        <EllipseGeometry Center="12,12" RadiusX="10" RadiusY="10" />
+        <PathGeometry Figures="M12 16v-4 M12 8h.01" />
+    </GeometryGroup>
+
+    <GeometryGroup x:Key="LucideCircleCheck">
+        <EllipseGeometry Center="12,12" RadiusX="10" RadiusY="10" />
+        <PathGeometry Figures="m9 12 2 2 4-4" />
+    </GeometryGroup>
+
+    <GeometryGroup x:Key="LucideCircleX">
+        <EllipseGeometry Center="12,12" RadiusX="10" RadiusY="10" />
+        <PathGeometry Figures="m15 9-6 6 M9 9l6 6" />
+    </GeometryGroup>
+
+    <!-- External Link / Calendar / History -->
+    <GeometryGroup x:Key="LucideExternalLink">
+        <PathGeometry Figures="M15 3h6v6 M10 14 21 3 M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+    </GeometryGroup>
+
+    <GeometryGroup x:Key="LucideCalendar">
+        <RectangleGeometry Rect="3,4,18,18" RadiusX="2" RadiusY="2" />
+        <PathGeometry Figures="M8 2v4 M16 2v4 M3 10h18" />
+    </GeometryGroup>
+
+    <GeometryGroup x:Key="LucideHistory">
+        <PathGeometry Figures="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8 M3 3v5h5 M12 7v5l4 2" />
+    </GeometryGroup>
+
+</ResourceDictionary>

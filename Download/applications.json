@@ -3422,5 +3422,32 @@
         "description": "Zed is a modern, high-performance code editor designed from the ground up for speed and collaboration.",
         "link": "https://zed.dev/",
         "winget": "ZedIndustries.Zed"
+    },
+    "EVKey": {
+        "category": "Utilities",
+        "choco": "na",
+        "content": "EVKey",
+        "description": "EVKey is a lightweight Vietnamese input method editor (IME) built on UniKey with improved compatibility for modern browsers, Office, and games.",
+        "link": "https://github.com/lamquangminh/EVKey",
+        "winget": "lamquangminh.EVKey",
+        "directUrl": "https://github.com/lamquangminh/EVKey/releases/download/Release/EVKey.zip",
+        "portableFolder": "EVKey",
+        "executablePath": "x64\\EVKey64.exe",
+        "executableX64": "x64\\EVKey64.exe",
+        "executableX86": "x86\\EVKey32.exe",
+        "executableArm64": "arm64\\EVKeyArm64.exe"
+    },
+    "unikey": {
+        "category": "Utilities",
+        "choco": "na",
+        "content": "UniKey",
+        "description": "UniKey is the classic, fast, and lightweight Vietnamese keyboard input utility for Windows by Pham Kim Long.",
+        "link": "https://www.unikey.org/",
+        "winget": "UniKey.UniKey",
+        "directUrl": "https://www.unikey.org/assets/release/unikey46RC2-230919-win64.zip",
+        "directUrlX64": "https://www.unikey.org/assets/release/unikey46RC2-230919-win64.zip",
+        "directUrlX86": "https://www.unikey.org/assets/release/unikey46RC2-230919-win32.zip",
+        "portableFolder": "UniKey",
+        "executablePath": "UniKeyNT.exe"
     }
 }

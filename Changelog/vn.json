@@ -163,5 +163,21 @@
         ],
         "version_label": "THÔNG TIN PHIÊN BẢN",
         "version_value": "v1.0.7 Chính thức"
+    },
+    "v1.0.8 Chính thức": {
+        "title": "HYPERLIS - Nhật ký thay đổi v1.0.8 Chính thức",
+        "summary_title": "TÓM TẮT PHÁT HÀNH",
+        "content": [
+            "Bổ sung tính năng quét dung lượng ổ cứng - Storage Space Analyzer - SSA: Giúp phân tích mục nào đang chiếm dụng dung lượng",
+            "Bổ sung tính năng tạo file cấu hình cài đặt Windows tự động - Unattend Studio",
+            "Bổ sung HyperLis Autounattend vào WSAP: Tự động tùy chỉnh và tối ưu Windows cho Làm việc & Gaming khi cài đặt Windows.",
+            "Bổ sung thêm các tuỳ chọn bổ sung khi cài đặt Windows bằng WSAP",
+            "Bố trí lại thanh điều hướng để hiển thị đầy đủ các Tab tính năng",
+            "Chuyển 1 số Tweak từ mục Extend Features sang Windows",
+            "Thay đổi giao diện bộ cài đặt phần mềm",
+            "Bổ sung thêm app gõ tiếng Việt vào Download - App Installer: EvKey và Unikey"
+        ],
+        "version_label": "THÔNG TIN PHIÊN BẢN",
+        "version_value": "v1.0.8 Chính thức"
     }
 }

@@ -1,0 +1,935 @@
+<UserControl x:Class="HyperLisUI.Views.StorageAnalyzerView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:components="clr-namespace:HyperLisUI.Views.Components"
+             mc:Ignorable="d" 
+             d:DesignHeight="880" d:DesignWidth="1260"
+             Background="Transparent"
+             FontFamily="Segoe UI"
+             TextOptions.TextFormattingMode="Display"
+             TextOptions.TextRenderingMode="ClearType"
+             RenderOptions.ClearTypeHint="Enabled"
+             SnapsToDevicePixels="True"
+             UseLayoutRounding="True">
+
+    <UserControl.Resources>
+        <!-- VECTORS & ICONS -->
+        <GeometryGroup x:Key="IconScanLine">
+            <PathGeometry Figures="M4 7V4h4 M16 4h4v3 M4 17v3h4 M16 20h4v-3 M4 12h16" />
+        </GeometryGroup>
+        <GeometryGroup x:Key="IconDownload">
+            <PathGeometry Figures="M12 3v12 M8 11l4 4 4-4 M5 17v4h14v-4" />
+        </GeometryGroup>
+        <GeometryGroup x:Key="IconSearch">
+            <EllipseGeometry Center="11,11" RadiusX="7" RadiusY="7" />
+            <PathGeometry Figures="M16 16l5 5" />
+        </GeometryGroup>
+        <GeometryGroup x:Key="IconReset">
+            <PathGeometry Figures="M3 11a9 9 0 1 1 2.3 6 M3 4v7h7" />
+        </GeometryGroup>
+        <GeometryGroup x:Key="IconDatabase">
+            <PathGeometry Figures="M3 5v14a9 3 0 0 0 18 0V5 M3 12a9 3 0 0 0 18 0" />
+            <EllipseGeometry Center="12,5" RadiusX="9" RadiusY="3" />
+        </GeometryGroup>
+        <GeometryGroup x:Key="IconCheckCircle">
+            <EllipseGeometry Center="12,12" RadiusX="10" RadiusY="10" />
+            <PathGeometry Figures="m8 12 3 3 5-6" />
+        </GeometryGroup>
+        <GeometryGroup x:Key="IconFiles">
+            <PathGeometry Figures="M6 3h10l4 4v14H6z M16 3v4h4 M3 7v14" />
+        </GeometryGroup>
+        <GeometryGroup x:Key="IconChartPie">
+            <PathGeometry Figures="M21 12a9 9 0 1 1-9-9v9z M12 3a9 9 0 0 1 9 9h-9z" />
+        </GeometryGroup>
+        <GeometryGroup x:Key="IconFolderTree">
+            <PathGeometry Figures="M5 4v16 M5 10h5 M5 18h5" />
+            <RectangleGeometry Rect="10,6,11,8" RadiusX="1" RadiusY="1" />
+            <RectangleGeometry Rect="10,16,11,6" RadiusX="1" RadiusY="1" />
+        </GeometryGroup>
+        <GeometryGroup x:Key="IconFolder">
+            <PathGeometry Figures="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10H3z" />
+        </GeometryGroup>
+        <GeometryGroup x:Key="IconFolderOpen">
+            <PathGeometry Figures="M3 7a2 2 0 0 1 2-2h5l2 2h7v4 M3 11h18l-3 10H6z" />
+        </GeometryGroup>
+        <GeometryGroup x:Key="IconFile">
+            <PathGeometry Figures="M6 3h8l4 4v14H6z M14 3v5h4" />
+        </GeometryGroup>
+        <GeometryGroup x:Key="IconArrowUp">
+            <PathGeometry Figures="M12 19V5 M6 11l6-6 6 6" />
+        </GeometryGroup>
+        <GeometryGroup x:Key="IconArrowRight">
+            <PathGeometry Figures="M5 12h14 M13 6l6 6-6 6" />
+        </GeometryGroup>
+        <GeometryGroup x:Key="IconSparkles">
+            <PathGeometry Figures="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z M19 17l.7 1.3L21 19l-1.3.7L19 21l-.7-1.3L17 19l1.3-.7z" />
+        </GeometryGroup>
+        <GeometryGroup x:Key="IconLightbulb">
+            <PathGeometry Figures="M9 18h6 M10 22h4 M8 14a7 7 0 1 1 8 0c-1.6 1.3-2 2.6-2 4H10c0-1.4-.4-2.7-2-4z" />
+        </GeometryGroup>
+
+        <!-- STYLES -->
+        <Style x:Key="CardBorderStyle" TargetType="Border">
+            <Setter Property="Background" Value="#E6FFFFFF"/>
+            <Setter Property="BorderBrush" Value="#E2E8F0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="16"/>
+        </Style>
+
+        <Style x:Key="TabRadioButtonStyle" TargetType="RadioButton">
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Foreground" Value="#64748B"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="UseLayoutRounding" Value="True"/>
+            <Setter Property="SnapsToDevicePixels" Value="True"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Grid Margin="2,0" UseLayoutRounding="True" SnapsToDevicePixels="True">
+                            <!-- Background shadow layer separated so DropShadow does NOT blur text -->
+                            <Border x:Name="TabShadow" Background="#FFFFFF" CornerRadius="8" Visibility="Collapsed">
+                                <Border.Effect>
+                                    <DropShadowEffect BlurRadius="6" ShadowDepth="1" Opacity="0.08" Color="#000000" RenderingBias="Quality"/>
+                                </Border.Effect>
+                            </Border>
+                            <!-- Text content layer with crisp ClearType and no rasterization effect -->
+                            <Border x:Name="TabBorder" Background="Transparent" CornerRadius="8" Padding="14,8"
+                                    TextOptions.TextFormattingMode="Display"
+                                    TextOptions.TextRenderingMode="ClearType"
+                                    RenderOptions.ClearTypeHint="Enabled">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                  TextOptions.TextFormattingMode="Display"
+                                                  TextOptions.TextRenderingMode="ClearType"/>
+                            </Border>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="TabBorder" Property="Background" Value="#40FFFFFF"/>
+                                <Setter Property="Foreground" Value="#0F172A"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="TabShadow" Property="Visibility" Value="Visible"/>
+                                <Setter TargetName="TabBorder" Property="Background" Value="#FFFFFF"/>
+                                <Setter Property="Foreground" Value="#0284C7"/>
+                                <Setter Property="FontWeight" Value="Bold"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- PRIMARY ACTION BUTTON (MATCHING LICENSE VIEW) -->
+        <Style x:Key="PrimaryActionBtnStyle" TargetType="Button">
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Background">
+                <Setter.Value>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#00B2FF" Offset="0"/>
+                        <GradientStop Color="#0090D4" Offset="1"/>
+                    </LinearGradientBrush>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="Padding" Value="18,0"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" Background="{TemplateBinding Background}" CornerRadius="7" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background">
+                                    <Setter.Value>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                            <GradientStop Color="#1AB8FF" Offset="0"/>
+                                            <GradientStop Color="#00A0EA" Offset="1"/>
+                                        </LinearGradientBrush>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Background">
+                                    <Setter.Value>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                            <GradientStop Color="#0082C0" Offset="0"/>
+                                            <GradientStop Color="#0072AA" Offset="1"/>
+                                        </LinearGradientBrush>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="border" Property="Background" Value="#E2E8F0"/>
+                                <Setter Property="Foreground" Value="#94A3B8"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- SECONDARY ACTION BUTTON (MATCHING LICENSE VIEW) -->
+        <Style x:Key="SecondaryActionBtnStyle" TargetType="Button">
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Background" Value="#FFFFFF"/>
+            <Setter Property="Foreground" Value="#1E293B"/>
+            <Setter Property="BorderBrush" Value="#CBE3F5"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="Padding" Value="14,0"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="Medium"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="7" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#F0F9FF"/>
+                                <Setter TargetName="border" Property="BorderBrush" Value="#00B2FF"/>
+                                <Setter Property="Foreground" Value="#0284C7"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#E0F2FE"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="border" Property="Background" Value="#F8FAFC"/>
+                                <Setter TargetName="border" Property="BorderBrush" Value="#E2E8F0"/>
+                                <Setter Property="Foreground" Value="#94A3B8"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- MODERN DRIVE COMBOBOX STYLES (MATCHING DASHBOARD & CLEANING WINUI HOUSE STYLE) -->
+        <ControlTemplate x:Key="ModernDriveComboBoxToggleButtonTemplate" TargetType="ToggleButton">
+            <Border x:Name="Border" CornerRadius="10" Background="{TemplateBinding Background}" BorderThickness="{TemplateBinding BorderThickness}" BorderBrush="{TemplateBinding BorderBrush}">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="28"/>
+                    </Grid.ColumnDefinitions>
+                    <Path Grid.Column="0" Data="{StaticResource LucideHardDrive}" Stroke="#0284C7" StrokeThickness="1.8" Width="16" Height="16" VerticalAlignment="Center" Stretch="Uniform" Margin="11,0,0,0"/>
+                    <Path Grid.Column="2" Data="M0,0 L4,4 L8,0" Stroke="#64748B" StrokeThickness="1.6" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0,2,6,0"/>
+                </Grid>
+            </Border>
+            <ControlTemplate.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter TargetName="Border" Property="Background" Value="#F8FAFC"/>
+                    <Setter TargetName="Border" Property="BorderBrush" Value="#0284C7"/>
+                </Trigger>
+                <Trigger Property="IsChecked" Value="True">
+                    <Setter TargetName="Border" Property="Background" Value="#FFFFFF"/>
+                    <Setter TargetName="Border" Property="BorderBrush" Value="#0284C7"/>
+                </Trigger>
+            </ControlTemplate.Triggers>
+        </ControlTemplate>
+
+        <Style x:Key="ModernDriveComboBoxItemStyle" TargetType="ComboBoxItem">
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="SnapsToDevicePixels" Value="True"/>
+            <Setter Property="Padding" Value="10,8"/>
+            <Setter Property="Margin" Value="4,2"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Foreground" Value="#334155"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBoxItem">
+                        <Grid>
+                            <Border x:Name="Bd" Background="Transparent" CornerRadius="8" Padding="{TemplateBinding Padding}">
+                                <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" Margin="10,0,0,0"/>
+                            </Border>
+                            <Border x:Name="ActiveBar" Width="3.5" Height="18" Background="#0284C7" HorizontalAlignment="Left" Margin="4,0,0,0" CornerRadius="2" Visibility="Collapsed"/>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#F1F5F9"/>
+                                <Setter Property="Foreground" Value="#0F172A"/>
+                            </Trigger>
+                            <Trigger Property="IsSelected" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#EFF6FF"/>
+                                <Setter Property="Foreground" Value="#0284C7"/>
+                                <Setter TargetName="ActiveBar" Property="Visibility" Value="Visible"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ModernDriveComboBoxStyle" TargetType="ComboBox">
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Foreground" Value="#0F172A"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Background" Value="#FFFFFF"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="#CBD5E1"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="ItemContainerStyle" Value="{StaticResource ModernDriveComboBoxItemStyle}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBox">
+                        <Grid>
+                            <ToggleButton Name="ToggleButton" 
+                                          Template="{StaticResource ModernDriveComboBoxToggleButtonTemplate}" 
+                                          Background="{TemplateBinding Background}" 
+                                          BorderBrush="{TemplateBinding BorderBrush}" 
+                                          BorderThickness="{TemplateBinding BorderThickness}"
+                                          FocusVisualStyle="{x:Null}"
+                                          IsChecked="{Binding Path=IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"/>
+                            
+                            <ContentPresenter Name="ContentSite" IsHitTestVisible="False"  
+                                              Margin="36,0,30,0" VerticalAlignment="Center" HorizontalAlignment="Left" 
+                                              Content="{TemplateBinding SelectionBoxItem}"
+                                              ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                              ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}"/>
+                            
+                            <Popup Name="Popup" Placement="Bottom" IsOpen="{TemplateBinding IsDropDownOpen}" AllowsTransparency="True" Focusable="False" PopupAnimation="Slide">
+                                <Grid Name="DropDown" SnapsToDevicePixels="True" MinWidth="{TemplateBinding ActualWidth}" MaxHeight="{TemplateBinding MaxDropDownHeight}">
+                                    <Border x:Name="DropDownBorder" Background="#FFFFFF" BorderThickness="1" BorderBrush="#E2E8F0" CornerRadius="12" Margin="0,5,0,8">
+                                        <Border.Effect>
+                                            <DropShadowEffect BlurRadius="18" ShadowDepth="4" Direction="270" Opacity="0.12" Color="#0F172A"/>
+                                        </Border.Effect>
+                                        <ScrollViewer Margin="4" SnapsToDevicePixels="True">
+                                            <StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Contained" />
+                                        </ScrollViewer>
+                                    </Border>
+                                </Grid>
+                            </Popup>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="BorderBrush" Value="#0284C7"/>
+                            </Trigger>
+                            <Trigger Property="IsDropDownOpen" Value="True">
+                                <Setter Property="BorderBrush" Value="#0284C7"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid Margin="0,0,10,10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/> <!-- Row 0: Heading & Actions -->
+            <RowDefinition Height="Auto"/> <!-- Row 1: Toolbar -->
+            <RowDefinition Height="Auto"/> <!-- Row 2: Top Stats Cards -->
+            <RowDefinition Height="Auto"/> <!-- Row 3: Storage Distribution Strip -->
+            <RowDefinition Height="Auto"/> <!-- Row 4: Tabs Bar -->
+            <RowDefinition Height="*"/>    <!-- Row 5: Tab Content (Pinned viewport) -->
+        </Grid.RowDefinitions>
+
+        <!-- 1. TOP HEADING & ACTIONS -->
+        <Grid Grid.Row="0" Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <StackPanel Grid.Column="0" Margin="10,6,0,0">
+                <TextBlock x:Name="TxtHeadingTitle" Text="SSA - Storage Space Analyzer" FontSize="22" FontWeight="Bold" Foreground="#0F172A"/>
+                <TextBlock x:Name="TxtHeadingSubtitle" Text="Phân tích dung lượng thông minh và trực quan hoá ổ đĩa với thuật toán BFS đa luồng." FontSize="12.5" Foreground="#64748B" Margin="0,2,0,0"/>
+            </StackPanel>
+
+            <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                <Button x:Name="BtnExportCsv" Style="{StaticResource SecondaryActionBtnStyle}" Margin="0,0,10,0" Click="BtnExportCsv_Click">
+                    <StackPanel Orientation="Horizontal">
+                        <Path Data="{StaticResource IconDownload}" Stroke="{Binding RelativeSource={RelativeSource AncestorType=Button}, Path=Foreground}" StrokeThickness="1.8" Width="14" Height="14" VerticalAlignment="Center" Stretch="Uniform" Margin="0,0,8,0"/>
+                        <TextBlock x:Name="BtnExportCsvText" Text="Export CSV" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+                <Button x:Name="BtnScanDrive" Style="{StaticResource SecondaryActionBtnStyle}" Click="BtnScanDrive_Click">
+                    <StackPanel Orientation="Horizontal">
+                        <Path Data="{StaticResource IconScanLine}" Stroke="#0090D4" StrokeThickness="1.9" Width="15" Height="15" VerticalAlignment="Center" Stretch="Uniform" Margin="0,0,8,0"/>
+                        <TextBlock x:Name="BtnScanDriveText" Text="Scan Drive" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+        </Grid>
+
+        <!-- 2. TOOLBAR (Drive selection, Live scan status, Search, Reset) -->
+        <Border Grid.Row="1" Style="{StaticResource CardBorderStyle}" Padding="10,8" Margin="0,0,0,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Drive Picker -->
+                <ComboBox x:Name="CmbDrives" Grid.Column="0" Style="{StaticResource ModernDriveComboBoxStyle}" MinWidth="240" Margin="0,0,16,0" SelectionChanged="CmbDrives_SelectionChanged"/>
+
+                <!-- Live Status -->
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,16,0">
+                    <Ellipse x:Name="StatusDot" Width="8" Height="8" Fill="#10B981" Margin="0,0,8,0"/>
+                    <TextBlock x:Name="TxtScanStatus" Text="Sẵn sàng phân tích" FontSize="12" FontWeight="Medium" Foreground="#047857" VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <!-- Search Box -->
+                <Border Grid.Column="2" HorizontalAlignment="Right" Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="8" Height="34" Width="260" Padding="10,0" Margin="0,0,10,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Path Grid.Column="0" Data="{StaticResource IconSearch}" Stroke="#94A3B8" StrokeThickness="1.8" Width="14" Height="14" VerticalAlignment="Center" Stretch="Uniform" Margin="0,0,8,0"/>
+                        <TextBox x:Name="TxtSearchBox" Grid.Column="1" Background="Transparent" BorderThickness="0" VerticalAlignment="Center" FontSize="12" Foreground="#1E293B" TextChanged="TxtSearchBox_TextChanged"/>
+                        <TextBlock x:Name="TxtSearchPlaceholder" Grid.Column="1" Text="Tìm thư mục hoặc tệp..." FontSize="12" Foreground="#94A3B8" VerticalAlignment="Center" IsHitTestVisible="False">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Text, ElementName=TxtSearchBox}" Value="">
+                                            <Setter Property="Visibility" Value="Visible"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </Grid>
+                </Border>
+
+                <!-- Reset View Button -->
+                <Button Grid.Column="3" Style="{StaticResource SecondaryActionBtnStyle}" Height="34" Padding="12,0" Click="BtnReset_Click">
+                    <StackPanel Orientation="Horizontal">
+                        <Path Data="{StaticResource IconReset}" Stroke="#64748B" StrokeThickness="1.8" Width="13" Height="13" VerticalAlignment="Center" Stretch="Uniform" Margin="0,0,6,0"/>
+                        <TextBlock x:Name="BtnResetText" Text="Reset" VerticalAlignment="Center" FontSize="12"/>
+                    </StackPanel>
+                </Button>
+            </Grid>
+        </Border>
+
+        <!-- 3. TOP STATS CARDS -->
+        <Grid Grid.Row="2" Margin="0,0,0,10">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- TOTAL CAPACITY -->
+            <Border Grid.Column="0" Style="{StaticResource CardBorderStyle}" Margin="0,0,8,0" Padding="14,10">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <Path Data="{StaticResource IconDatabase}" Stroke="#0284C7" StrokeThickness="1.8" Width="14" Height="14" VerticalAlignment="Center" Stretch="Uniform" Margin="0,0,6,0"/>
+                        <TextBlock x:Name="LblStatTotalTitle" Text="TOTAL CAPACITY" FontSize="10.5" FontWeight="Bold" Foreground="#64748B"/>
+                    </StackPanel>
+                    <TextBlock x:Name="TxtStatTotal" Text="—" FontSize="22" FontWeight="Bold" Foreground="#0F172A" Margin="0,6,0,2"/>
+                    <TextBlock x:Name="TxtStatDriveName" Text="Ổ đĩa hệ thống" FontSize="11.5" Foreground="#94A3B8"/>
+                </StackPanel>
+            </Border>
+
+            <!-- USED SPACE -->
+            <Border Grid.Column="1" Style="{StaticResource CardBorderStyle}" Margin="4,0,4,0" Padding="14,10">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <Path Data="{StaticResource LucideHardDrive}" Stroke="#0284C7" StrokeThickness="1.8" Width="14" Height="14" VerticalAlignment="Center" Stretch="Uniform" Margin="0,0,6,0"/>
+                        <TextBlock x:Name="LblStatUsedTitle" Text="USED SPACE" FontSize="10.5" FontWeight="Bold" Foreground="#0284C7"/>
+                    </StackPanel>
+                    <TextBlock x:Name="TxtStatUsed" Text="—" FontSize="22" FontWeight="Bold" Foreground="#0284C7" Margin="0,6,0,2"/>
+                    <TextBlock x:Name="TxtStatUsedPct" Text="— % dung lượng" FontSize="11.5" Foreground="#64748B"/>
+                </StackPanel>
+            </Border>
+
+            <!-- FREE SPACE -->
+            <Border Grid.Column="2" Style="{StaticResource CardBorderStyle}" Margin="4,0,4,0" Padding="14,10">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <Path Data="{StaticResource IconCheckCircle}" Stroke="#10B981" StrokeThickness="1.8" Width="14" Height="14" VerticalAlignment="Center" Stretch="Uniform" Margin="0,0,6,0"/>
+                        <TextBlock x:Name="LblStatFreeTitle" Text="FREE SPACE" FontSize="10.5" FontWeight="Bold" Foreground="#10B981"/>
+                    </StackPanel>
+                    <TextBlock x:Name="TxtStatFree" Text="—" FontSize="22" FontWeight="Bold" Foreground="#10B981" Margin="0,6,0,2"/>
+                    <TextBlock x:Name="TxtStatFreeDesc" Text="Khả dụng cho tệp mới" FontSize="11.5" Foreground="#64748B"/>
+                </StackPanel>
+            </Border>
+
+            <!-- INDEXED ITEMS -->
+            <Border Grid.Column="3" Style="{StaticResource CardBorderStyle}" Margin="8,0,0,0" Padding="14,10">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <Path Data="{StaticResource IconFiles}" Stroke="#818CF8" StrokeThickness="1.8" Width="14" Height="14" VerticalAlignment="Center" Stretch="Uniform" Margin="0,0,6,0"/>
+                        <TextBlock x:Name="LblStatIndexedTitle" Text="INDEXED ITEMS" FontSize="10.5" FontWeight="Bold" Foreground="#818CF8"/>
+                    </StackPanel>
+                    <TextBlock x:Name="TxtStatItems" Text="—" FontSize="22" FontWeight="Bold" Foreground="#6366F1" Margin="0,6,0,2"/>
+                    <TextBlock x:Name="TxtStatFolderCount" Text="— thư mục" FontSize="11.5" Foreground="#94A3B8"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- 4. STORAGE DISTRIBUTION STRIP -->
+        <Border Grid.Row="3" Style="{StaticResource CardBorderStyle}" Padding="14,10" Margin="0,0,0,10">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,6">
+                    <TextBlock x:Name="LblStorageDistTitle" Text="Storage distribution" FontWeight="Bold" FontSize="12" Foreground="#1E293B" Margin="0,0,10,0"/>
+                    <TextBlock x:Name="LblStorageDistSub" Text="Phân bổ không gian lưu trữ theo các nhóm định dạng" FontSize="11" Foreground="#94A3B8" VerticalAlignment="Center"/>
+                </StackPanel>
+
+                <!-- Visual Strip Bar -->
+                <Border Grid.Row="1" Height="10" Background="#E2E8F0" CornerRadius="5" ClipToBounds="True" Margin="0,0,0,8">
+                    <Grid x:Name="StripBarGrid"/>
+                </Border>
+
+                <!-- Legend Items -->
+                <WrapPanel x:Name="StripLegendPanel" Grid.Row="2" Orientation="Horizontal"/>
+            </Grid>
+        </Border>
+
+        <!-- 5. TABS BAR -->
+        <Grid Grid.Row="4" Margin="0,0,0,10">
+            <!-- Tab Buttons -->
+            <Border HorizontalAlignment="Left" Background="#F1F5F9" CornerRadius="10" Padding="3">
+                <StackPanel Orientation="Horizontal">
+                    <RadioButton x:Name="TabBtnOverview" Content="Overview" Style="{StaticResource TabRadioButtonStyle}" IsChecked="True" Checked="TabButton_Checked"/>
+                    <RadioButton x:Name="TabBtnExplorer" Content="Explorer" Style="{StaticResource TabRadioButtonStyle}" Checked="TabButton_Checked"/>
+                    <RadioButton x:Name="TabBtnTreemap" Content="Treemap" Style="{StaticResource TabRadioButtonStyle}" Checked="TabButton_Checked"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- 6. TAB CONTENTS (ROW 5 FILL REMAINING SPACE) -->
+        
+        <!-- TAB 1: OVERVIEW (Scrollable within ViewOverview) -->
+        <ScrollViewer Grid.Row="5" x:Name="ViewOverview" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Visibility="Visible">
+            <StackPanel Margin="0,0,4,10">
+                <!-- Top row: Categories + Donut chart -->
+                <Grid Margin="0,0,0,12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1.15*"/>
+                        <ColumnDefinition Width="0.85*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Left: Storage breakdown list -->
+                    <Border Grid.Column="0" Style="{StaticResource CardBorderStyle}" Margin="0,0,6,0">
+                        <StackPanel>
+                            <Grid Margin="0,0,0,10">
+                                <TextBlock x:Name="LblStorageBreakdownTitle" Text="Storage breakdown" FontSize="13.5" FontWeight="Bold" Foreground="#0F172A"/>
+                                <TextBlock x:Name="LblByCategory" HorizontalAlignment="Right" Text="Theo danh mục" FontSize="11" Foreground="#64748B"/>
+                            </Grid>
+
+                            <StackPanel x:Name="CategoryListPanel"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Right: Donut chart -->
+                    <Border Grid.Column="1" Style="{StaticResource CardBorderStyle}" Margin="6,0,0,0">
+                        <StackPanel>
+                            <Grid Margin="0,0,0,8">
+                                <StackPanel>
+                                    <TextBlock x:Name="LblAtAGlanceTitle" Text="At a glance" FontSize="13.5" FontWeight="Bold" Foreground="#0F172A"/>
+                                    <TextBlock x:Name="LblAtAGlanceSub" Text="Tỷ lệ chiếm dụng so với còn trống" FontSize="11" Foreground="#64748B" Margin="0,2,0,0"/>
+                                </StackPanel>
+                            </Grid>
+
+                            <Grid Width="170" Height="170" Margin="0,4,0,10" HorizontalAlignment="Center">
+                                <!-- Background Donut Ring -->
+                                <Path Stroke="#E2E8F0" StrokeThickness="18">
+                                    <Path.Data>
+                                        <EllipseGeometry Center="85,85" RadiusX="65" RadiusY="65"/>
+                                    </Path.Data>
+                                </Path>
+
+                                <!-- Active Used Space Arc -->
+                                <Path x:Name="DonutUsedArc" Stroke="#00A3FF" StrokeThickness="18" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+
+                                <!-- Center Value -->
+                                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                                    <TextBlock x:Name="TxtDonutUsedPct" Text="—%" FontSize="24" FontWeight="Bold" Foreground="#0F172A" HorizontalAlignment="Center"/>
+                                    <TextBlock x:Name="LblDonutUsedDesc" Text="Đã sử dụng" FontSize="11" Foreground="#64748B" HorizontalAlignment="Center"/>
+                                </StackPanel>
+                            </Grid>
+
+                            <StackPanel x:Name="DonutLegendPanel" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,4,0,0"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <!-- Bottom row: Largest Folders + Suggestions -->
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1.15*"/>
+                        <ColumnDefinition Width="0.85*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Largest Folders -->
+                    <Border Grid.Column="0" Style="{StaticResource CardBorderStyle}" Margin="0,0,6,0">
+                        <StackPanel>
+                            <Grid Margin="0,0,0,10">
+                                <TextBlock x:Name="LblLargestFoldersTitle" Text="Largest folders" FontSize="13.5" FontWeight="Bold" Foreground="#0F172A"/>
+                                <Button HorizontalAlignment="Right" Style="{StaticResource SecondaryActionBtnStyle}" Height="28" Padding="10,0" FontSize="11" Click="BtnViewExplorer_Click">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock x:Name="BtnViewExplorerText" Text="Xem trong Explorer" Margin="0,0,4,0"/>
+                                        <Path Data="{StaticResource IconArrowRight}" Stroke="#475569" StrokeThickness="1.8" Width="10" Height="10" VerticalAlignment="Center" Stretch="Uniform"/>
+                                    </StackPanel>
+                                </Button>
+                            </Grid>
+
+                            <!-- Table Header -->
+                            <Grid Margin="0,0,0,6">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="2*"/>
+                                    <ColumnDefinition Width="1*"/>
+                                    <ColumnDefinition Width="1*"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock x:Name="LblColFolderName" Grid.Column="0" Text="Tên thư mục" FontSize="11" FontWeight="SemiBold" Foreground="#94A3B8"/>
+                                <TextBlock x:Name="LblColSize" Grid.Column="1" Text="Dung lượng" FontSize="11" FontWeight="SemiBold" Foreground="#94A3B8"/>
+                                <TextBlock x:Name="LblColDriveUsage" Grid.Column="2" Text="Tỷ lệ ổ đĩa" FontSize="11" FontWeight="SemiBold" Foreground="#94A3B8" HorizontalAlignment="Right"/>
+                            </Grid>
+
+                            <!-- Largest Folders ItemsControl with DataTemplate -->
+                            <ItemsControl x:Name="LargestFoldersItemsControl">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border BorderBrush="#F1F5F9" BorderThickness="0,0,0,1" Padding="0,7">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="2*"/>
+                                                    <ColumnDefinition Width="1*"/>
+                                                    <ColumnDefinition Width="1*"/>
+                                                </Grid.ColumnDefinitions>
+                                                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                                                    <Path Data="{StaticResource IconFolder}" Stroke="#EA9A3E" StrokeThickness="1.8" Width="14" Height="14" VerticalAlignment="Center" Stretch="Uniform" Margin="0,0,8,0"/>
+                                                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="12" Foreground="#1E293B" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                                                </StackPanel>
+                                                <TextBlock Grid.Column="1" Text="{Binding FormattedSize}" FontWeight="Bold" FontSize="12" Foreground="#0F172A" VerticalAlignment="Center"/>
+                                                <TextBlock Grid.Column="2" Text="{Binding PercentOfUsed}" FontWeight="Medium" FontSize="11.5" Foreground="#64748B" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Smart Suggestions -->
+                    <Border Grid.Column="1" Style="{StaticResource CardBorderStyle}" Margin="6,0,0,0" Background="#F8FAFC">
+                        <StackPanel>
+                            <TextBlock x:Name="LblSmartSuggestionsTitle" Text="Smart suggestions" FontSize="13.5" FontWeight="Bold" Foreground="#0F172A" Margin="0,0,0,10"/>
+                            <Border Background="#FFFFFF" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="10" Padding="14">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Border Grid.Column="0" Background="#EFF6FF" CornerRadius="8" Width="36" Height="36" Margin="0,0,12,0">
+                                        <Path Data="{StaticResource IconSparkles}" Stroke="#0284C7" StrokeThickness="1.8" Width="18" Height="18" HorizontalAlignment="Center" VerticalAlignment="Center" Stretch="Uniform"/>
+                                    </Border>
+                                    <StackPanel Grid.Column="1">
+                                        <TextBlock x:Name="LblSuggestionTitle" Text="Phát hiện tệp chiếm dung lượng lớn" FontWeight="Bold" FontSize="12.5" Foreground="#0F172A"/>
+                                        <TextBlock x:Name="LblSuggestionDesc" Text="Dùng chế độ Treemap để nhìn thấy ngay các khối tệp tin ngoại cỡ hoặc mở Explorer để sắp xếp theo dung lượng." FontSize="11" Foreground="#64748B" TextWrapping="Wrap" Margin="0,4,0,10" LineHeight="16"/>
+                                        <Button Style="{StaticResource SecondaryActionBtnStyle}" Height="30" Padding="10,0" FontSize="11" HorizontalAlignment="Left" Click="BtnExploreTreemap_Click">
+                                            <StackPanel Orientation="Horizontal">
+                                                <TextBlock x:Name="BtnExploreTreemapText" Text="Khám phá Treemap" Margin="0,0,4,0"/>
+                                                <Path Data="{StaticResource IconArrowRight}" Stroke="#475569" StrokeThickness="1.8" Width="10" Height="10" VerticalAlignment="Center" Stretch="Uniform"/>
+                                            </StackPanel>
+                                        </Button>
+                                    </StackPanel>
+                                </Grid>
+                            </Border>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- TAB 2: EXPLORER (Pinned Viewport with independent scrollable panes) -->
+        <Grid Grid.Row="5" x:Name="ViewExplorer" Visibility="Collapsed">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="260"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Left: Folder Tree -->
+            <Border Grid.Column="0" Style="{StaticResource CardBorderStyle}" Padding="12,12,8,12" Margin="0,0,10,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <Grid Grid.Row="0" Margin="4,0,4,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock x:Name="LblFolderTreeTitle" Text="Folder tree" FontWeight="Bold" FontSize="13.5" Foreground="#0F172A"/>
+                            <TextBlock x:Name="LblFolderTreeSub" Text="Browse folder hierarchy" FontSize="11" Foreground="#64748B" Margin="0,2,0,0"/>
+                        </StackPanel>
+                        <Path Grid.Column="1" Data="{StaticResource IconFolderTree}" Stroke="#8E9EB4" StrokeThickness="1.8" Width="17" Height="17" VerticalAlignment="Center" Stretch="Uniform"/>
+                    </Grid>
+
+                    <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <StackPanel x:Name="ExplorerFolderTreePanel"/>
+                    </ScrollViewer>
+                </Grid>
+            </Border>
+
+            <!-- Right: Directory Contents -->
+            <Border Grid.Column="1" Style="{StaticResource CardBorderStyle}" Padding="16,14">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/> <!-- Row 0: Panel Head (Title, Hint & Up Button) -->
+                        <RowDefinition Height="Auto"/> <!-- Row 1: Breadcrumbs -->
+                        <RowDefinition Height="*"/>    <!-- Row 2: FileListView -->
+                        <RowDefinition Height="Auto"/> <!-- Row 3: Footer -->
+                    </Grid.RowDefinitions>
+
+                    <!-- Panel Head: Matches demo panel-head -->
+                    <Grid Grid.Row="0" Margin="0,0,0,6">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0">
+                            <TextBlock x:Name="LblDirectoryContentsTitle" Text="Directory contents" FontSize="14" FontWeight="Bold" Foreground="#0F172A"/>
+                            <TextBlock x:Name="TxtExplorerDirectoryHint" Text="Folders and files in selected directory" FontSize="11" Foreground="#64748B" Margin="0,2,0,0"/>
+                        </StackPanel>
+
+                        <Button x:Name="BtnUpLevel" Grid.Column="1" Style="{StaticResource SecondaryActionBtnStyle}" Height="30" Padding="12,0" FontSize="11.5" Click="BtnUpLevel_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="{StaticResource IconArrowUp}" Stroke="#475569" StrokeThickness="1.8" Width="12" Height="12" VerticalAlignment="Center" Stretch="Uniform" Margin="0,0,6,0"/>
+                                <TextBlock x:Name="BtnUpLevelText" Text="Lên một cấp" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                    </Grid>
+
+                    <!-- Row 1: Breadcrumbs Link Bar -->
+                    <WrapPanel x:Name="ExplorerBreadcrumbsPanel" Grid.Row="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,4,0,10"/>
+
+                    <!-- Row 2: Files ListView -->
+                    <ListView x:Name="FileListView" Grid.Row="2" Background="Transparent" BorderThickness="0" MouseDoubleClick="FileListView_MouseDoubleClick" SelectionMode="Single" ScrollViewer.VerticalScrollBarVisibility="Auto">
+                        <ListView.Resources>
+                            <!-- GridViewColumnHeader Flat Style -->
+                            <Style TargetType="GridViewColumnHeader">
+                                <Setter Property="Background" Value="#F8FBFF"/>
+                                <Setter Property="Foreground" Value="#8998AB"/>
+                                <Setter Property="FontSize" Value="11"/>
+                                <Setter Property="FontWeight" Value="SemiBold"/>
+                                <Setter Property="HorizontalContentAlignment" Value="Left"/>
+                                <Setter Property="Padding" Value="8,10"/>
+                                <Setter Property="BorderBrush" Value="#EDF1F7"/>
+                                <Setter Property="BorderThickness" Value="0,1,0,1"/>
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="GridViewColumnHeader">
+                                            <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}">
+                                                <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center"/>
+                                            </Border>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </ListView.Resources>
+
+                        <ListView.ContextMenu>
+                            <ContextMenu Opened="ContextMenu_Opened">
+                                <MenuItem x:Name="MenuOpenInExplorer" Header="Mở trong Windows Explorer" Click="MenuOpenInExplorer_Click"/>
+                                <MenuItem x:Name="MenuCopyPath" Header="Sao chép đường dẫn (Copy Path)" Click="MenuCopyPath_Click"/>
+                            </ContextMenu>
+                        </ListView.ContextMenu>
+
+                        <ListView.ItemContainerStyle>
+                            <Style TargetType="ListViewItem">
+                                <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+                                <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                                <Setter Property="Padding" Value="6,7"/>
+                                <Setter Property="Margin" Value="0,0,0,1"/>
+                                <Setter Property="Cursor" Value="Hand"/>
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="ListViewItem">
+                                            <Border x:Name="Bd" Background="Transparent" BorderBrush="#EEF2F7" BorderThickness="0,0,0,1" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                                                <GridViewRowPresenter VerticalAlignment="Center"/>
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="Bd" Property="Background" Value="#F5FAFF"/>
+                                                </Trigger>
+                                                <Trigger Property="IsSelected" Value="True">
+                                                    <Setter TargetName="Bd" Property="Background" Value="#EDF6FF"/>
+                                                    <Setter TargetName="Bd" Property="BorderBrush" Value="#BAE6FD"/>
+                                                    <Setter TargetName="Bd" Property="BorderThickness" Value="1"/>
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </ListView.ItemContainerStyle>
+
+                        <ListView.View>
+                            <GridView>
+                                <GridViewColumn x:Name="ColHeaderName" Header="Tên" Width="340">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Orientation="Horizontal">
+                                                <Path Data="{Binding IconGeometry}" Stroke="{Binding IconColor}" StrokeThickness="1.8" Width="16" Height="16" VerticalAlignment="Center" Stretch="Uniform" Margin="0,0,8,0"/>
+                                                <TextBlock Text="{Binding Name}" FontWeight="Bold" Foreground="#000000" FontSize="12.5" VerticalAlignment="Center" ToolTip="{Binding FullPath}" TextTrimming="CharacterEllipsis"/>
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+
+                                <GridViewColumn x:Name="ColHeaderSize" Header="Dung lượng ↓" Width="120">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding FormattedSize}" FontWeight="Bold" Foreground="#000000" FontSize="12.5" VerticalAlignment="Center"/>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+
+                                <GridViewColumn x:Name="ColHeaderType" Header="Loại" Width="140">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBlock Text="{Binding DisplayType}" Foreground="#8C99AA" FontSize="11" VerticalAlignment="Center"/>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+
+                                <GridViewColumn x:Name="ColHeaderRelSize" Header="Tỷ lệ kích thước" Width="190">
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <Grid Height="7" Margin="0,4">
+                                                <Border Background="#EAF0F7" CornerRadius="3.5"/>
+                                                <Border Background="{Binding RelativeBarBrush}" HorizontalAlignment="Left" Width="{Binding RelativeBarWidth}" CornerRadius="3.5"/>
+                                            </Grid>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                            </GridView>
+                        </ListView.View>
+                    </ListView>
+
+                    <!-- Row 3: Footer -->
+                    <Grid Grid.Row="3" Margin="0,10,0,0">
+                        <TextBlock x:Name="TxtExplorerRowCount" Text="0 items" FontSize="11" Foreground="#8494A8"/>
+                        <TextBlock x:Name="LblExplorerHint" HorizontalAlignment="Right" Text="Nhấp đúp vào thư mục để mở • Chuột phải để mở Explorer" FontSize="11" Foreground="#8494A8"/>
+                    </Grid>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- TAB 3: TREEMAP (Pinned Viewport with adaptive canvas) -->
+        <Grid Grid.Row="5" x:Name="ViewTreemap" Visibility="Collapsed">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="260"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Left: Treemap Canvas & Controls -->
+            <Border Grid.Column="0" Style="{StaticResource CardBorderStyle}" Padding="12" Margin="0,0,10,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Header: Breadcrumbs & Navigation -->
+                    <Grid Grid.Row="0" Margin="0,0,0,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+
+                        <WrapPanel x:Name="TreemapBreadcrumbsPanel" Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center"/>
+
+                        <StackPanel Grid.Column="1" Orientation="Horizontal">
+                            <Button x:Name="BtnTreemapBack" Style="{StaticResource SecondaryActionBtnStyle}" Height="30" Padding="10,0" FontSize="11" Margin="0,0,6,0" Click="BtnTreemapBack_Click">
+                                <TextBlock x:Name="BtnTreemapBackText" Text="← Quay lại"/>
+                            </Button>
+                            <Button x:Name="BtnTreemapRoot" Style="{StaticResource SecondaryActionBtnStyle}" Height="30" Padding="10,0" FontSize="11" Click="BtnTreemapRoot_Click">
+                                <TextBlock x:Name="BtnTreemapRootText" Text="Gốc (Root)"/>
+                            </Button>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- Squarified Treemap Canvas -->
+                    <Border Grid.Row="1" Background="#F1F5F9" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="8" ClipToBounds="True" SizeChanged="TreemapContainer_SizeChanged">
+                        <Canvas x:Name="TreemapCanvas"/>
+                    </Border>
+
+                    <TextBlock x:Name="LblTreemapHint" Grid.Row="2" Text="Diện tích ô tỷ lệ thuận với dung lượng chiếm trên đĩa. Nhấp chọn khối để xem chi tiết hoặc nhấp đúp vào thư mục để đào sâu." FontSize="11" Foreground="#64748B" Margin="0,6,0,0"/>
+                </Grid>
+            </Border>
+
+            <!-- Right: Item Details Panel -->
+            <Border Grid.Column="1" Style="{StaticResource CardBorderStyle}">
+                <StackPanel>
+                    <TextBlock x:Name="LblItemDetailsTitle" Text="Chi tiết tệp / thư mục" FontSize="13.5" FontWeight="Bold" Foreground="#0F172A" Margin="0,0,0,10"/>
+
+                    <Border Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="8" Padding="12" Margin="0,0,0,12">
+                        <StackPanel>
+                            <TextBlock x:Name="LblSelectedItemHeading" Text="MỤC ĐANG CHỌN" FontSize="10" FontWeight="Bold" Foreground="#94A3B8"/>
+                            <TextBlock x:Name="TxtDetailName" Text="Select a block" FontSize="13.5" FontWeight="Bold" Foreground="#0F172A" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <StackPanel Margin="0,0,0,14">
+                        <Grid Margin="0,0,0,8">
+                            <TextBlock x:Name="LblDetailSizeHeading" Text="Dung lượng:" FontSize="11.5" Foreground="#64748B"/>
+                            <TextBlock x:Name="TxtDetailSize" HorizontalAlignment="Right" Text="—" FontSize="12" FontWeight="Bold" Foreground="#0F172A"/>
+                        </Grid>
+                        <Grid Margin="0,0,0,8">
+                            <TextBlock x:Name="LblDetailTypeHeading" Text="Định dạng / Nhóm:" FontSize="11.5" Foreground="#64748B"/>
+                            <TextBlock x:Name="TxtDetailType" HorizontalAlignment="Right" Text="—" FontSize="11.5" FontWeight="Medium" Foreground="#0F172A"/>
+                        </Grid>
+                        <Grid Margin="0,0,0,8">
+                            <TextBlock x:Name="LblDetailShareHeading" Text="Tỷ lệ trong thư mục:" FontSize="11.5" Foreground="#64748B"/>
+                            <TextBlock x:Name="TxtDetailShare" HorizontalAlignment="Right" Text="—" FontSize="12" FontWeight="Bold" Foreground="#0284C7"/>
+                        </Grid>
+                        <Grid Margin="0,0,0,8">
+                            <TextBlock x:Name="LblDetailItemsHeading" Text="Số lượng tệp con:" FontSize="11.5" Foreground="#64748B"/>
+                            <TextBlock x:Name="TxtDetailItems" HorizontalAlignment="Right" Text="—" FontSize="11.5" FontWeight="Medium" Foreground="#0F172A"/>
+                        </Grid>
+                    </StackPanel>
+
+                    <Button x:Name="BtnDetailOpenInExplorer" Style="{StaticResource SecondaryActionBtnStyle}" Height="34" Width="220" HorizontalAlignment="Center" Click="BtnDetailOpenInExplorer_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <Path Data="{StaticResource IconFolderOpen}" Stroke="#0090D4" StrokeThickness="1.8" Width="14" Height="14" VerticalAlignment="Center" Stretch="Uniform" Margin="0,0,8,0"/>
+                            <TextBlock x:Name="BtnDetailOpenInExplorerText" Text="Mở vị trí trong Explorer" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- LOADING OVERLAY (STANDARD HYPERLIS STYLE) -->
+        <components:LoadingOverlayView x:Name="LoadingOverlay" Grid.RowSpan="6" Visibility="Collapsed" Panel.ZIndex="100"/>
+    </Grid>
+</UserControl>
