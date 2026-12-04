@@ -1,16 +1,17 @@
 {
-  "version": "1.0.7",
-  "release_date": "05-11-2026",
-  "download_url_setup": "https://github.com/ZitTechLab/HyperLis/releases/download/updatev1.0.7/HyperLis_Setup_v1.0.7.exe",
+  "version": "1.0.8",
+  "release_date": "04-12-2026",
+  "download_url_setup": "https://github.com/ZitTechLab/HyperLis/releases/download/Updatev1.0.8/HyperLis_Setup_v1.0.8.exe",
   "content": [
-            "Chỉnh sửa giao diện Dashboard, Quản lý bản quyền, UWP Apps ",
-            "Cập nhật thuật toán Tối ưu mới cho Gaming",
-            "Cập nhật và bổ sung thêm tính năng mới cho WSAP",
-            "Tối ưu lại toàn bộ thuật toán trong WSAP, khắc phục một số lỗi còn tồn đọng, hỗ trợ đầy đủ: Unattend và Driver.",
-            "Chỉnh sửa lại thuật toán WSAP: Tự động phát hiện Bitlocker và Secure Boot",
-            "Chỉnh sửa lại thuật toán của UWP Apps",
-            "Sửa lỗi thuật toán tối ưu cho Gaming làm đen nền Explorer trên Windows 25H2, 26H2 gây lag máy"
+            "Bổ sung tính năng quét dung lượng ổ cứng - Storage Space Analyzer - SSA: Giúp phân tích mục nào đang chiếm dụng dung lượng",
+            "Bổ sung tính năng tạo file cấu hình cài đặt Windows tự động - Unattend Studio",
+            "Bổ sung HyperLis Autounattend vào WSAP: Tự động tùy chỉnh và tối ưu Windows cho Làm việc & Gaming khi cài đặt Windows.",
+            "Bổ sung thêm các tuỳ chọn bổ sung khi cài đặt Windows bằng WSAP",
+            "Bố trí lại thanh điều hướng để hiển thị đầy đủ các Tab tính năng",
+            "Chuyển 1 số Tweak từ mục Extend Features sang Windows",
+            "Thay đổi giao diện bộ cài đặt phần mềm",
+            "Bổ sung thêm app gõ tiếng Việt vào Download - App Installer: EvKey và Unikey"
         ],
-  "size": "114 MB",
+  "size": "190 MB",
   "is_critical": false
 }
