@@ -1,16 +1,17 @@
 {
-  "version": "1.0.7",
-  "release_date": "05-11-2026",
-  "download_url_setup": "https://github.com/ZitTechLab/HyperLis/releases/download/updatev1.0.7/HyperLis_Setup_v1.0.7.exe",
-  "content": [
-            "Refined UI for Dashboard, License Management, and UWP Apps.",
-            "Updated new optimization algorithm for Gaming.",
-            "Updated and added new features to WSAP.",
-            "Re-optimized all algorithms in WSAP, resolved remaining issues, and provided full support for Unattend and Drivers.",
-            "Updated WSAP algorithm: Automatically detects BitLocker and Secure Boot.",
-            "Improved the algorithm for UWP Apps.",
-            "Fixed an issue where the Gaming optimization algorithm caused a black background in File Explorer on Windows 25H2 and 26H2, causing system lag."
+  "version": "1.0.8",
+  "release_date": "04-12-2026",
+  "download_url_setup": "https://github.com/ZitTechLab/HyperLis/releases/download/Updatev1.0.8/HyperLis_Setup_v1.0.8.exe",
+        "content": [
+            "Added the disk space scanning feature - Storage Space Analyzer (SSA): Helps analyze which items are consuming storage space.",
+            "Added the automated Windows installation configuration generator - Unattend Studio.",
+            "Integrated HyperLis Autounattend into WSAP: Automatically customizes and optimizes Windows for Work & Gaming during installation.",
+            "Added additional customization options when installing Windows using WSAP.",
+            "Reorganized the navigation bar to display all feature tabs.",
+            "Moved several tweaks from Extend Features to the Windows section.",
+            "Updated the interface of the Software Installer.",
+            "Added Vietnamese keyboard apps to Downloads - App Installer: EvKey and Unikey."
         ],
-  "size": "114 MB",
+  "size": "190 MB",
   "is_critical": false
 }
